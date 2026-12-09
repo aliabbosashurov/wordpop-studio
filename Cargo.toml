@@ -4,6 +4,10 @@ members = [
     "crates/core",
     "crates/animation",
     "crates/graphics",
+    "crates/assets",
+    "crates/project",
+    "crates/media",
+    "crates/rendering",
     # MEMBERS-PENDING
 ]
 

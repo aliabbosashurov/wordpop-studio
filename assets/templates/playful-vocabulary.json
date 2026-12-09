@@ -1,0 +1,1336 @@
+{
+  "formatVersion": 1,
+  "id": "builtin.playful-vocabulary",
+  "name": "Playful Vocabulary",
+  "description": "Pastel gradient, rounded panels, bouncy animations and a big pop-up countdown.",
+  "builtin": true,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": {
+      "num": 30,
+      "den": 1
+    }
+  },
+  "theme": {
+    "background": "#FFE3EC",
+    "text": "#3B2C5A",
+    "accent": "#FF7AA8",
+    "secondary": "#6BC6FF",
+    "headingFont": {
+      "family": "Fredoka",
+      "weight": 700,
+      "italic": false
+    },
+    "bodyFont": {
+      "family": "Nunito",
+      "weight": 700,
+      "italic": false
+    }
+  },
+  "intro": [],
+  "item": [
+    {
+      "id": "deb7a64aad734e28af9d6a9781fd2a9c",
+      "name": "Question",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "linearGradient",
+          "angle": 110.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFE3EC"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E6E0FF"
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "b0e7a8a0e5b7422d934e7e59502f2096",
+          "name": "Confetti",
+          "transform": {
+            "x": 70.0,
+            "y": 120.0,
+            "width": 70.0,
+            "height": 70.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1400
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "c45fea6e76234832b6d534cda4673264",
+          "name": "Confetti",
+          "transform": {
+            "x": 930.0,
+            "y": 260.0,
+            "width": 54.0,
+            "height": 54.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1580
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#6BC6FF"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "2a81bcecd61045dfa448cd06bb89931b",
+          "name": "Confetti",
+          "transform": {
+            "x": 40.0,
+            "y": 1380.0,
+            "width": 60.0,
+            "height": 60.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1760
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#7BE0AD"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "2aff96ca892b41fe963fa39796ba7051",
+          "name": "Confetti",
+          "transform": {
+            "x": 960.0,
+            "y": 1460.0,
+            "width": 80.0,
+            "height": 80.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1940
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FF7AA8"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "0b99bf0f5b544dfdb5f5bb5a571e7bc9",
+          "name": "Confetti",
+          "transform": {
+            "x": 880.0,
+            "y": 1800.0,
+            "width": 46.0,
+            "height": 46.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 2120
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "becf81e2b0424e378d48c77135649ffc",
+          "name": "Title",
+          "transform": {
+            "x": 110.0,
+            "y": 180.0,
+            "width": 860.0,
+            "height": 250.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 100,
+              "durationMs": 600,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "What is this called?",
+            "style": {
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 76.0,
+              "color": "#3B2C5A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "padding": 36.0,
+              "cornerRadius": 48.0,
+              "stroke": {
+                "color": "#FF7AA8",
+                "width": 6.0
+              }
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 30.4
+            }
+          }
+        },
+        {
+          "id": "ed4ab8b4b51b4f6cbee66bb45d7141c9",
+          "name": "Photo",
+          "transform": {
+            "x": 150.0,
+            "y": 520.0,
+            "width": 780.0,
+            "height": 780.0,
+            "rotation": -2.5,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "scaleIn",
+                "from": 0.6
+              },
+              "anchor": "start",
+              "delayMs": 250,
+              "durationMs": 650,
+              "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 250,
+              "durationMs": 300,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "image",
+            "binding": "image",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 56.0,
+            "border": {
+              "color": "#FFFFFF",
+              "width": 18.0
+            }
+          }
+        },
+        {
+          "id": "0cdda5c4fc5449b195c4e0488edccc91",
+          "name": "Timer",
+          "transform": {
+            "x": 400.0,
+            "y": 1460.0,
+            "width": 280.0,
+            "height": 280.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 600
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 450,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "timer",
+            "preset": "bigNumber",
+            "countdownMs": 3000,
+            "style": {
+              "primary": "#FF7AA8",
+              "track": "#FFFFFF",
+              "textColor": "#FFFFFF",
+              "background": {
+                "type": "solid",
+                "color": "#FF7AA8"
+              },
+              "thickness": 20.0,
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "fontScale": 0.6,
+              "showNumber": true,
+              "segments": 12
+            },
+            "sounds": {
+              "tick": {
+                "scope": "builtin",
+                "path": "sounds/timer/tick.wav"
+              },
+              "finish": {
+                "scope": "builtin",
+                "path": "sounds/countdown/time-up.wav"
+              },
+              "volume": 0.7
+            }
+          }
+        }
+      ],
+      "audio": [],
+      "transitionIn": {
+        "kind": {
+          "type": "cut"
+        },
+        "durationMs": 0,
+        "easing": "linear"
+      },
+      "data": {}
+    },
+    {
+      "id": "c7345c9ad6e34ba580d371910e633728",
+      "name": "Answer",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "linearGradient",
+          "angle": 110.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFE3EC"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E6E0FF"
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "804aa6d4e59d4361912610e9256a43a2",
+          "name": "Confetti",
+          "transform": {
+            "x": 70.0,
+            "y": 120.0,
+            "width": 70.0,
+            "height": 70.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1400
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "8b31dd1f46f24abc881752ba84d9a1c3",
+          "name": "Confetti",
+          "transform": {
+            "x": 930.0,
+            "y": 260.0,
+            "width": 54.0,
+            "height": 54.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1580
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#6BC6FF"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "92688f167eb8463cac62a0ada084bdac",
+          "name": "Confetti",
+          "transform": {
+            "x": 40.0,
+            "y": 1380.0,
+            "width": 60.0,
+            "height": 60.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1760
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#7BE0AD"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "1cfc2b59632c4fb7a5580a5e36c9d8af",
+          "name": "Confetti",
+          "transform": {
+            "x": 960.0,
+            "y": 1460.0,
+            "width": 80.0,
+            "height": 80.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1940
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FF7AA8"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "751f66ce81b1438a8248d786f024a55c",
+          "name": "Confetti",
+          "transform": {
+            "x": 880.0,
+            "y": 1800.0,
+            "width": 46.0,
+            "height": 46.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 2120
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "c93f47aa6e9d458ab0a9577a7c18e751",
+          "name": "Photo",
+          "transform": {
+            "x": 230.0,
+            "y": 220.0,
+            "width": 620.0,
+            "height": 620.0,
+            "rotation": 2.5,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "image",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 48.0,
+            "border": {
+              "color": "#FFFFFF",
+              "width": 16.0
+            }
+          }
+        },
+        {
+          "id": "379da258d9a04a0c9fa235357a922fe8",
+          "name": "Word",
+          "transform": {
+            "x": 60.0,
+            "y": 940.0,
+            "width": 960.0,
+            "height": 190.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 150,
+              "durationMs": 700,
+              "easing": "elasticOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "{{word}}",
+            "style": {
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 128.0,
+              "color": "#3B2C5A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none",
+              "outline": {
+                "color": "#FFFFFF",
+                "width": 8.0
+              },
+              "shadow": {
+                "color": "#3B2C5A33",
+                "offset": {
+                  "x": 0.0,
+                  "y": 10.0
+                },
+                "blur": 18.0
+              }
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 51.2
+            }
+          }
+        },
+        {
+          "id": "447362cef0e24778bf9629d0cf2e8f25",
+          "name": "Pronunciation",
+          "transform": {
+            "x": 270.0,
+            "y": 1150.0,
+            "width": 540.0,
+            "height": 110.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 450,
+              "durationMs": 500,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "{{pronunciation}}",
+            "style": {
+              "font": {
+                "family": "Nunito",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 52.0,
+              "color": "#FFFFFF",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#6BC6FF"
+              },
+              "padding": 16.0,
+              "cornerRadius": 55.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 20.800001
+            }
+          }
+        },
+        {
+          "id": "43e68bf554bc4f08b036378a936226b2",
+          "name": "Definition",
+          "transform": {
+            "x": 110.0,
+            "y": 1320.0,
+            "width": 860.0,
+            "height": 280.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "slideIn",
+                "direction": "up",
+                "distance": 80.0
+              },
+              "anchor": "start",
+              "delayMs": 650,
+              "durationMs": 550,
+              "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 650,
+              "durationMs": 300,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "{{definition}}",
+            "style": {
+              "font": {
+                "family": "Nunito",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 44.0,
+              "color": "#3B2C5A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "padding": 40.0,
+              "cornerRadius": 44.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 17.6
+            }
+          }
+        }
+      ],
+      "audio": [
+        {
+          "id": "6b21ccca5c3a42c8abd83a51f611db97",
+          "name": "Answer reveal",
+          "source": {
+            "scope": "builtin",
+            "path": "sounds/answer-reveal/chime.wav"
+          },
+          "startMs": 120,
+          "trimStartMs": 0,
+          "volume": 0.8,
+          "fadeInMs": 0,
+          "fadeOutMs": 0,
+          "loop": false,
+          "muted": false
+        }
+      ],
+      "transitionIn": {
+        "kind": {
+          "type": "zoom"
+        },
+        "durationMs": 450,
+        "easing": "easeOut"
+      },
+      "data": {}
+    }
+  ],
+  "outro": [
+    {
+      "id": "5fce669b35e94e92bf3a9871465357e9",
+      "name": "Complete",
+      "durationMs": 3000,
+      "background": {
+        "fill": {
+          "type": "linearGradient",
+          "angle": 110.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#FFE3EC"
+            },
+            {
+              "offset": 1.0,
+              "color": "#E6E0FF"
+            }
+          ]
+        }
+      },
+      "elements": [
+        {
+          "id": "8a9bb30c9dac46efad5e8fe8188d40ba",
+          "name": "Confetti",
+          "transform": {
+            "x": 70.0,
+            "y": 120.0,
+            "width": 70.0,
+            "height": 70.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1400
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "7e6bcb90a150415c9fe6d05ae36333d7",
+          "name": "Confetti",
+          "transform": {
+            "x": 930.0,
+            "y": 260.0,
+            "width": 54.0,
+            "height": 54.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1580
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#6BC6FF"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "9ded68c33f184ed48ac8fb27a3505817",
+          "name": "Confetti",
+          "transform": {
+            "x": 40.0,
+            "y": 1380.0,
+            "width": 60.0,
+            "height": 60.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1760
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#7BE0AD"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "de47f4817dd446738a84b623d41e4088",
+          "name": "Confetti",
+          "transform": {
+            "x": 960.0,
+            "y": 1460.0,
+            "width": 80.0,
+            "height": 80.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 1940
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FF7AA8"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "3b5ba0dac3e7411d97b3ce03491cb316",
+          "name": "Confetti",
+          "transform": {
+            "x": 880.0,
+            "y": 1800.0,
+            "width": 46.0,
+            "height": 46.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.12,
+                "periodMs": 2120
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#FFD166"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "18b2b6d75fbb43909115314a5e4a27d7",
+          "name": "Headline",
+          "transform": {
+            "x": 90.0,
+            "y": 700.0,
+            "width": 900.0,
+            "height": 220.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 100,
+              "durationMs": 800,
+              "easing": "bounceOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "Great job!",
+            "style": {
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 140.0,
+              "color": "#3B2C5A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 56.0
+            }
+          }
+        },
+        {
+          "id": "e73bb86f8dff462cade7d1290ec80e69",
+          "name": "Call to action",
+          "transform": {
+            "x": 170.0,
+            "y": 980.0,
+            "width": 740.0,
+            "height": 130.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 500,
+              "durationMs": 500,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "Follow for more words ✨",
+            "style": {
+              "font": {
+                "family": "Nunito",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 46.0,
+              "color": "#FFFFFF",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FF7AA8"
+              },
+              "padding": 24.0,
+              "cornerRadius": 65.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 18.4
+            }
+          }
+        }
+      ],
+      "audio": [
+        {
+          "id": "d13da80788f847119e4bc91680e95ab0",
+          "name": "Transition",
+          "source": {
+            "scope": "builtin",
+            "path": "sounds/transitions/whoosh.wav"
+          },
+          "startMs": 0,
+          "trimStartMs": 0,
+          "volume": 0.5,
+          "fadeInMs": 0,
+          "fadeOutMs": 0,
+          "loop": false,
+          "muted": false
+        }
+      ],
+      "transitionIn": {
+        "kind": {
+          "type": "zoom"
+        },
+        "durationMs": 450,
+        "easing": "easeOut"
+      },
+      "data": {}
+    }
+  ],
+  "music": [],
+  "sample": {
+    "definition": "A tool used for writing or drawing.",
+    "pronunciation": "/ˈpensəl/",
+    "word": "Pencil"
+  }
+}

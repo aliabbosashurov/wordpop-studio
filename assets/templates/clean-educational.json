@@ -1,0 +1,1107 @@
+{
+  "formatVersion": 1,
+  "id": "builtin.clean-educational",
+  "name": "Clean Educational",
+  "description": "Warm off-white paper, navy type, yellow accents and a teal countdown ring.",
+  "builtin": true,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": {
+      "num": 30,
+      "den": 1
+    }
+  },
+  "theme": {
+    "background": "#FAF6EE",
+    "text": "#1B2A4A",
+    "accent": "#F4C430",
+    "secondary": "#149C94",
+    "headingFont": {
+      "family": "Poppins",
+      "weight": 800,
+      "italic": false
+    },
+    "bodyFont": {
+      "family": "Inter",
+      "weight": 500,
+      "italic": false
+    }
+  },
+  "intro": [],
+  "item": [
+    {
+      "id": "a8a6b7ace1ed43b8b553ff31964cd2a1",
+      "name": "Question",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": "#FAF6EE"
+        }
+      },
+      "elements": [
+        {
+          "id": "f6840b58fbc748dd9957dbef8bab5f8f",
+          "name": "Accent circle",
+          "transform": {
+            "x": 760.0,
+            "y": -160.0,
+            "width": 460.0,
+            "height": 460.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.9,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#F4C430"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "3e60c794410044d5b68ac6933b12d1de",
+          "name": "Teal circle",
+          "transform": {
+            "x": -140.0,
+            "y": 1660.0,
+            "width": 360.0,
+            "height": 360.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.16,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#149C94"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "94ca7e5422e64b518f8be2c72fd9b55e",
+          "name": "Badge",
+          "transform": {
+            "x": 380.0,
+            "y": 150.0,
+            "width": 320.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 450,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "QUIZ TIME",
+            "style": {
+              "font": {
+                "family": "Poppins",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 30.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 4.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#F4C430"
+              },
+              "padding": 12.0,
+              "cornerRadius": 38.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 14.0
+            }
+          }
+        },
+        {
+          "id": "67a9b9216906421782e8c3880a73588b",
+          "name": "Title",
+          "transform": {
+            "x": 90.0,
+            "y": 260.0,
+            "width": 900.0,
+            "height": 230.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "slideIn",
+                "direction": "up",
+                "distance": 40.0
+              },
+              "anchor": "start",
+              "delayMs": 100,
+              "durationMs": 500,
+              "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 100,
+              "durationMs": 400,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "What is this called?",
+            "style": {
+              "font": {
+                "family": "Poppins",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 84.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 33.600002
+            }
+          }
+        },
+        {
+          "id": "434c1dce9b43445793e4255edc63ba43",
+          "name": "Photo card",
+          "transform": {
+            "x": 110.0,
+            "y": 540.0,
+            "width": 860.0,
+            "height": 860.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "scaleIn",
+                "from": 0.9
+              },
+              "anchor": "start",
+              "delayMs": 200,
+              "durationMs": 550,
+              "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 200,
+              "durationMs": 350,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "cornerRadius": 56.0,
+            "shadow": {
+              "color": "#1B2A4A26",
+              "offset": {
+                "x": 0.0,
+                "y": 18.0
+              },
+              "blur": 40.0
+            }
+          }
+        },
+        {
+          "id": "6ce7ec1fc9db4cd08b5ceb3e04d8d4cf",
+          "name": "Photo",
+          "transform": {
+            "x": 140.0,
+            "y": 570.0,
+            "width": 800.0,
+            "height": 800.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "scaleIn",
+                "from": 0.9
+              },
+              "anchor": "start",
+              "delayMs": 200,
+              "durationMs": 550,
+              "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 200,
+              "durationMs": 350,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "image",
+            "binding": "image",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 40.0
+          }
+        },
+        {
+          "id": "b7f3302ff1f84889b434e4f79a0552e8",
+          "name": "Timer",
+          "transform": {
+            "x": 400.0,
+            "y": 1500.0,
+            "width": 280.0,
+            "height": 280.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 600
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 400,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "timer",
+            "preset": "progressRing",
+            "countdownMs": 3000,
+            "style": {
+              "primary": "#149C94",
+              "track": "#E9E4D8",
+              "textColor": "#1B2A4A",
+              "background": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "thickness": 22.0,
+              "font": {
+                "family": "Poppins",
+                "weight": 700,
+                "italic": false
+              },
+              "fontScale": 0.42,
+              "showNumber": true,
+              "segments": 12
+            },
+            "sounds": {
+              "tick": {
+                "scope": "builtin",
+                "path": "sounds/timer/tick.wav"
+              },
+              "finish": {
+                "scope": "builtin",
+                "path": "sounds/countdown/time-up.wav"
+              },
+              "volume": 0.7
+            }
+          }
+        }
+      ],
+      "audio": [],
+      "transitionIn": {
+        "kind": {
+          "type": "cut"
+        },
+        "durationMs": 0,
+        "easing": "linear"
+      },
+      "data": {}
+    },
+    {
+      "id": "2aa9b3b7538f43ada1199ac3a6f5ea46",
+      "name": "Answer",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": "#FAF6EE"
+        }
+      },
+      "elements": [
+        {
+          "id": "7e0ec9fcd94d45f482ac50bb8525b59f",
+          "name": "Accent circle",
+          "transform": {
+            "x": 760.0,
+            "y": -160.0,
+            "width": 460.0,
+            "height": 460.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.9,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#F4C430"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "9d830a0141da4aedb23f2ddebf569e61",
+          "name": "Teal circle",
+          "transform": {
+            "x": -140.0,
+            "y": 1660.0,
+            "width": 360.0,
+            "height": 360.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.16,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#149C94"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "3c4450b0b508445093f738a08887d4d5",
+          "name": "Photo card",
+          "transform": {
+            "x": 190.0,
+            "y": 240.0,
+            "width": 700.0,
+            "height": 700.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "cornerRadius": 52.0,
+            "shadow": {
+              "color": "#1B2A4A26",
+              "offset": {
+                "x": 0.0,
+                "y": 18.0
+              },
+              "blur": 40.0
+            }
+          }
+        },
+        {
+          "id": "a6a52b3cf24b486685194022923dbfe1",
+          "name": "Photo",
+          "transform": {
+            "x": 215.0,
+            "y": 265.0,
+            "width": 650.0,
+            "height": 650.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "image",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 36.0
+          }
+        },
+        {
+          "id": "f41a6976051d4271a669d124f6f7a322",
+          "name": "Word",
+          "transform": {
+            "x": 60.0,
+            "y": 1000.0,
+            "width": 960.0,
+            "height": 170.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 150,
+              "durationMs": 550,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "{{word}}",
+            "style": {
+              "font": {
+                "family": "Poppins",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 120.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "upper"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 48.0
+            }
+          }
+        },
+        {
+          "id": "13d0d591a1ca45108e5757bf5b326117",
+          "name": "Underline",
+          "transform": {
+            "x": 390.0,
+            "y": 1178.0,
+            "width": 300.0,
+            "height": 14.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "reveal",
+                "direction": "right"
+              },
+              "anchor": "start",
+              "delayMs": 400,
+              "durationMs": 350,
+              "easing": "easeInOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#F4C430"
+            },
+            "cornerRadius": 7.0
+          }
+        },
+        {
+          "id": "deca1a0a3d6c4052b730198097e43994",
+          "name": "Pronunciation",
+          "transform": {
+            "x": 90.0,
+            "y": 1215.0,
+            "width": 900.0,
+            "height": 100.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 450,
+              "durationMs": 400,
+              "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "slideIn",
+                "direction": "up",
+                "distance": 20.0
+              },
+              "anchor": "start",
+              "delayMs": 450,
+              "durationMs": 400,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "{{pronunciation}}",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "italic": false
+              },
+              "size": 60.0,
+              "color": "#149C94",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 24.0
+            }
+          }
+        },
+        {
+          "id": "a26c36ae2c0842999ec11d592a0dbf0b",
+          "name": "Definition",
+          "transform": {
+            "x": 110.0,
+            "y": 1370.0,
+            "width": 860.0,
+            "height": 260.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 650,
+              "durationMs": 400,
+              "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "slideIn",
+                "direction": "up",
+                "distance": 40.0
+              },
+              "anchor": "start",
+              "delayMs": 650,
+              "durationMs": 450,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "“{{definition}}”",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 500,
+                "italic": false
+              },
+              "size": 46.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "padding": 40.0,
+              "cornerRadius": 36.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 18.4
+            }
+          }
+        }
+      ],
+      "audio": [
+        {
+          "id": "070f8d68b8554b06a1990c0e7a40ec81",
+          "name": "Answer reveal",
+          "source": {
+            "scope": "builtin",
+            "path": "sounds/answer-reveal/chime.wav"
+          },
+          "startMs": 120,
+          "trimStartMs": 0,
+          "volume": 0.8,
+          "fadeInMs": 0,
+          "fadeOutMs": 0,
+          "loop": false,
+          "muted": false
+        }
+      ],
+      "transitionIn": {
+        "kind": {
+          "type": "crossfade"
+        },
+        "durationMs": 400,
+        "easing": "easeInOut"
+      },
+      "data": {}
+    }
+  ],
+  "outro": [
+    {
+      "id": "a1be565516e44f4489781c9f0f4b53e4",
+      "name": "Complete",
+      "durationMs": 3000,
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": "#FAF6EE"
+        }
+      },
+      "elements": [
+        {
+          "id": "62e93ad1e9694a799afbf60603ce9d1d",
+          "name": "Accent circle",
+          "transform": {
+            "x": 760.0,
+            "y": -160.0,
+            "width": 460.0,
+            "height": 460.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.9,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#F4C430"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "20e8a6609a394af0b6ec0ac7614e5a94",
+          "name": "Teal circle",
+          "transform": {
+            "x": -140.0,
+            "y": 1660.0,
+            "width": 360.0,
+            "height": 360.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 0.16,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 500,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#149C94"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "fa570c688dfc4b2586e07f2b09402c8f",
+          "name": "Headline",
+          "transform": {
+            "x": 90.0,
+            "y": 640.0,
+            "width": 900.0,
+            "height": 360.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "pop"
+              },
+              "anchor": "start",
+              "delayMs": 100,
+              "durationMs": 550,
+              "easing": "backOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "How many did you get right?",
+            "style": {
+              "font": {
+                "family": "Poppins",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 92.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 36.8
+            }
+          }
+        },
+        {
+          "id": "d482629431af47c69bd0ceefc646bdc9",
+          "name": "Call to action",
+          "transform": {
+            "x": 150.0,
+            "y": 1080.0,
+            "width": 780.0,
+            "height": 130.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [
+            {
+              "kind": {
+                "type": "slideIn",
+                "direction": "up",
+                "distance": 60.0
+              },
+              "anchor": "start",
+              "delayMs": 400,
+              "durationMs": 500,
+              "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "fadeIn"
+              },
+              "anchor": "start",
+              "delayMs": 400,
+              "durationMs": 400,
+              "easing": "easeOut"
+            }
+          ],
+          "content": {
+            "type": "text",
+            "content": "Follow for a new word every day",
+            "style": {
+              "font": {
+                "family": "Poppins",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 44.0,
+              "color": "#1B2A4A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#F4C430"
+              },
+              "padding": 24.0,
+              "cornerRadius": 65.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 17.6
+            }
+          }
+        }
+      ],
+      "audio": [
+        {
+          "id": "0d45db31774f46b185cea18eb583a131",
+          "name": "Transition",
+          "source": {
+            "scope": "builtin",
+            "path": "sounds/transitions/whoosh.wav"
+          },
+          "startMs": 0,
+          "trimStartMs": 0,
+          "volume": 0.5,
+          "fadeInMs": 0,
+          "fadeOutMs": 0,
+          "loop": false,
+          "muted": false
+        }
+      ],
+      "transitionIn": {
+        "kind": {
+          "type": "crossfade"
+        },
+        "durationMs": 400,
+        "easing": "easeInOut"
+      },
+      "data": {}
+    }
+  ],
+  "music": [],
+  "sample": {
+    "definition": "A tool used for writing or drawing.",
+    "pronunciation": "/ˈpensəl/",
+    "word": "Pencil"
+  }
+}

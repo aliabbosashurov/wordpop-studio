@@ -1,0 +1,18 @@
+[package]
+name = "wordpop-media"
+description = "FFmpeg / FFprobe integration: discovery, probing, audio mixing, H.264 encoding and output verification."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wordpop-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+ts-rs.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
