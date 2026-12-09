@@ -1,0 +1,20 @@
+[package]
+name = "wordpop-graphics"
+description = "Deterministic CPU rasterizer for WordPop compositions (shapes, images, typography, timers, transitions)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wordpop-core.workspace = true
+wordpop-animation.workspace = true
+tiny-skia.workspace = true
+cosmic-text.workspace = true
+image.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+image.workspace = true
