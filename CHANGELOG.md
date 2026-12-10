@@ -20,7 +20,7 @@ First public release.
   effects, and a play button next to every sound picker.
 - Create videos from pasted JSON, or in bulk from a CSV file.
 - H.264 MP4 export at 1080×1920, 30 fps, through FFmpeg, with output verification.
-- Layouts that keep text and timers inside the safe area of YouTube Shorts and TikTok.
+- Layouts that keep text and timers inside the safe area common to Instagram Reels, YouTube Shorts and TikTok.
 - Resizable settings panel, white mode that follows the system appearance, undo and redo, and a native
   menu bar with keyboard shortcuts.
 - Every launch starts with a clean session; temporary caches are cleared at startup.

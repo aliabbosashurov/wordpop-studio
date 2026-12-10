@@ -67,7 +67,7 @@ elements by **name**, so keep these roles:
 | `Headline`, `Call to action` | The closing screen |
 | `Flag`, `Progress` | Language flag and the `1/3` counter (added automatically) |
 
-Layout rules, so videos look right inside Shorts and TikTok:
+Layout rules, so videos look right inside vertical-video apps (Reels, Shorts, TikTok):
 
 - The canvas is 1080 × 1920. Keep important content between about y = 200 and y = 1560, and keep the
   right-hand edge clear in the lower half.

@@ -5,7 +5,7 @@
 # WordPop Studio
 
 **Vertical vocabulary quiz videos from a word and a photo.**<br>
-Offline. Made for YouTube Shorts and TikTok. Runs on your Mac.
+Offline, on your Mac. Exports 9:16 video for Instagram Reels, YouTube Shorts, TikTok and any other vertical feed.
 
 [![Release](https://img.shields.io/github/v/release/aliabbosashurov/wordpop-studio?style=flat-square&color=F5B63D)](https://github.com/aliabbosashurov/wordpop-studio/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f2f33?style=flat-square)](LICENSE)
@@ -31,7 +31,7 @@ Offline. Made for YouTube Shorts and TikTok. Runs on your Mac.
 
 WordPop Studio turns a list of words into short quiz videos: a photo, the question *"What is this
 called?"*, a countdown, then the answer with its pronunciation. You pick a template, drop in the
-photos and words, and export an MP4 that is ready to upload.
+photos and words, and export a 9:16 MP4 that is ready to upload to any vertical-video platform.
 
 It is a desktop app, not a web service. Rendering happens on your machine, nothing is uploaded, and
 there is no generative AI in the pipeline: every frame is composed from the template, your photos and
@@ -45,8 +45,8 @@ your text.
 - The answer appears where the countdown was, so the picture never jumps. It stays for one second by
   default; you can change that from half a second to five.
 - A language flag in the corner tells viewers which language the vocabulary is in. Ten flags are included.
-- Layouts keep every important element inside the safe area of Shorts and TikTok, away from the
-  buttons and captions the apps draw on top.
+- Layouts keep every important element inside the safe area that vertical-video apps (Reels, Shorts,
+  TikTok) leave free, away from the buttons and captions drawn on top.
 - Export is 1080 × 1920, 30 fps, H.264 MP4.
 
 **Templates**
