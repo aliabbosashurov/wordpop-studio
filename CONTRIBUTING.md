@@ -95,7 +95,7 @@ redistribution.
 - Write commit messages in the imperative, with a short prefix that names the area, for example
   `feat(project): add Polaroid template` or `fix(media): handle missing ffprobe`.
 - Describe *why* in the pull request, and include a screenshot or a short clip for anything visual.
-- Make sure the three checks above pass. CI runs them on every pull request.
+- Make sure the three checks above pass before you open the pull request.
 
 ## Reporting bugs and requesting features
 
