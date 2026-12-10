@@ -25,6 +25,7 @@ describe("jobSpec", () => {
     expect(s.title).toBe("What is this called?");
     expect(s.closing).toEqual({ headline: "Bye", callToAction: "Follow" });
     expect(s.flag).toBe("us");
+    expect(s.answerSeconds).toBe(1.5);
     expect(s.videos[0]!.entries.length).toBe(2);
   });
 
@@ -37,15 +38,17 @@ describe("jobSpec", () => {
     const bad = JSON.stringify({ template: "Nope", flag: "xx", videos: [{ name: "a", entries: [{ word: "" }] }] });
     expect(parseSpec(bad, templates).errors.length).toBe(3);
     expect(parseSpec("{", templates).errors[0]).toContain("Not valid JSON");
+    expect(parseSpec(JSON.stringify({ answerSeconds: 30, videos: [{ name: "a", entries: [{ word: "x" }] }] }), templates).errors[0]).toContain("answerSeconds");
   });
 
   it("applies overrides, flag aliases and per-video flags", () => {
-    const spec = { template: "beta", flag: "German", title: "Wie heißt das?", videos: [{ name: "v", flag: "fr", entries: [{ word: " Cat ", image: "/x.png", removeBackground: true }] }] };
+    const spec = { template: "beta", flag: "German", title: "Wie heißt das?", answerSeconds: 2, videos: [{ name: "v", flag: "fr", entries: [{ word: " Cat ", image: "/x.png", removeBackground: true }] }] };
     const { spec: ok } = parseSpec(JSON.stringify(spec), templates);
     const job = buildJob(ok!, ok!.videos[0]!, templates, templates[0]!);
     expect(job.template.name).toBe("Beta");
     expect((job.template.item[0]!.elements[0]!.content as { content: string }).content).toBe("Wie heißt das?");
     expect(JSON.stringify(job.template)).toContain("flags/fr.png");
+    expect(job.template.item[1]!.durationMs).toBe(2000);
     expect(job.rows).toEqual([{ word: "Cat", pronunciation: "", image: "/x.png", remove_bg: "1" }]);
     expect(imagePaths(ok!)).toEqual(["/x.png"]);
   });

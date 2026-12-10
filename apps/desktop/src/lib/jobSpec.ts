@@ -26,6 +26,8 @@ export interface JobSpec {
   flag?: string;
   title?: string;
   countdownSeconds?: number;
+  /** How long the answer stays on screen. */
+  answerSeconds?: number;
   music?: string;
   musicVolume?: number;
   closing?: { headline?: string; callToAction?: string };
@@ -51,6 +53,7 @@ export function sampleSpec(t: Template, rows: Row[]): JobSpec {
     flag,
     title: textOf(t, "Title") ?? "What is this called?",
     countdownSeconds: timer?.content.type === "timer" ? timer.content.countdownMs / 1000 : 3,
+    answerSeconds: D.answerSeconds(t),
     music: music?.source.scope === "absolute" ? music.source.path : "",
     musicVolume: music?.volume ?? 0.35,
     closing: { headline: textOf(t, "Headline") ?? "", callToAction: textOf(t, "Call to action", "Subline") ?? "" },
@@ -82,6 +85,9 @@ export function parseSpec(text: string, templates: Template[]): Parsed {
   if (spec.flag !== undefined && !D.languageCode(String(spec.flag))) errors.push(`Unknown flag “${spec.flag}”. Use one of: ${D.LANGUAGES.map((l) => l.code).join(", ")}.`);
   if (spec.countdownSeconds !== undefined && !(typeof spec.countdownSeconds === "number" && spec.countdownSeconds >= 1 && spec.countdownSeconds <= 15)) {
     errors.push("countdownSeconds must be a number from 1 to 15.");
+  }
+  if (spec.answerSeconds !== undefined && !(typeof spec.answerSeconds === "number" && spec.answerSeconds >= 0.5 && spec.answerSeconds <= 10)) {
+    errors.push("answerSeconds must be a number from 0.5 to 10.");
   }
   if (!Array.isArray(spec.videos) || spec.videos.length === 0) {
     errors.push("videos must be a list with at least one video.");
@@ -122,6 +128,7 @@ export function buildJob(spec: JobSpec, video: JobVideo, templates: Template[], 
   if (spec.closing?.headline) D.eachText(t, ["Headline"], (x) => (x.content = spec.closing!.headline!));
   if (spec.closing?.callToAction) D.eachText(t, ["Call to action", "Subline"], (x) => (x.content = spec.closing!.callToAction!));
   if (spec.countdownSeconds !== undefined) D.setCountdown(t, spec.countdownSeconds);
+  if (spec.answerSeconds !== undefined) D.setAnswerSeconds(t, spec.answerSeconds);
   if (spec.music?.trim()) D.setMusic(t, { scope: "absolute", path: spec.music.trim() }, spec.musicVolume ?? 0.35);
   const flag = D.languageCode(video.flag ?? spec.flag ?? "us");
   if (flag) D.setFlag(t, flag);
@@ -141,7 +148,7 @@ Rules:
 - "videos": one object per video. Each has a unique "name" and "entries" (1 or more questions, played in order; a counter 1/3, 2/3, 3/3 is shown when there are several).
 - Each entry: "word" (required), "pronunciation" (IPA text, optional), "image" (absolute file path to a jpg/png/webp — use the paths I give you, otherwise leave ""), "removeBackground" (true to cut the main object out of the photo, false for PNGs that are already transparent).
 - "flag": language of the vocabulary shown as a flag: ${D.LANGUAGES.map((l) => `${l.code} (${l.name})`).join(", ")}. Default "us".
-- "template": one of the template names I use. Keep the other top-level fields (title, countdownSeconds, music, closing) as in the sample unless I ask otherwise.
+- "template": one of the template names I use. "countdownSeconds" is the countdown length and "answerSeconds" is how long the answer stays on screen (0.5 to 10, default 1). Keep the other top-level fields (title, music, closing) as in the sample unless I ask otherwise.
 
 Sample:
 ${JSON.stringify(sample, null, 2)}

@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "c97fa795a90946fbaa34fd1657678664",
+      "id": "a235d49b64b84fb9a56e1cccd1589036",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "cc068c4085e7417e84d8d2f36bd77f44",
+          "id": "ab718ff4911f435d8e6441636b081ba8",
           "name": "Photo",
           "transform": {
             "x": 0.0,
@@ -86,7 +86,7 @@
           }
         },
         {
-          "id": "cb9e65fc07c34edc9ef2018659c2ccfd",
+          "id": "7699002b1cbf469dade0189204103d68",
           "name": "Panel",
           "transform": {
             "x": 0.0,
@@ -116,7 +116,7 @@
           }
         },
         {
-          "id": "8ad41a440db94319bcc0f5f75b63b7a9",
+          "id": "ea1e5edcd94e48c4a3e4361eed522756",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -179,7 +179,7 @@
           }
         },
         {
-          "id": "2b6e139481954811978396797d6409a6",
+          "id": "3a00d440837a4f73948189db96849d20",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -251,7 +251,7 @@
           }
         },
         {
-          "id": "c24561c827ff43ecbd2c65513951aca7",
+          "id": "9946f103b4c947f2b5062b0c2ec760f3",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -291,7 +291,7 @@
           }
         },
         {
-          "id": "4a49d1058bb840ab870303e90b1a1294",
+          "id": "39466631286f42b28c4f9502a881f4af",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -353,9 +353,9 @@
       "data": {}
     },
     {
-      "id": "45a5de7855b740dbb373c40a79c74c69",
+      "id": "4efa354ed2cb482dbfe6bb33e36d50f9",
       "name": "Answer",
-      "durationMs": 1500,
+      "durationMs": 1000,
       "background": {
         "fill": {
           "type": "solid",
@@ -364,7 +364,7 @@
       },
       "elements": [
         {
-          "id": "51a8e402d290403aa3f722852548886e",
+          "id": "f68816256c58405b9afddbd908d83c65",
           "name": "Photo",
           "transform": {
             "x": 0.0,
@@ -397,7 +397,7 @@
           }
         },
         {
-          "id": "7db1ed0a89014fe99301723bdf57774b",
+          "id": "49c7fcd9569941a986c4a606f4935360",
           "name": "Panel",
           "transform": {
             "x": 0.0,
@@ -427,7 +427,7 @@
           }
         },
         {
-          "id": "904d7a35c11a448ab09ff55899aac392",
+          "id": "c38f60a2d00d4d1781e9b61cefa2de37",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -478,7 +478,7 @@
           }
         },
         {
-          "id": "037a72b00c0d4fbeb600c79cb6a5abeb",
+          "id": "6e12bac7aec84a02a9f9bb2f04e30d32",
           "name": "Word",
           "transform": {
             "x": 60.0,
@@ -539,7 +539,7 @@
           }
         },
         {
-          "id": "7d09a67fb7514f609673ffcb3c2657ee",
+          "id": "df7e3fd9309644fc80b635ed1d8325ab",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
@@ -600,7 +600,7 @@
           }
         },
         {
-          "id": "bab62545583d4fefae597b0dd7766c5d",
+          "id": "9f952b46eb6e4f9c9e9b1f51f915f0b2",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -640,7 +640,7 @@
           }
         },
         {
-          "id": "e3a1f516e2684493a473552e17e5dc51",
+          "id": "76259726f4dd4d59a0ae526ad72abfbd",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -693,7 +693,7 @@
       ],
       "audio": [
         {
-          "id": "b21770aef03248f49408a0de61f9b17f",
+          "id": "d05e59bccc974264835fb53ffff2c944",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -720,7 +720,7 @@
   ],
   "outro": [
     {
-      "id": "b2a2509c11274a6ab27365f3defd71d4",
+      "id": "5004f74c87fa406484ead7153e40718a",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -731,7 +731,7 @@
       },
       "elements": [
         {
-          "id": "c336be7007ce49a3bb5abcec6d09a9cb",
+          "id": "5d79f0f638b34265874c01cdcbc89e2b",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -784,7 +784,7 @@
           }
         },
         {
-          "id": "16f5fd7228564f0e89fae57d0535bf25",
+          "id": "5f461f927a0a46b5896d18dca67de392",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -849,7 +849,7 @@
       ],
       "audio": [
         {
-          "id": "3cf7c70ec19948f78a3583207f155583",
+          "id": "76c1155ed3c04db1a39f1a0082490284",
           "name": "Transition",
           "source": {
             "scope": "builtin",

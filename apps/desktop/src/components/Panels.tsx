@@ -214,10 +214,11 @@ function TimerSection() {
   const timer = el.content;
   const set = (fn: (x: typeof timer) => void) => edit((d) => D.eachTimer(d, fn));
   return (
-    <Section icon={<TimerIcon size={16} />} title="Timer" summary={`${PRESETS.find((p) => p.value === timer.preset)?.label} · ${timer.countdownMs / 1000}s`}>
+    <Section icon={<TimerIcon size={16} />} title="Timer" summary={`${PRESETS.find((p) => p.value === timer.preset)?.label} · ${timer.countdownMs / 1000}s · answer ${D.answerSeconds(t!)}s`}>
       <Toggle label="Show timer" checked={el.visible} onChange={(v) => edit((d) => D.setVisible(d, ["Timer"], v))} />
       <Field label="Style"><Select value={timer.preset} options={PRESETS} onChange={(v) => set((x) => (x.preset = v))} /></Field>
       <Field label="Duration"><Slider value={timer.countdownMs / 1000} min={1} max={15} step={1} unit="s" onChange={(v) => edit((d) => D.setCountdown(d, v))} /></Field>
+      <Field label="Answer time" hint="How long the answer stays on screen."><Slider value={D.answerSeconds(t!)} min={0.5} max={5} step={0.5} unit="s" onChange={(v) => edit((d) => D.setAnswerSeconds(d, v))} /></Field>
       <Field label="Color"><ColorField value={timer.style.primary} onChange={(v) => set((x) => (x.style.primary = v))} /></Field>
       <Field label="Size"><Slider value={el.transform.scale} min={0.5} max={1.8} step={0.05} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.elementsNamed(d, "Timer").forEach((e) => (e.transform.scale = v)))} /></Field>
       <Advanced>
