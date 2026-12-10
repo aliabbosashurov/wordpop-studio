@@ -1348,6 +1348,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "wordpop-compose"
+version = "0.1.0"
+dependencies = [
+ "tracing",
+ "wordpop-assets",
+ "wordpop-core",
+ "wordpop-graphics",
+ "wordpop-project",
+]
+
+[[package]]
 name = "wordpop-core"
 version = "0.1.0"
 dependencies = [

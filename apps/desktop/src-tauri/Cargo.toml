@@ -1,0 +1,38 @@
+[package]
+name = "wordpop-studio"
+description = "WordPop Studio desktop application (Tauri 2 shell, IPC commands and application services)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+default-run = "wordpop-studio"
+
+[lib]
+name = "wordpop_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[dependencies]
+wordpop-core.workspace = true
+wordpop-animation.workspace = true
+wordpop-graphics.workspace = true
+wordpop-assets.workspace = true
+wordpop-project.workspace = true
+wordpop-media.workspace = true
+wordpop-rendering.workspace = true
+wordpop-compose.workspace = true
+tauri = { version = "2.13.0", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2.9.0"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+ts-rs.workspace = true
+chrono.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
