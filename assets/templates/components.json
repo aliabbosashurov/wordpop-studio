@@ -6,7 +6,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "27218467185f472592ebf6e65d495ee0",
+        "id": "0d6d23ea7519431598e1f002e58b7045",
         "name": "Minimal Circle",
         "transform": {
           "x": 400.0,
@@ -75,7 +75,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "60471e54731f4d2cb865b2a826cf6707",
+        "id": "2f70c9a1322b4f07bc3450f694f3e378",
         "name": "Progress Ring",
         "transform": {
           "x": 400.0,
@@ -148,7 +148,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "4855f93781d84fea94ef04c3662dd783",
+        "id": "a870988664b14780982bef41e21ac59e",
         "name": "Big Number",
         "transform": {
           "x": 400.0,
@@ -221,7 +221,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "1fa7e4f5509845d3a2060f4e38289c84",
+        "id": "a85c41d2599241ad9d45a511dfcc1db1",
         "name": "Progress Bar",
         "transform": {
           "x": 140.0,
@@ -290,7 +290,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "d50dba7b25af48f6a465364d70409cfd",
+        "id": "f13232147f724a47ad5053facdc96b54",
         "name": "Radial",
         "transform": {
           "x": 400.0,
@@ -359,7 +359,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "4063ebc27bd744b1acd4506f004c2329",
+        "id": "2e108e9dc13c4f30ae0f73641f245bd9",
         "name": "Digital",
         "transform": {
           "x": 340.0,
@@ -432,7 +432,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "9fb6c122b25b4790a8e507df1f6ae228",
+        "id": "3a72079435af4ce58f563968dce961e9",
         "name": "Segmented",
         "transform": {
           "x": 400.0,
@@ -501,7 +501,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "a693f9e9c702418c935b6ebf04d0dc44",
+        "id": "9ae6665cfdc94fc581e84f43237200b5",
         "name": "Question",
         "transform": {
           "x": 90.0,
@@ -573,7 +573,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "c3f34e6aa4e64b84ba1a6ebd4d4a13e3",
+        "id": "c56debba85f54e4faa17a4c3fae0b3b2",
         "name": "Word",
         "transform": {
           "x": 60.0,
@@ -634,7 +634,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "038bab9c29bc49459bde82b1b3e39811",
+        "id": "8a65e0da6927481db465878b59958536",
         "name": "Pronunciation",
         "transform": {
           "x": 90.0,
@@ -695,7 +695,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "a6fa773533294f6ab863c804a1cbfead",
+        "id": "b08be17b25304243bf5e6fd8c4a288f8",
         "name": "Badge",
         "transform": {
           "x": 380.0,
@@ -764,7 +764,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "5e0943b7394a4022823b9ce3932c4d19",
+        "id": "4ce03edeff9d416fa0abd7515beb9d62",
         "name": "Answer panel",
         "transform": {
           "x": 90.0,
@@ -812,7 +812,7 @@
         }
       },
       {
-        "id": "2a6c1043c69d4793bd4cd289f51fd777",
+        "id": "523e77be15cb4bf39320a3756af29e89",
         "name": "Word",
         "transform": {
           "x": 120.0,
@@ -865,7 +865,7 @@
         }
       },
       {
-        "id": "7b5e0b493994497aac20a8cb049dc029",
+        "id": "1381c526bf7445628ffa344fb2fb970f",
         "name": "Pronunciation",
         "transform": {
           "x": 120.0,
@@ -926,7 +926,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "5764ffa5ea4a42a08e08e8ae4c35c762",
+        "id": "6e73f5dcbc994b7983d72b359d929c84",
         "name": "Definition",
         "transform": {
           "x": 110.0,
@@ -1006,7 +1006,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "4dad2de09e824a2a9c790696a8d1b031",
+        "id": "fabc8a3a67bc4af2bfb60bd1b9ece8d6",
         "name": "Card",
         "transform": {
           "x": 110.0,
@@ -1052,7 +1052,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "e039b8fb07094446af9d5d835a022426",
+        "id": "a1c31680d6f54f1e86f46e64e4dee0c7",
         "name": "Caption",
         "transform": {
           "x": 190.0,
@@ -1111,7 +1111,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "e6a177442d5c421f999f7f7398aa7503",
+        "id": "2fb68bead7ea4c369f2f7b54c6794e60",
         "name": "Circle",
         "transform": {
           "x": 760.0,
@@ -1149,7 +1149,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "995fffbf5bcd41a28bddf5c4d7dd9d86",
+        "id": "aed03defe8dd44ac9fb2e456a38f0df2",
         "name": "Ring",
         "transform": {
           "x": 80.0,
@@ -1187,7 +1187,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "27d14390902f49b0a612855f7a59631c",
+        "id": "34403ff8c2344f469adbd3c8b3985399",
         "name": "Divider",
         "transform": {
           "x": 390.0,
@@ -1236,7 +1236,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "63991e11160e466889368723e26c8aeb",
+        "id": "55f3e4479b1f430b810b4fa29415d526",
         "name": "Shadow card",
         "transform": {
           "x": 240.0,
@@ -1282,7 +1282,7 @@
     "builtin": true,
     "elements": [
       {
-        "id": "d40365a78ef94c69896e5f2b54e011be",
+        "id": "ae2d7e69afa743d2ad16c62e6e20ee23",
         "name": "Dot",
         "transform": {
           "x": 400.0,
@@ -1312,7 +1312,7 @@
         }
       },
       {
-        "id": "86366eee591d4c5180a60858dfaed274",
+        "id": "e425896efe8249c883bf52d17836f2f8",
         "name": "Dot",
         "transform": {
           "x": 460.0,
@@ -1342,7 +1342,7 @@
         }
       },
       {
-        "id": "61bca8e1d7ed46b5ab81da831be7a80f",
+        "id": "9c8b6acaaf2e46fcb249cf92a7f2cae5",
         "name": "Dot",
         "transform": {
           "x": 520.0,
@@ -1372,7 +1372,7 @@
         }
       },
       {
-        "id": "929d4fc77933499daa20724f5eac41ee",
+        "id": "e41a7a5d6bc94eae91f974159aa7599d",
         "name": "Dot",
         "transform": {
           "x": 580.0,
@@ -1402,7 +1402,7 @@
         }
       },
       {
-        "id": "0b38fc63a10c4681bd9976bbd88691d4",
+        "id": "8455fd3c02f6401c81db07d2ce384c5e",
         "name": "Dot",
         "transform": {
           "x": 640.0,

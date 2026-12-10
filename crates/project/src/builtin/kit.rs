@@ -105,6 +105,24 @@ pub fn timer_style(primary: Color, track: Color, text: Color, font: &FontSpec) -
     }
 }
 
+/// Country flag badge (`assets/flags/<code>.png`, square artwork).
+pub fn flag(t: Transform, radius: f32, border: Option<Stroke>, code: &str) -> Element {
+    Element::new(
+        "Flag",
+        t,
+        ElementKind::Image(ImageProps {
+            source: Some(AssetRef::new(AssetScope::Builtin, format!("flags/{code}.png"))),
+            original: None,
+            binding: None,
+            fit: Fit::Cover,
+            crop: ImageCrop::FULL,
+            corner_radius: radius,
+            border,
+            shadow: None,
+        }),
+    )
+}
+
 /// Built-in sound reference (files live in the bundled `assets/sounds`).
 pub fn builtin_sound(path: &str) -> AssetRef {
     AssetRef::new(AssetScope::Builtin, format!("sounds/{path}"))

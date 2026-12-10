@@ -97,7 +97,7 @@ fn project_bundle_lifecycle() {
 fn template_store_crud_import_export() {
     let dir = tempfile::tempdir().unwrap();
     let store = TemplateStore::new(dir.path());
-    assert_eq!(store.list().len(), 3);
+    assert_eq!(store.list().len(), 11);
     assert!(store.delete(templates::CLEAN_EDUCATIONAL).is_err());
     let dup = store.duplicate(templates::CLEAN_EDUCATIONAL, Some("My Clean")).unwrap();
     assert!(!dup.builtin);
@@ -109,5 +109,5 @@ fn template_store_crud_import_export() {
     let imported = store.import(&exported).unwrap();
     assert_ne!(imported.id, renamed.id, "clashing id is replaced");
     store.delete(&renamed.id).unwrap();
-    assert_eq!(store.list().len(), 4, "3 built-in + imported copy");
+    assert_eq!(store.list().len(), 12, "11 built-in + imported copy");
 }

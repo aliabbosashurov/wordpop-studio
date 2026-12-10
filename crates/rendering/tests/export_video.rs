@@ -96,7 +96,7 @@ fn exports_a_verified_vocabulary_video() {
     let mut stages = Vec::new();
     let outcome = run_export(&ctx, &project, &indices, &output, &AtomicBool::new(false), &mut |p| stages.push(p.stage)).unwrap();
 
-    assert_eq!(outcome.frames, 5 * 60, "five 2-second scenes at 30 fps");
+    assert_eq!(outcome.frames, 270, "2 x (2s question + 1.5s answer) + 2s closing, at 30 fps");
     let report = outcome.verification.unwrap();
     assert!(report.passed, "{report:#?}");
     assert!(outcome.warnings.is_empty(), "{:?}", outcome.warnings);
@@ -107,7 +107,7 @@ fn exports_a_verified_vocabulary_video() {
     let tools = locate_tools(None).unwrap();
     let still = out_dir.join("e2e-answer-frame.png");
     let status = std::process::Command::new(&tools.ffmpeg)
-        .args(["-v", "error", "-y", "-ss", "3.5", "-i"])
+        .args(["-v", "error", "-y", "-ss", "3.0", "-i"])
         .arg(&output)
         .args(["-frames:v", "1"])
         .arg(&still)

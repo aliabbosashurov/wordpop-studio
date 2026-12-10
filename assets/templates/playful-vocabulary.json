@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "deb7a64aad734e28af9d6a9781fd2a9c",
+      "id": "476d5ddd279546ffbd8dbf08cb5d7c8f",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -52,7 +52,7 @@
       },
       "elements": [
         {
-          "id": "b0e7a8a0e5b7422d934e7e59502f2096",
+          "id": "a5647ec9ff7f414cb839ef36a63afcd7",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -79,7 +79,7 @@
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 4000,
+              "durationMs": 260,
               "easing": "linear"
             }
           ],
@@ -94,7 +94,7 @@
           }
         },
         {
-          "id": "c45fea6e76234832b6d534cda4673264",
+          "id": "945144d962f144f9a1bb77225eb5d2e1",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -121,7 +121,7 @@
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 4000,
+              "durationMs": 260,
               "easing": "linear"
             }
           ],
@@ -136,7 +136,7 @@
           }
         },
         {
-          "id": "2a81bcecd61045dfa448cd06bb89931b",
+          "id": "5d768604c3434da4b2c78b9d519e547a",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -163,7 +163,7 @@
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 4000,
+              "durationMs": 260,
               "easing": "linear"
             }
           ],
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "2aff96ca892b41fe963fa39796ba7051",
+          "id": "414ebd9004d84077931a3cd301986835",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -205,7 +205,7 @@
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 4000,
+              "durationMs": 260,
               "easing": "linear"
             }
           ],
@@ -220,7 +220,7 @@
           }
         },
         {
-          "id": "0b99bf0f5b544dfdb5f5bb5a571e7bc9",
+          "id": "c2b0440571b048468048628893823342",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -247,7 +247,7 @@
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 4000,
+              "durationMs": 260,
               "easing": "linear"
             }
           ],
@@ -262,13 +262,13 @@
           }
         },
         {
-          "id": "becf81e2b0424e378d48c77135649ffc",
+          "id": "960cbce36bc0485fa82ad4ad0d5b3f84",
           "name": "Title",
           "transform": {
             "x": 110.0,
-            "y": 180.0,
+            "y": 305.0,
             "width": 860.0,
-            "height": 250.0,
+            "height": 170.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -283,11 +283,12 @@
           "animations": [
             {
               "kind": {
-                "type": "pop"
+                "type": "scaleIn",
+                "from": 0.88
               },
               "anchor": "start",
-              "delayMs": 100,
-              "durationMs": 600,
+              "delayMs": 0,
+              "durationMs": 260,
               "easing": "backOut"
             }
           ],
@@ -327,13 +328,13 @@
           }
         },
         {
-          "id": "ed4ab8b4b51b4f6cbee66bb45d7141c9",
+          "id": "df23a3d4946d4549a348efc64e6cc150",
           "name": "Photo",
           "transform": {
-            "x": 150.0,
-            "y": 520.0,
-            "width": 780.0,
-            "height": 780.0,
+            "x": 180.0,
+            "y": 510.0,
+            "width": 720.0,
+            "height": 720.0,
             "rotation": -2.5,
             "scale": 1.0,
             "flipX": false,
@@ -349,21 +350,12 @@
             {
               "kind": {
                 "type": "scaleIn",
-                "from": 0.6
+                "from": 0.9
               },
               "anchor": "start",
-              "delayMs": 250,
-              "durationMs": 650,
+              "delayMs": 0,
+              "durationMs": 260,
               "easing": "backOut"
-            },
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 250,
-              "durationMs": 300,
-              "easing": "easeOut"
             }
           ],
           "content": {
@@ -384,13 +376,13 @@
           }
         },
         {
-          "id": "0cdda5c4fc5449b195c4e0488edccc91",
+          "id": "014e326cedcb47969baed56ea750c0ad",
           "name": "Timer",
           "transform": {
-            "x": 400.0,
-            "y": 1460.0,
-            "width": 280.0,
-            "height": 280.0,
+            "x": 378.0,
+            "y": 1300.0,
+            "width": 324.0,
+            "height": 324.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -400,17 +392,28 @@
           "visible": true,
           "locked": false,
           "timing": {
-            "startMs": 600
+            "startMs": 300,
+            "durationMs": 3250
           },
           "animations": [
             {
               "kind": {
-                "type": "pop"
+                "type": "scaleIn",
+                "from": 0.88
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 450,
+              "durationMs": 260,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "fadeOut"
+              },
+              "anchor": "end",
+              "delayMs": 0,
+              "durationMs": 220,
+              "easing": "easeIn"
             }
           ],
           "content": {
@@ -447,6 +450,97 @@
               "volume": 0.7
             }
           }
+        },
+        {
+          "id": "830e43722ec64504887b3c9432c08c5c",
+          "name": "Flag",
+          "transform": {
+            "x": 84.0,
+            "y": 205.0,
+            "width": 76.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
+            },
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 38.0,
+            "border": {
+              "color": "#FFFFFF",
+              "width": 7.0
+            }
+          }
+        },
+        {
+          "id": "4e6fc61972314faa9a827f06a91a4838",
+          "name": "Progress",
+          "transform": {
+            "x": 806.0,
+            "y": 205.0,
+            "width": 190.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "{{progress}}",
+            "style": {
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 36.0,
+              "color": "#FFFFFF",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FF7AA8"
+              },
+              "padding": 10.0,
+              "cornerRadius": 38.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 14.400001
+            }
+          }
         }
       ],
       "audio": [],
@@ -460,9 +554,9 @@
       "data": {}
     },
     {
-      "id": "c7345c9ad6e34ba580d371910e633728",
+      "id": "327847825d7e45ffa96e5b92de6cd436",
       "name": "Answer",
-      "durationMs": 4000,
+      "durationMs": 1500,
       "background": {
         "fill": {
           "type": "linearGradient",
@@ -481,7 +575,7 @@
       },
       "elements": [
         {
-          "id": "804aa6d4e59d4361912610e9256a43a2",
+          "id": "87b8f91ddfb34af284e1fc31510db8b3",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -499,19 +593,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1400
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 4000,
-              "easing": "linear"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -523,7 +605,7 @@
           }
         },
         {
-          "id": "8b31dd1f46f24abc881752ba84d9a1c3",
+          "id": "f7cdf5ed18f442459c14a30599570b88",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -541,19 +623,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1580
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 4000,
-              "easing": "linear"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -565,7 +635,7 @@
           }
         },
         {
-          "id": "92688f167eb8463cac62a0ada084bdac",
+          "id": "294df49e8e2d4e87a8f122efb4ed1481",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -583,19 +653,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1760
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 4000,
-              "easing": "linear"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -607,7 +665,7 @@
           }
         },
         {
-          "id": "1cfc2b59632c4fb7a5580a5e36c9d8af",
+          "id": "703d45d319bb4357b380351fa1909a96",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -625,19 +683,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1940
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 4000,
-              "easing": "linear"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -649,7 +695,7 @@
           }
         },
         {
-          "id": "751f66ce81b1438a8248d786f024a55c",
+          "id": "2106ad865a684b74aee318c860f597df",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -667,19 +713,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 2120
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 4000,
-              "easing": "linear"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -691,14 +725,69 @@
           }
         },
         {
-          "id": "c93f47aa6e9d458ab0a9577a7c18e751",
+          "id": "928600f4bf414bcbb52f1083d28aa5c9",
+          "name": "Title",
+          "transform": {
+            "x": 110.0,
+            "y": 305.0,
+            "width": 860.0,
+            "height": 170.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "What is this called?",
+            "style": {
+              "font": {
+                "family": "Fredoka",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 76.0,
+              "color": "#3B2C5A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "padding": 36.0,
+              "cornerRadius": 48.0,
+              "stroke": {
+                "color": "#FF7AA8",
+                "width": 6.0
+              }
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 30.4
+            }
+          }
+        },
+        {
+          "id": "c2d94d11e2374f18b708313739f2fb3d",
           "name": "Photo",
           "transform": {
-            "x": 230.0,
-            "y": 220.0,
-            "width": 620.0,
-            "height": 620.0,
-            "rotation": 2.5,
+            "x": 180.0,
+            "y": 510.0,
+            "width": 720.0,
+            "height": 720.0,
+            "rotation": -2.5,
             "scale": 1.0,
             "flipX": false,
             "flipY": false
@@ -720,21 +809,21 @@
               "width": 1.0,
               "height": 1.0
             },
-            "cornerRadius": 48.0,
+            "cornerRadius": 56.0,
             "border": {
               "color": "#FFFFFF",
-              "width": 16.0
+              "width": 18.0
             }
           }
         },
         {
-          "id": "379da258d9a04a0c9fa235357a922fe8",
+          "id": "021b2e30cd064f6d86205011d20c68c1",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 940.0,
+            "y": 1335.0,
             "width": 960.0,
-            "height": 190.0,
+            "height": 140.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -752,8 +841,8 @@
                 "type": "pop"
               },
               "anchor": "start",
-              "delayMs": 150,
-              "durationMs": 700,
+              "delayMs": 75,
+              "durationMs": 380,
               "easing": "elasticOut"
             }
           ],
@@ -793,11 +882,11 @@
           }
         },
         {
-          "id": "447362cef0e24778bf9629d0cf2e8f25",
+          "id": "1adb9f2559e64014ac9a59a1ad9da551",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1150.0,
+            "y": 1487.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -817,8 +906,8 @@
                 "type": "pop"
               },
               "anchor": "start",
-              "delayMs": 450,
-              "durationMs": 500,
+              "delayMs": 150,
+              "durationMs": 380,
               "easing": "backOut"
             }
           ],
@@ -854,13 +943,13 @@
           }
         },
         {
-          "id": "43e68bf554bc4f08b036378a936226b2",
-          "name": "Definition",
+          "id": "b01ebe5536124fa58fecc6c6c991349d",
+          "name": "Flag",
           "transform": {
-            "x": 110.0,
-            "y": 1320.0,
-            "width": 860.0,
-            "height": 280.0,
+            "x": 84.0,
+            "y": 205.0,
+            "width": 76.0,
+            "height": 76.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -872,39 +961,58 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "slideIn",
-                "direction": "up",
-                "distance": 80.0
-              },
-              "anchor": "start",
-              "delayMs": 650,
-              "durationMs": 550,
-              "easing": "easeOut"
+          "animations": [],
+          "content": {
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
             },
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 650,
-              "durationMs": 300,
-              "easing": "easeOut"
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 38.0,
+            "border": {
+              "color": "#FFFFFF",
+              "width": 7.0
             }
-          ],
+          }
+        },
+        {
+          "id": "246d85cd3eb143f5a54c74dd4b58307b",
+          "name": "Progress",
+          "transform": {
+            "x": 806.0,
+            "y": 205.0,
+            "width": 190.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
           "content": {
             "type": "text",
-            "content": "{{definition}}",
+            "content": "{{progress}}",
             "style": {
               "font": {
-                "family": "Nunito",
+                "family": "Fredoka",
                 "weight": 700,
                 "italic": false
               },
-              "size": 44.0,
-              "color": "#3B2C5A",
+              "size": 36.0,
+              "color": "#FFFFFF",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -914,21 +1022,21 @@
             "background": {
               "fill": {
                 "type": "solid",
-                "color": "#FFFFFF"
+                "color": "#FF7AA8"
               },
-              "padding": 40.0,
-              "cornerRadius": 44.0
+              "padding": 10.0,
+              "cornerRadius": 38.0
             },
             "autoFit": {
               "enabled": true,
-              "minSize": 17.6
+              "minSize": 14.400001
             }
           }
         }
       ],
       "audio": [
         {
-          "id": "6b21ccca5c3a42c8abd83a51f611db97",
+          "id": "89baa65309e1454d9c9262cac53b4311",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -945,17 +1053,17 @@
       ],
       "transitionIn": {
         "kind": {
-          "type": "zoom"
+          "type": "crossfade"
         },
-        "durationMs": 450,
-        "easing": "easeOut"
+        "durationMs": 150,
+        "easing": "easeInOut"
       },
       "data": {}
     }
   ],
   "outro": [
     {
-      "id": "5fce669b35e94e92bf3a9871465357e9",
+      "id": "6199a5143c304c608e5183c9705d2254",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -976,7 +1084,7 @@
       },
       "elements": [
         {
-          "id": "8a9bb30c9dac46efad5e8fe8188d40ba",
+          "id": "11d1ee15fd9b436b9e4390c0c6d86b88",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -1018,7 +1126,7 @@
           }
         },
         {
-          "id": "7e6bcb90a150415c9fe6d05ae36333d7",
+          "id": "90e985e29f9449208d055a0ae518a392",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -1060,7 +1168,7 @@
           }
         },
         {
-          "id": "9ded68c33f184ed48ac8fb27a3505817",
+          "id": "31709bc0e45b4c3c9edde6adebf8e111",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -1102,7 +1210,7 @@
           }
         },
         {
-          "id": "de47f4817dd446738a84b623d41e4088",
+          "id": "50703adc0b2a4b3e95ae6dfa7d567243",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -1144,7 +1252,7 @@
           }
         },
         {
-          "id": "3b5ba0dac3e7411d97b3ce03491cb316",
+          "id": "38f67ba888944c2faac2abdd865bf7d1",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -1186,7 +1294,7 @@
           }
         },
         {
-          "id": "18b2b6d75fbb43909115314a5e4a27d7",
+          "id": "0c53b48dff2441cd8187e83e297d1771",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1239,7 +1347,7 @@
           }
         },
         {
-          "id": "e73bb86f8dff462cade7d1290ec80e69",
+          "id": "86ddcc2fcfe2473c9d052912238ab780",
           "name": "Call to action",
           "transform": {
             "x": 170.0,
@@ -1270,7 +1378,7 @@
           ],
           "content": {
             "type": "text",
-            "content": "Follow for more words ✨",
+            "content": "Follow for more words",
             "style": {
               "font": {
                 "family": "Nunito",
@@ -1302,15 +1410,15 @@
       ],
       "audio": [
         {
-          "id": "d13da80788f847119e4bc91680e95ab0",
+          "id": "328a77767982463282b40bcbe9566321",
           "name": "Transition",
           "source": {
             "scope": "builtin",
-            "path": "sounds/transitions/whoosh.wav"
+            "path": "sounds/transitions/whoosh-1.wav"
           },
           "startMs": 0,
           "trimStartMs": 0,
-          "volume": 0.5,
+          "volume": 1.0,
           "fadeInMs": 0,
           "fadeOutMs": 0,
           "loop": false,

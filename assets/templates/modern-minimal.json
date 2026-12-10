@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "7900f328ab964ec38bceaf7c637d1624",
+      "id": "e1fa4ea920bb4aadb4816fd1d439aeae",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,11 +42,11 @@
       },
       "elements": [
         {
-          "id": "cdeea104a9614475a9bae1a31cc6f2d3",
+          "id": "398423a76dbf4f45a0e35544e2c3d2f4",
           "name": "Label",
           "transform": {
             "x": 140.0,
-            "y": 170.0,
+            "y": 230.0,
             "width": 800.0,
             "height": 50.0,
             "rotation": 0.0,
@@ -60,17 +60,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 0,
-              "durationMs": 400,
-              "easing": "easeOut"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "text",
             "content": "VOCABULARY",
@@ -80,7 +70,7 @@
                 "weight": 600,
                 "italic": false
               },
-              "size": 28.0,
+              "size": 32.0,
               "color": "#8A8A8A",
               "align": "center",
               "verticalAlign": "middle",
@@ -95,13 +85,13 @@
           }
         },
         {
-          "id": "310aa06ad29a4303ac41811130355258",
+          "id": "231c26af7f2448d68c841c15971d4cd5",
           "name": "Title",
           "transform": {
             "x": 90.0,
-            "y": 240.0,
+            "y": 300.0,
             "width": 900.0,
-            "height": 220.0,
+            "height": 200.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -113,17 +103,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 100,
-              "durationMs": 500,
-              "easing": "easeOut"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "text",
             "content": "What is this called?",
@@ -148,13 +128,13 @@
           }
         },
         {
-          "id": "6a0ddee0dc6247a9921233e38f8431be",
+          "id": "0d2c3fa60d2a480fa9c3a088c1ad539b",
           "name": "Photo",
           "transform": {
-            "x": 120.0,
-            "y": 520.0,
-            "width": 840.0,
-            "height": 840.0,
+            "x": 180.0,
+            "y": 530.0,
+            "width": 720.0,
+            "height": 720.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -166,17 +146,7 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 250,
-              "durationMs": 500,
-              "easing": "easeOut"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "image",
             "binding": "image",
@@ -191,11 +161,11 @@
           }
         },
         {
-          "id": "bdaca663509e444aa5f33bf92940b674",
+          "id": "c900ef3c79f044fc8bb52951432da79f",
           "name": "Divider",
           "transform": {
             "x": 140.0,
-            "y": 1440.0,
+            "y": 1285.0,
             "width": 800.0,
             "height": 2.0,
             "rotation": 0.0,
@@ -221,13 +191,13 @@
           }
         },
         {
-          "id": "8e6d5c72450f4a2fb9703a18383e9b95",
+          "id": "d57827148a7c49eb8a5ffd687ceee2b2",
           "name": "Timer",
           "transform": {
-            "x": 440.0,
-            "y": 1530.0,
-            "width": 200.0,
-            "height": 200.0,
+            "x": 396.0,
+            "y": 1325.0,
+            "width": 288.0,
+            "height": 288.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -237,17 +207,18 @@
           "visible": true,
           "locked": false,
           "timing": {
-            "startMs": 600
+            "startMs": 300,
+            "durationMs": 3250
           },
           "animations": [
             {
               "kind": {
-                "type": "fadeIn"
+                "type": "fadeOut"
               },
-              "anchor": "start",
+              "anchor": "end",
               "delayMs": 0,
-              "durationMs": 300,
-              "easing": "easeOut"
+              "durationMs": 220,
+              "easing": "easeIn"
             }
           ],
           "content": {
@@ -280,6 +251,97 @@
               "volume": 0.7
             }
           }
+        },
+        {
+          "id": "030ce33402e24bd7bbedb0b5136cb858",
+          "name": "Flag",
+          "transform": {
+            "x": 84.0,
+            "y": 205.0,
+            "width": 76.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
+            },
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 12.0,
+            "border": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            }
+          }
+        },
+        {
+          "id": "67f4aba1e111480ea6cab152cf6c3b92",
+          "name": "Progress",
+          "transform": {
+            "x": 806.0,
+            "y": 205.0,
+            "width": 190.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "{{progress}}",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 700,
+                "italic": false
+              },
+              "size": 36.0,
+              "color": "#111111",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#F1F1F1"
+              },
+              "padding": 10.0,
+              "cornerRadius": 12.0
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 14.400001
+            }
+          }
         }
       ],
       "audio": [],
@@ -293,9 +355,9 @@
       "data": {}
     },
     {
-      "id": "32d028730c08454b92a14def0c71a1e1",
+      "id": "93ff9feb60a248f1b8d18f9deb537ab8",
       "name": "Answer",
-      "durationMs": 4000,
+      "durationMs": 1500,
       "background": {
         "fill": {
           "type": "solid",
@@ -304,13 +366,99 @@
       },
       "elements": [
         {
-          "id": "2a828ef20ac4460fbfe8036ed77623f5",
+          "id": "765d6de552394aa6a879e73ac5afafa2",
+          "name": "Label",
+          "transform": {
+            "x": 140.0,
+            "y": 230.0,
+            "width": 800.0,
+            "height": 50.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "VOCABULARY",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 600,
+                "italic": false
+              },
+              "size": 32.0,
+              "color": "#8A8A8A",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 8.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 14.0
+            }
+          }
+        },
+        {
+          "id": "2b35bd610af84cf291c18a45f4dc3994",
+          "name": "Title",
+          "transform": {
+            "x": 90.0,
+            "y": 300.0,
+            "width": 900.0,
+            "height": 200.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "What is this called?",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 80.0,
+              "color": "#111111",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 32.0
+            }
+          }
+        },
+        {
+          "id": "9911172ac09a41829c5e2268fe8ed262",
           "name": "Photo",
           "transform": {
-            "x": 220.0,
-            "y": 260.0,
-            "width": 640.0,
-            "height": 640.0,
+            "x": 180.0,
+            "y": 530.0,
+            "width": 720.0,
+            "height": 720.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -337,13 +485,43 @@
           }
         },
         {
-          "id": "927f4cd106f744f4b0f524244b03fb4a",
+          "id": "01fd77acce6749b4bb47421183d7b8ea",
+          "name": "Divider",
+          "transform": {
+            "x": 140.0,
+            "y": 1285.0,
+            "width": 800.0,
+            "height": 2.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "line",
+            "fill": {
+              "type": "solid",
+              "color": "#E6E6E6"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "edd411dcc204407f964f7c7e1e387272",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 990.0,
+            "y": 1342.0,
             "width": 960.0,
-            "height": 160.0,
+            "height": 140.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -361,8 +539,8 @@
                 "type": "fadeIn"
               },
               "anchor": "start",
-              "delayMs": 100,
-              "durationMs": 400,
+              "delayMs": 50,
+              "durationMs": 380,
               "easing": "easeOut"
             }
           ],
@@ -390,13 +568,13 @@
           }
         },
         {
-          "id": "e52b6e800cd647628c6574ddec898259",
+          "id": "ccc979cc213c49439e1d1ea5a1a8b009",
           "name": "Pronunciation",
           "transform": {
             "x": 90.0,
-            "y": 1150.0,
+            "y": 1494.0,
             "width": 900.0,
-            "height": 90.0,
+            "height": 110.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -414,8 +592,8 @@
                 "type": "fadeIn"
               },
               "anchor": "start",
-              "delayMs": 300,
-              "durationMs": 400,
+              "delayMs": 150,
+              "durationMs": 380,
               "easing": "easeOut"
             }
           ],
@@ -443,13 +621,13 @@
           }
         },
         {
-          "id": "47cfd77110244a08afd5ff1f5dfc2746",
-          "name": "Divider",
+          "id": "547a7931489140208e15007dbc779771",
+          "name": "Flag",
           "transform": {
-            "x": 440.0,
-            "y": 1290.0,
-            "width": 200.0,
-            "height": 2.0,
+            "x": 84.0,
+            "y": 205.0,
+            "width": 76.0,
+            "height": 76.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -461,36 +639,35 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "reveal",
-                "direction": "right"
-              },
-              "anchor": "start",
-              "delayMs": 450,
-              "durationMs": 400,
-              "easing": "easeInOut"
-            }
-          ],
+          "animations": [],
           "content": {
-            "type": "shape",
-            "shape": "line",
-            "fill": {
-              "type": "solid",
-              "color": "#E6E6E6"
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
             },
-            "cornerRadius": 0.0
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 12.0,
+            "border": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            }
           }
         },
         {
-          "id": "26bfefb740964ff4bd2afbd3429d5971",
-          "name": "Definition",
+          "id": "b5d75e9757d449dcb5e4eae164a4ad1f",
+          "name": "Progress",
           "transform": {
-            "x": 140.0,
-            "y": 1340.0,
-            "width": 800.0,
-            "height": 240.0,
+            "x": 806.0,
+            "y": 205.0,
+            "width": 190.0,
+            "height": 76.0,
             "rotation": 0.0,
             "scale": 1.0,
             "flipX": false,
@@ -502,44 +679,42 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [
-            {
-              "kind": {
-                "type": "fadeIn"
-              },
-              "anchor": "start",
-              "delayMs": 550,
-              "durationMs": 450,
-              "easing": "easeOut"
-            }
-          ],
+          "animations": [],
           "content": {
             "type": "text",
-            "content": "{{definition}}",
+            "content": "{{progress}}",
             "style": {
               "font": {
                 "family": "Inter",
-                "weight": 400,
+                "weight": 700,
                 "italic": false
               },
-              "size": 44.0,
-              "color": "#333333",
+              "size": 36.0,
+              "color": "#111111",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
               "lineHeight": 1.15,
               "case": "none"
             },
+            "background": {
+              "fill": {
+                "type": "solid",
+                "color": "#F1F1F1"
+              },
+              "padding": 10.0,
+              "cornerRadius": 12.0
+            },
             "autoFit": {
               "enabled": true,
-              "minSize": 17.6
+              "minSize": 14.400001
             }
           }
         }
       ],
       "audio": [
         {
-          "id": "c5d345e009324d139b413df70eb26d8b",
+          "id": "d88f5a84962041a19501b9bc80d2d96f",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -558,7 +733,7 @@
         "kind": {
           "type": "crossfade"
         },
-        "durationMs": 300,
+        "durationMs": 150,
         "easing": "easeInOut"
       },
       "data": {}
@@ -566,7 +741,7 @@
   ],
   "outro": [
     {
-      "id": "d36cb1af6f13458c936c43d7fd1d22e6",
+      "id": "775001173ab74b66b8e505e0b5f415d0",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -577,7 +752,7 @@
       },
       "elements": [
         {
-          "id": "b153780af69a4ef9a97fdd761da4091c",
+          "id": "2b3f03415fc74d51b7deae93d2761b9e",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -630,7 +805,7 @@
           }
         },
         {
-          "id": "9c1390d72e0e43fdb8b829c863ad10f5",
+          "id": "3ffe9461a0b34d019f8919b951f46367",
           "name": "Subline",
           "transform": {
             "x": 90.0,
