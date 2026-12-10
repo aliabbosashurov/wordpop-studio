@@ -1,0 +1,14 @@
+{
+  "name": "wordpop-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WordPop Studio — offline macOS studio for educational vocabulary videos",
+  "packageManager": "pnpm@12.28.0",
+  "scripts": {
+    "dev": "pnpm --filter @wordpop/desktop tauri dev --release",
+    "build": "pnpm --filter @wordpop/desktop tauri build",
+    "typecheck": "pnpm --filter @wordpop/desktop typecheck",
+    "test": "pnpm --filter @wordpop/desktop test",
+    "bindings": "cargo test --workspace --lib export_bindings --quiet"
+  }
+}

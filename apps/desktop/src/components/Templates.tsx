@@ -1,0 +1,119 @@
+import { Copy, Download, FolderInput, Pencil, Plus, Trash2, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { settledTime } from "../lib/design";
+import { api, pickFile, renderFrame } from "../lib/ipc";
+import { save } from "@tauri-apps/plugin-dialog";
+import { DEFAULT_ROW, useStudio } from "../store";
+import type { Template } from "../types/generated/Template";
+
+export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [onClose]);
+  return (
+    <div className="fixed inset-0 z-40 grid place-items-center bg-black/60" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={`rise flex max-h-[86vh] flex-col rounded-2xl bg-ink-850 shadow-float ring-1 ring-line ${wide ? "w-[880px]" : "w-[440px]"}`}>
+        <header className="flex items-center justify-between border-b border-line px-6 py-4">
+          <h2 className="text-[16px] font-medium">{title}</h2>
+          <button className="btn btn-ghost !px-2" onClick={onClose}><X size={16} /></button>
+        </header>
+        <div className="min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+function Thumb({ template }: { template: Template }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    let live = true;
+    renderFrame(template, [{ ...template.sample, ...DEFAULT_ROW }], settledTime(template, "question"), 0.4)
+      .then((f) => {
+        const c = ref.current;
+        if (!live || !c) return;
+        c.width = f.width;
+        c.height = f.height;
+        c.getContext("2d")?.putImageData(new ImageData(f.pixels, f.width, f.height), 0, 0);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [template]);
+  return <canvas ref={ref} className="h-full w-full object-cover" />;
+}
+
+export function TemplateGallery() {
+  const { templates, sourceId, openTemplate, setModal, refreshTemplates, notify } = useStudio();
+  const run = async (fn: () => Promise<unknown>, ok?: string) => {
+    try {
+      await fn();
+      await refreshTemplates();
+      if (ok) notify(ok);
+    } catch (e) {
+      notify(String(e), "error");
+    }
+  };
+  const importOne = async () => {
+    const f = await pickFile("Template", ["json"]);
+    if (f) await run(() => api.importTemplate(f), "Template imported");
+  };
+  const exportOne = async (t: Template) => {
+    const path = await save({ defaultPath: `${t.name}.json`, filters: [{ name: "Template", extensions: ["json"] }] });
+    if (path) await run(() => api.exportTemplate(t.id, path), "Template exported");
+  };
+  const rename = (t: Template) => {
+    const name = window.prompt("Template name", t.name);
+    if (name?.trim()) void run(() => api.renameTemplate(t.id, name.trim()));
+  };
+  return (
+    <Modal wide title="Choose a Template" onClose={() => setModal(null)}>
+      <p className="mb-5 text-ink-400">Pick a design to start from. Built-in templates are never overwritten; your edits save as your own copy.</p>
+      <div className="grid grid-cols-4 gap-5">
+        {templates.map((t) => (
+          <div key={t.id} className="group">
+            <button onClick={() => openTemplate(t)} className={`relative block w-full overflow-hidden rounded-xl bg-ink-900 ring-1 transition-shadow hover:ring-2 hover:ring-line-strong ${sourceId === t.id ? "ring-2 ring-brand-500" : "ring-line"}`} style={{ aspectRatio: "9 / 16" }}>
+              <Thumb template={t} />
+              {t.builtin && <span className="absolute left-2 top-2 rounded-md bg-black/60 px-2 py-0.5 text-[12px] text-white">Built-in</span>}
+            </button>
+            <div className="mt-2 flex items-start justify-between gap-1">
+              <div className="min-w-0">
+                <p className="truncate font-medium">{t.name}</p>
+                <p className="truncate text-[12px] text-ink-400">{t.description}</p>
+              </div>
+              <div className="flex shrink-0 opacity-0 transition group-hover:opacity-100">
+                <button title="Duplicate" className="btn btn-ghost !h-7 !px-2" onClick={() => run(() => api.duplicateTemplate(t.id), "Duplicated")}><Copy size={16} /></button>
+                <button title="Export…" className="btn btn-ghost !h-7 !px-2" onClick={() => exportOne(t)}><Download size={16} /></button>
+                {!t.builtin && <button title="Rename" className="btn btn-ghost !h-7 !px-2" onClick={() => rename(t)}><Pencil size={16} /></button>}
+                {!t.builtin && <button title="Delete" className="btn btn-ghost !h-7 !px-2 hover:!text-red-400" onClick={() => window.confirm(`Delete “${t.name}”?`) && run(() => api.deleteTemplate(t.id), "Deleted")}><Trash2 size={16} /></button>}
+              </div>
+            </div>
+          </div>
+        ))}
+        <button onClick={importOne} className="grid place-items-center rounded-xl ring-1 ring-line text-ink-300 transition-colors hover:bg-ink-800 hover:text-fg" style={{ aspectRatio: "9 / 16" }}>
+          <span className="flex flex-col items-center gap-2"><FolderInput size={22} />Import Template…</span>
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+export function SaveTemplateDialog() {
+  const { template, sourceId, templates, setModal, saveAs, saveOver, notify } = useStudio();
+  const src = templates.find((t) => t.id === sourceId);
+  const [name, setName] = useState(src?.builtin ? `${src.name} (custom)` : `${template?.name ?? "My template"} copy`);
+  const canUpdate = src && !src.builtin;
+  const wrap = (fn: () => Promise<void>) => fn().catch((e) => notify(String(e), "error"));
+  return (
+    <Modal title="Save as Template" onClose={() => setModal(null)}>
+      <p className="mb-4 text-ink-400">Your design — colors, fonts, layout, timer and sounds — becomes a reusable template you can apply to any word or a whole CSV.</p>
+      <input autoFocus className="field mb-5" value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === "Enter" && wrap(() => saveAs(name))} />
+      <div className="flex justify-end gap-3">
+        {canUpdate && <button className="btn" onClick={() => wrap(saveOver)}>Update “{src.name}”</button>}
+        <button className="btn btn-primary" onClick={() => wrap(() => saveAs(name))}><Plus size={16} />Save as New Template</button>
+      </div>
+    </Modal>
+  );
+}

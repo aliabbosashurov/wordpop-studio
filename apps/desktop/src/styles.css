@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. One graphite ramp for every surface, three text roles, one
+ * amber accent used for selection and progress. Dark is the default; white
+ * mode redefines the same names under [data-theme="light"].
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --color-ink-950: #0f0f10; /* page and preview stage */
+  --color-ink-900: #141415; /* panels, top bar */
+  --color-ink-850: #19191b; /* cards, floating surfaces */
+  --color-ink-800: #232325; /* raised: buttons, inputs */
+  --color-ink-700: #2e2e31;
+  --color-ink-600: #3a3a3e;
+  --color-ink-400: #8e8e95; /* muted: meta, icons (4.8:1 on raised surfaces) */
+  --color-ink-300: #a1a1a6; /* secondary text */
+  --color-fg: #ededed; /* primary text */
+  --color-line: rgb(237 237 237 / 0.08); /* hairline */
+  --color-line-strong: rgb(237 237 237 / 0.16);
+
+  --color-brand-400: #f5b63d; /* accent as text or icon */
+  --color-brand-500: #f5b63d; /* accent as fill */
+  --color-brand-600: #dca02a;
+  --color-on-brand: #1a1405;
+  --color-knob: var(--color-knob-on);
+  --color-knob-on: #1a1405; /* switch knob on the accent track */
+
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.4);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --btn-primary-bg: #ededed;
+  --btn-primary-fg: #141415;
+  --btn-primary-hover: #ffffff;
+  --frame-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+/* White mode: the same tokens, light values. */
+:root[data-theme="light"] {
+  --color-ink-950: #fafafa;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #ffffff;
+  --color-ink-800: #f4f4f5;
+  --color-ink-700: #e4e4e7;
+  --color-ink-600: #d4d4d8;
+  --color-ink-400: #666666;
+  --color-ink-300: #525252;
+  --color-fg: #171717;
+  --color-line: rgb(23 23 23 / 0.1);
+  --color-line-strong: rgb(23 23 23 / 0.18);
+  --color-brand-400: #8a5600; /* amber text on white: 6.2:1 */
+  --color-brand-500: #b7791f; /* amber fills and rings on white: 3.6:1 */
+  --color-brand-600: #9a6419;
+  --color-on-brand: #ffffff;
+  --color-knob-on: #ffffff;
+  --shadow-float: 0 8px 24px rgb(0 0 0 / 0.08);
+  --btn-primary-bg: #171717;
+  --btn-primary-fg: #fafafa;
+  --btn-primary-hover: #000000;
+  --frame-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 8px 24px -8px rgb(0 0 0 / 0.16);
+  color-scheme: light;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 20px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+input, textarea, select { user-select: text; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-ink-700); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
+
+:focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+
+.field {
+  width: 100%;
+  background: var(--color-ink-950);
+  border: 1px solid var(--color-line-strong);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: inherit;
+  outline: none;
+  transition: border-color 140ms var(--ease-out);
+}
+input.field, select.field { height: 28px; padding-block: 0; }
+.field:hover { border-color: var(--color-ink-400); }
+.field:focus { border-color: var(--color-brand-500); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 28px; padding: 0 12px; border-radius: 6px; font-weight: 500;
+  background: var(--color-ink-800); border: 1px solid var(--color-line-strong); color: var(--color-fg);
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+.btn:hover { background: var(--color-ink-700); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; pointer-events: none; }
+.btn-primary {
+  background: var(--btn-primary-bg); border-color: transparent; color: var(--btn-primary-fg);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+.btn-primary:hover { background: var(--btn-primary-hover); }
+.btn-ghost { background: transparent; border-color: transparent; }
+.btn-ghost:hover { background: var(--color-ink-800); }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: var(--color-ink-600); width: 100%; outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--color-fg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); border: 0; cursor: grab; }
+input[type="color"] { -webkit-appearance: none; border: 0; padding: 0; width: 28px; height: 28px; border-radius: 6px; background: none; cursor: default; }
+input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+input[type="color"]::-webkit-color-swatch { border: 1px solid var(--color-line-strong); border-radius: 6px; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 200ms var(--ease-out); }
+
+/* Icons: one stroke weight everywhere. */
+svg.lucide { stroke-width: 1.5; }
+
+/* Native feel: buttons keep the arrow cursor, like controls in a Mac app. */
+button, select, [role="switch"], [role="menuitem"] { cursor: default; }
+
+/* Accessibility: honor the system's Reduce Motion and Increase Contrast settings. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@media (prefers-contrast: more) {
+  :root { --color-line: rgb(237 237 237 / 0.32); --color-line-strong: rgb(237 237 237 / 0.6); }
+  :root[data-theme="light"] { --color-line: rgb(23 23 23 / 0.4); --color-line-strong: rgb(23 23 23 / 0.7); }
+}

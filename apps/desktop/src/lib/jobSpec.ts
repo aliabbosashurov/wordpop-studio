@@ -1,0 +1,149 @@
+/**
+ * The "From JSON" job format: one spec describes a template, a language flag,
+ * optional text overrides and any number of videos with their questions.
+ * Pure functions only, so the format is easy to test.
+ */
+import type { Template } from "../types/generated/Template";
+import * as D from "./design";
+import type { Row } from "./ipc";
+
+export interface JobEntry {
+  word: string;
+  pronunciation?: string;
+  /** Absolute path to a photo. */
+  image?: string;
+  removeBackground?: boolean;
+}
+
+export interface JobVideo {
+  name: string;
+  flag?: string;
+  entries: JobEntry[];
+}
+
+export interface JobSpec {
+  template?: string;
+  flag?: string;
+  title?: string;
+  countdownSeconds?: number;
+  music?: string;
+  musicVolume?: number;
+  closing?: { headline?: string; callToAction?: string };
+  videos: JobVideo[];
+}
+
+const textOf = (t: Template, ...names: string[]) => D.textOf(D.first(t, ...names))?.content;
+
+/** A complete spec holding the current design's real values, ready to edit. */
+export function sampleSpec(t: Template, rows: Row[]): JobSpec {
+  const music = t.music[0];
+  const entries: JobEntry[] = rows.map((r) => ({
+    word: r.word ?? "",
+    pronunciation: r.pronunciation ?? "",
+    image: r.image ?? "",
+    removeBackground: r.remove_bg === "1",
+  }));
+  if (entries.length < 2) entries.push({ word: "Apple", pronunciation: "/ˈæp.əl/", image: "", removeBackground: false });
+  const timer = D.first(t, "Timer");
+  const flag = D.currentFlag(t);
+  return {
+    template: t.name,
+    flag,
+    title: textOf(t, "Title") ?? "What is this called?",
+    countdownSeconds: timer?.content.type === "timer" ? timer.content.countdownMs / 1000 : 3,
+    music: music?.source.scope === "absolute" ? music.source.path : "",
+    musicVolume: music?.volume ?? 0.35,
+    closing: { headline: textOf(t, "Headline") ?? "", callToAction: textOf(t, "Call to action", "Subline") ?? "" },
+    videos: [{ name: "Video 1", flag, entries }],
+  };
+}
+
+export interface Parsed {
+  spec?: JobSpec;
+  errors: string[];
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Parses and validates pasted JSON. Collects every problem instead of stopping at the first. */
+export function parseSpec(text: string, templates: Template[]): Parsed {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch (e) {
+    return { errors: [`Not valid JSON: ${(e as Error).message}`] };
+  }
+  if (!isObj(raw)) return { errors: ["The JSON must be an object like { \"videos\": [ … ] }."] };
+  const errors: string[] = [];
+  const spec = raw as unknown as JobSpec;
+  if (typeof spec.template === "string" && spec.template.trim() && !findTemplate(templates, spec.template)) {
+    errors.push(`Unknown template “${spec.template}”. Available: ${templates.map((t) => t.name).join(", ")}.`);
+  }
+  if (spec.flag !== undefined && !D.languageCode(String(spec.flag))) errors.push(`Unknown flag “${spec.flag}”. Use one of: ${D.LANGUAGES.map((l) => l.code).join(", ")}.`);
+  if (spec.countdownSeconds !== undefined && !(typeof spec.countdownSeconds === "number" && spec.countdownSeconds >= 1 && spec.countdownSeconds <= 15)) {
+    errors.push("countdownSeconds must be a number from 1 to 15.");
+  }
+  if (!Array.isArray(spec.videos) || spec.videos.length === 0) {
+    errors.push("videos must be a list with at least one video.");
+    return { errors };
+  }
+  spec.videos.forEach((v, i) => {
+    const at = `videos[${i}]`;
+    if (!isObj(v)) return errors.push(`${at} must be an object.`);
+    if (v.flag !== undefined && !D.languageCode(String(v.flag))) errors.push(`${at}.flag “${v.flag}” is unknown.`);
+    if (!Array.isArray(v.entries) || v.entries.length === 0) return errors.push(`${at}.entries needs at least one question.`);
+    (v.entries as unknown[]).forEach((e, j) => {
+      if (!isObj(e) || typeof e.word !== "string" || !e.word.trim()) errors.push(`${at}.entries[${j}] needs a "word".`);
+    });
+  });
+  return { spec: errors.length ? undefined : spec, errors };
+}
+
+export function findTemplate(templates: Template[], wanted: string): Template | undefined {
+  const k = wanted.trim().toLowerCase();
+  return templates.find((t) => t.id === wanted.trim()) ?? templates.find((t) => t.name.toLowerCase() === k);
+}
+
+export function rowsOf(video: JobVideo): Row[] {
+  return video.entries.map((e) => {
+    const r: Row = { word: e.word.trim(), pronunciation: (e.pronunciation ?? "").trim() };
+    if (e.image?.trim()) {
+      r.image = e.image.trim();
+      if (e.removeBackground) r.remove_bg = "1";
+    }
+    return r;
+  });
+}
+
+/** The design and questions for one video of the spec. */
+export function buildJob(spec: JobSpec, video: JobVideo, templates: Template[], fallback: Template): { template: Template; rows: Row[] } {
+  const t = structuredClone(spec.template?.trim() ? (findTemplate(templates, spec.template) ?? fallback) : fallback);
+  if (spec.title !== undefined) D.eachText(t, ["Title"], (x) => (x.content = spec.title!));
+  if (spec.closing?.headline) D.eachText(t, ["Headline"], (x) => (x.content = spec.closing!.headline!));
+  if (spec.closing?.callToAction) D.eachText(t, ["Call to action", "Subline"], (x) => (x.content = spec.closing!.callToAction!));
+  if (spec.countdownSeconds !== undefined) D.setCountdown(t, spec.countdownSeconds);
+  if (spec.music?.trim()) D.setMusic(t, { scope: "absolute", path: spec.music.trim() }, spec.musicVolume ?? 0.35);
+  const flag = D.languageCode(video.flag ?? spec.flag ?? "us");
+  if (flag) D.setFlag(t, flag);
+  return { template: t, rows: rowsOf(video) };
+}
+
+/** Every image path mentioned in the spec (for existence checks). */
+export function imagePaths(spec: JobSpec): string[] {
+  return [...new Set(spec.videos.flatMap((v) => v.entries.map((e) => e.image?.trim() ?? "")).filter(Boolean))];
+}
+
+/** Instructions to paste into an AI chat so it replies with a valid spec. */
+export function aiPrompt(sample: JobSpec): string {
+  return `Create JSON for WordPop Studio (vertical vocabulary quiz videos). Reply with ONLY the JSON, no explanation.
+
+Rules:
+- "videos": one object per video. Each has a unique "name" and "entries" (1 or more questions, played in order; a counter 1/3, 2/3, 3/3 is shown when there are several).
+- Each entry: "word" (required), "pronunciation" (IPA text, optional), "image" (absolute file path to a jpg/png/webp — use the paths I give you, otherwise leave ""), "removeBackground" (true to cut the main object out of the photo, false for PNGs that are already transparent).
+- "flag": language of the vocabulary shown as a flag: ${D.LANGUAGES.map((l) => `${l.code} (${l.name})`).join(", ")}. Default "us".
+- "template": one of the template names I use. Keep the other top-level fields (title, countdownSeconds, music, closing) as in the sample unless I ask otherwise.
+
+Sample:
+${JSON.stringify(sample, null, 2)}
+`;
+}
