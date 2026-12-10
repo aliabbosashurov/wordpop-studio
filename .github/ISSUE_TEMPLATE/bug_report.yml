@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what did you see instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Pick the "..." template
+        2. Add a question with ...
+        3. Press Export Video
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WordPop Studio version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and chip
+      placeholder: "macOS 15.1, Apple M2"
+    validations:
+      required: true
+  - type: input
+    id: ffmpeg
+    attributes:
+      label: FFmpeg version
+      description: Output of `ffmpeg -version`, first line.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, logs or the JSON you used
+      description: Drag images in here. For export problems, paste the error message from the Exports panel.
