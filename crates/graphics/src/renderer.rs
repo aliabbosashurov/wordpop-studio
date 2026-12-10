@@ -41,6 +41,13 @@ impl RenderOptions {
         Self { scale: 1.0, mode: EvalMode::Timeline, quality: Quality::Final, placeholders: false }
     }
 
+    /// The same options at a different output scale.
+    #[must_use]
+    pub const fn with_scale(mut self, scale: f32) -> Self {
+        self.scale = scale;
+        self
+    }
+
     /// Interactive preview options.
     #[must_use]
     pub const fn preview(scale: f32, mode: EvalMode) -> Self {

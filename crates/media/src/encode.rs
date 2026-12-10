@@ -43,7 +43,7 @@ impl EncodeSettings {
         let br = self.video_bitrate_kbps.max(500);
         match self.encoder {
             VideoEncoder::Libx264 => {
-                a.extend(["-c:v", "libx264", "-preset", "medium", "-profile:v", "high"].map(s));
+                a.extend(["-c:v", "libx264", "-preset", "veryfast", "-threads", "3", "-profile:v", "high"].map(s));
                 a.extend([s("-b:v"), format!("{br}k"), s("-maxrate"), format!("{}k", br * 3 / 2), s("-bufsize"), format!("{}k", br * 2)]);
             }
             VideoEncoder::VideoToolbox => {

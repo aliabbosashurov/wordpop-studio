@@ -72,10 +72,11 @@ pub struct ExportOutcome {
     pub warnings: Vec<String>,
 }
 
-/// Default worker count: leave one core for the UI and the encoder.
+/// Default worker count: about a third of the cores, so exporting never
+/// saturates the machine (the encoder and the UI need headroom too).
 #[must_use]
 pub fn default_threads() -> usize {
-    std::thread::available_parallelism().map_or(2, |n| n.get().saturating_sub(1)).clamp(1, 8)
+    std::thread::available_parallelism().map_or(2, |n| n.get() / 3).clamp(1, 4)
 }
 
 type FrameResult = std::result::Result<(Vec<u8>, BTreeSet<String>), String>;
