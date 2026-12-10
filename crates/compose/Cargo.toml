@@ -1,0 +1,15 @@
+[package]
+name = "wordpop-compose"
+description = "Builds a video project from a template and its questions, with optional background removal and font loading."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wordpop-core.workspace = true
+wordpop-project.workspace = true
+wordpop-graphics.workspace = true
+wordpop-assets.workspace = true
+tracing.workspace = true
