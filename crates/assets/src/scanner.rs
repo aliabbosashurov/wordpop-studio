@@ -26,6 +26,8 @@ pub struct ScanOptions {
     pub scope: AssetScope,
     /// Where thumbnails are written; `None` disables thumbnail generation.
     pub thumbnails_dir: Option<PathBuf>,
+    /// Top-level folders (case-insensitive) that are not scanned.
+    pub skip_folders: Vec<String>,
 }
 
 /// Counts of what changed during a scan.
@@ -98,6 +100,9 @@ impl Scanner {
             }
             let Some(rel) = self.layout.relative(entry.path()) else { continue };
             let parts: Vec<&str> = rel.split('/').collect();
+            if parts.first().is_some_and(|f| self.options.skip_folders.iter().any(|s| s.eq_ignore_ascii_case(f))) {
+                continue;
+            }
             let Some(kind) = parts.first().and_then(|f| AssetKind::from_folder(f)) else { continue };
             let ext = entry.path().extension().and_then(|e| e.to_str()).unwrap_or_default();
             if parts.len() < 2 || !kind.accepts_extension(ext) {

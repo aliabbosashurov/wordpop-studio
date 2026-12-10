@@ -16,7 +16,7 @@ fn png(path: &Path, w: u32, h: u32) {
 fn scanner(root: &Path, thumbs: &Path) -> Scanner {
     Scanner::new(
         LibraryLayout::new(root),
-        ScanOptions { scope: AssetScope::Library, thumbnails_dir: Some(thumbs.to_path_buf()) },
+        ScanOptions { scope: AssetScope::Library, thumbnails_dir: Some(thumbs.to_path_buf()), skip_folders: Vec::new() },
         None,
     )
 }
