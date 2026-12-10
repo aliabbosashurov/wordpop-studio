@@ -42,7 +42,8 @@ your text.
 **Videos**
 - One video can hold any number of questions. Each has its own word, pronunciation and photo, and a
   counter (`1/3`, `2/3`, `3/3`) shows where the viewer is.
-- The answer appears where the countdown was, so the picture never jumps.
+- The answer appears where the countdown was, so the picture never jumps. It stays for one second by
+  default; you can change that from half a second to five.
 - A language flag in the corner tells viewers which language the vocabulary is in. Ten flags are included.
 - Layouts keep every important element inside the safe area of Shorts and TikTok, away from the
   buttons and captions the apps draw on top.
@@ -93,7 +94,7 @@ needs the Xcode Command Line Tools (`xcode-select --install`) the first time you
 1. Open the app and pick a template from the button next to the logo.
 2. In **Answers**, type the word and pronunciation, then add a photo. Use **Add Question** for more.
 3. Check the result with **Question**, **Answer** and **Full Video** above the preview.
-4. Choose a language flag, a timer style and sounds in the panel on the right.
+4. Choose a language flag, a timer style, how long the answer stays and the sounds in the panel on the right.
 5. Press **Export Video**. The MP4 lands in
    `~/Library/Application Support/WordPop Studio/Exports`.
 
@@ -107,6 +108,7 @@ settings. Edit it, or paste JSON from an assistant, and press **Create**.
   "template": "Neon Night",
   "flag": "de",
   "countdownSeconds": 3,
+  "answerSeconds": 1,
   "closing": {
     "headline": "How many did you get right?",
     "callToAction": "Follow for a new word every day"

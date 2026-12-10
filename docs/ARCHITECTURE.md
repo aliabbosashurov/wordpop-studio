@@ -34,7 +34,8 @@ photos, flags)  ──┴─► scenes with data bound ──────► fra
 
 In the built-in templates the answer scene is a copy of the question scene without its animations,
 with the timer replaced by the word and its pronunciation. Nothing moves except what changes, which
-keeps the viewer's eye on the photo. The transformation lives in `continuous_answer`
+keeps the viewer's eye on the photo. The answer scene lasts one second by default; the length is
+just the scene's duration, so the interface and the JSON import change it like any other setting. The transformation lives in `continuous_answer`
 (`crates/project/src/builtin/templates.rs`).
 
 ## Roles, not coordinates

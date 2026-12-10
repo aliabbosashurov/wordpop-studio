@@ -13,7 +13,8 @@ First public release.
   Sunset Glow, Ocean Deep, Midnight Gold, Polaroid, Split Screen and Aurora Glass.
 - Several questions per video, each with its own word, pronunciation and photo, and a `1/3` style counter.
 - Language flag for ten languages, styled per template.
-- Countdown timer in several styles, with the answer appearing in the timer's place.
+- Countdown timer in several styles, with the answer appearing in the timer's place. The answer stays on
+  screen for one second by default and the time is adjustable (Timer panel, or `answerSeconds` in JSON).
 - Optional background removal for photos using Apple's on-device Vision framework.
 - Audio: background music, countdown tick, "time's up", answer reveal and closing sounds, about 60 built-in
   effects, and a play button next to every sound picker.
