@@ -26,3 +26,10 @@ apps/desktop/src-tauri/gen/schemas/
 # Local env
 .env
 .env.*
+
+# Third-party sounds that must not be redistributed (Epidemic Sound licence)
+assets/sounds/risers/riser-sharp-2.mp3
+assets/sounds/transitions/whoosh-whip.mp3
+
+# Claude Code local settings
+.claude/
