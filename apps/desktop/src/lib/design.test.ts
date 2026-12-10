@@ -21,11 +21,10 @@ describe("design roles", () => {
     expect(t.item[0].durationMs).toBeGreaterThanOrEqual(600 + 10_000);
   });
 
-  it("answer gap moves pronunciation and definition together", () => {
+  it("answer gap sets the space between the word and the pronunciation", () => {
     const t = edit((d) => D.setAnswerGap(d, 100));
     expect(D.answerGap(t)).toBe(100);
-    const spacing = (x: Template) => D.first(x, "Definition")!.transform.y - D.first(x, "Pronunciation")!.transform.y;
-    expect(spacing(t)).toBe(spacing(base));
+    expect(D.first(t, "Pronunciation")!.transform.y).toBeGreaterThan(D.first(base, "Pronunciation")!.transform.y);
   });
 
   it("entrance presets rebuild animations on text and photo only", () => {
