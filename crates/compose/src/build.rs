@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 
 use wordpop_core::{AssetRef, AssetScope, ElementKind, Fit, Project, Template};
 
-/// One question: `word`, `pronunciation`, `image`, `remove_bg` ("1").
+/// One question: `word`, `pronunciation`, `image`, `remove_bg` ("1"), `fit` (`fill`/`fit`/`stretch`).
 pub type Row = BTreeMap<String, String>;
 
 /// Instantiates `template` with one question/answer pair per row. Image values
@@ -44,6 +44,20 @@ pub fn build_project(template: &Template, name: &str, rows: &[Row], images_dir: 
                     img.border = None;
                     img.shadow = None;
                     img.corner_radius = 0.0;
+                }
+            }
+        }
+        // An explicit per-photo fit (`fill`, `fit`, `stretch`) wins, also for cut-outs.
+        let fit = match data.get("fit").map(|v| v.trim().to_lowercase()).as_deref() {
+            Some("fill" | "cover") => Some(Fit::Cover),
+            Some("fit" | "contain") => Some(Fit::Contain),
+            Some("stretch") => Some(Fit::Stretch),
+            _ => None,
+        };
+        if let Some(fit) = fit {
+            for el in scene.elements.iter_mut().filter(|e| e.name == "Photo") {
+                if let ElementKind::Image(img) = &mut el.content {
+                    img.fit = fit;
                 }
             }
         }

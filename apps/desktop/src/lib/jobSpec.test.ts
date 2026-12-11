@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { aiPrompt, buildJob, imagePaths, parseSpec, sampleSpec } from "./jobSpec";
+import { aiPrompt, buildJob, fileNameFor, type JobSpec, imagePaths, parseSpec, sampleSpec } from "./jobSpec";
 import type { Template } from "../types/generated/Template";
 
 const text = (name: string, content: string) => ({
@@ -12,7 +12,7 @@ const flag = { id: "f", name: "Flag", opacity: 1, visible: true, locked: false, 
 
 const template = (name: string): Template =>
   ({
-    id: name, name, intro: [], music: [], outro: [{ elements: [text("Headline", "Bye"), text("Call to action", "Follow")], durationMs: 1000 }],
+    id: name, name, canvas: { width: 1080, height: 1920 }, intro: [], music: [], outro: [{ elements: [text("Headline", "Bye"), text("Call to action", "Follow")], durationMs: 1000 }],
     item: [{ durationMs: 4000, elements: [text("Title", "What is this called?"), flag], audio: [] }, { durationMs: 1500, elements: [], audio: [] }],
   }) as unknown as Template;
 
@@ -51,6 +51,23 @@ describe("jobSpec", () => {
     expect(job.template.item[1]!.durationMs).toBe(2000);
     expect(job.rows).toEqual([{ word: "Cat", pronunciation: "", image: "/x.png", remove_bg: "1" }]);
     expect(imagePaths(ok!)).toEqual(["/x.png"]);
+  });
+
+  it("applies the photo fit per answer, with a spec default", () => {
+    const spec = { fit: "fit", videos: [{ name: "v", entries: [{ word: "Cat", image: "/c.png" }, { word: "Dog", image: "/d.png", fit: "fill" }] }] };
+    const { spec: ok, errors } = parseSpec(JSON.stringify(spec), templates);
+    expect(errors).toEqual([]);
+    const job = buildJob(ok!, ok!.videos[0]!, templates, templates[0]!);
+    expect(job.rows.map((r) => r.fit)).toEqual(["fit", "fill"]);
+    expect(parseSpec(JSON.stringify({ videos: [{ name: "v", entries: [{ word: "a", fit: "zoom" }] }] }), templates).errors.length).toBe(1);
+  });
+
+  it("names the files", () => {
+    const one = { videos: [{ name: "A", entries: [{ word: "x" }] }] } as JobSpec;
+    expect(fileNameFor(one, one.videos[0]!, 0)).toBe("A");
+    const many = { fileName: "Quiz", videos: [{ name: "A", entries: [] }, { name: "B", entries: [] }] } as JobSpec;
+    expect(fileNameFor(many, many.videos[1]!, 1)).toBe("Quiz 2");
+    expect(fileNameFor({ ...many, fileName: "{n} - {name}" }, many.videos[1]!, 1)).toBe("2 - B");
   });
 
   it("writes an AI prompt that embeds the sample", () => {

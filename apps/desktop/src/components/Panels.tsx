@@ -99,6 +99,8 @@ function ImageFields() {
   };
   const frame = (z: number, x: number, y: number) => edit((d) => D.setImageFraming(d, z, x, y));
   const cut = row.remove_bg === "1";
+  // A cut-out is shown whole by default; a regular photo follows the template.
+  const fit = (row.fit as "fill" | "fit" | "stretch" | undefined) ?? (cut || img.fit === "contain" ? "fit" : img.fit === "stretch" ? "stretch" : "fill");
   const toggleCut = async (on: boolean) => {
     if (!on) return setRow({ remove_bg: "" });
     if (!row.image) return notify("Add an image first, then remove its background.", "error");
@@ -136,11 +138,11 @@ function ImageFields() {
         <Field label="Focus ←→"><Slider value={px} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, v, py)} /></Field>
         <Field label="Focus ↑↓"><Slider value={py} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, px, v)} /></Field>
       </div>
-      <Field label="Fit">
-        <Segmented value={img.fit} options={[{ value: "cover", label: "Fill" }, { value: "contain", label: "Fit Inside" }]} onChange={(v) => edit((d) => D.eachImage(d, (i) => (i.fit = v)))} />
+      <Field label="Fit" hint={fit === "fill" ? "The picture covers the whole box; the edges may be cropped." : fit === "fit" ? "The whole picture is shown, with empty space if its shape differs." : "The picture is stretched to the box; its shape changes."}>
+        <Segmented value={fit} options={[{ value: "fill", label: "Fill" }, { value: "fit", label: "Fit" }, { value: "stretch", label: "Stretch" }]} onChange={(v) => setRow({ fit: v })} />
       </Field>
+      <Field label="Size"><Slider value={photo.transform.scale} min={0.3} max={1.6} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.setPhotoScale(d, v))} /></Field>
       <Advanced>
-        <Field label="Size"><Slider value={photo.transform.scale} min={0.5} max={1.3} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.setPhotoScale(d, v))} /></Field>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Move ←→"><Slider value={0} min={-200} max={200} onChange={(v) => edit((d) => D.movePhoto(d, v, 0))} format={() => "nudge"} /></Field>
           <Field label="Move ↑↓"><Slider value={0} min={-200} max={200} onChange={(v) => edit((d) => D.movePhoto(d, 0, v))} format={() => "nudge"} /></Field>
@@ -218,7 +220,7 @@ function TimerSection() {
       <Toggle label="Show timer" checked={el.visible} onChange={(v) => edit((d) => D.setVisible(d, ["Timer"], v))} />
       <Field label="Style"><Select value={timer.preset} options={PRESETS} onChange={(v) => set((x) => (x.preset = v))} /></Field>
       <Field label="Duration"><Slider value={timer.countdownMs / 1000} min={1} max={15} step={1} unit="s" onChange={(v) => edit((d) => D.setCountdown(d, v))} /></Field>
-      <Field label="Answer time" hint="How long the answer stays on screen."><Slider value={D.answerSeconds(t!)} min={0.5} max={5} step={0.5} unit="s" onChange={(v) => edit((d) => D.setAnswerSeconds(d, v))} /></Field>
+      <Field label="Answer time" hint="How long the answer stays on screen."><Slider value={D.answerSeconds(t!)} min={0.5} max={5} step={0.1} unit="s" onChange={(v) => edit((d) => D.setAnswerSeconds(d, v))} /></Field>
       <Field label="Color"><ColorField value={timer.style.primary} onChange={(v) => set((x) => (x.style.primary = v))} /></Field>
       <Field label="Size"><Slider value={el.transform.scale} min={0.5} max={1.8} step={0.05} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.elementsNamed(d, "Timer").forEach((e) => (e.transform.scale = v)))} /></Field>
       <Advanced>
@@ -234,16 +236,24 @@ function TimerSection() {
 // ─── 5 Answer ────────────────────────────────────────────────────────────────
 
 /** Small preview of an entry's photo (the file may live outside the library, so allow it first). */
-function Thumb({ path }: { path?: string }) {
+function Thumb({ path, cut }: { path?: string; cut?: boolean }) {
   const [src, setSrc] = useState<string>();
   useEffect(() => {
     let live = true;
     setSrc(undefined);
-    if (path) api.allowFile(path).then(() => live && setSrc(fileUrl(path))).catch(() => undefined);
+    if (!path) return;
+    // With the background removed the video shows the cut-out, so the thumbnail does too.
+    const shown = cut ? api.removeBackground(path).catch(() => path) : Promise.resolve(path);
+    shown
+      .then(async (p) => {
+        await api.allowFile(p);
+        if (live) setSrc(fileUrl(p));
+      })
+      .catch(() => undefined);
     return () => {
       live = false;
     };
-  }, [path]);
+  }, [path, cut]);
   return (
     <span className="grid h-5 w-5 shrink-0 place-items-center overflow-hidden rounded bg-ink-700 text-ink-400">
       {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : <ImageIcon size={12} />}
@@ -263,7 +273,7 @@ function AnswerSection() {
         {rows.map((r, i) => (
           <div key={i} className={`flex h-8 items-center rounded-lg ring-1 transition-colors ${i === active ? "bg-ink-800 ring-brand-500" : "bg-ink-850 ring-line hover:bg-ink-800"}`}>
             <button className="flex h-full max-w-[160px] items-center gap-2 pl-2 pr-3 text-[13px]" onClick={() => selectRow(i)}>
-              <Thumb path={r.image} />
+              <Thumb path={r.image} cut={r.remove_bg === "1"} />
               <span className="font-mono text-[12px] text-ink-400">{i + 1}</span>
               <span className="truncate">{r.word || "New word"}</span>
             </button>

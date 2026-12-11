@@ -39,6 +39,13 @@ impl FontLibrary {
         Ok(db.len() - before)
     }
 
+    /// Registers the system's color emoji font, the one system font the app uses, so emoji in
+    /// titles render. Returns whether it was found (it always is on macOS).
+    pub fn load_emoji_font(&mut self) -> bool {
+        const PATHS: [&str; 2] = ["/System/Library/Fonts/Apple Color Emoji.ttc", "/Library/Fonts/Apple Color Emoji.ttc"];
+        PATHS.iter().any(|p| self.load_file(Path::new(p)).is_ok_and(|n| n > 0))
+    }
+
     /// Registers font data held in memory (bundled fonts).
     pub fn load_data(&mut self, data: Vec<u8>) {
         self.system.db_mut().load_font_data(data);
@@ -54,7 +61,7 @@ impl FontLibrary {
     #[must_use]
     pub fn families(&self) -> Vec<String> {
         let mut names: Vec<String> =
-            self.system.db().faces().filter_map(|f| f.families.first().map(|(n, _)| n.clone())).collect();
+            self.system.db().faces().filter_map(|f| f.families.first().map(|(n, _)| n.clone())).filter(|n| !n.contains("Emoji")).collect();
         names.sort_unstable();
         names.dedup();
         names

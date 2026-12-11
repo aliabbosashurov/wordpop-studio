@@ -1,7 +1,7 @@
 //! Builds the font set used by both preview and export.
 //!
-//! Only bundled fonts and the user's font library are loaded (no system
-//! fonts), so a project looks identical on every Mac.
+//! Only bundled fonts, the user's font library and the system emoji font are
+//! loaded (no other system fonts), so a project looks identical on every Mac.
 
 use std::path::Path;
 
@@ -38,6 +38,9 @@ pub fn load_fonts(builtin: &Path, library: &Path) -> FontLibrary {
         if let Err(err) = fonts.load_file(&file) {
             tracing::warn!(path = %file.display(), %err, "could not load font");
         }
+    }
+    if !fonts.load_emoji_font() {
+        tracing::warn!("the color emoji font was not found; emoji will not be drawn");
     }
     fonts
 }

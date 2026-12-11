@@ -73,7 +73,9 @@ pub fn open_path(state: Shared, path: String, reveal: bool) -> CommandResult<()>
     let path = PathBuf::from(path);
     let allowed = [state.paths.support.clone(), state.library_dir(), state.export_dir()];
     let canonical = path.canonicalize().map_err(|e| CommandError(format!("{}: {e}", path.display())))?;
-    if !allowed.iter().filter_map(|a| a.canonicalize().ok()).any(|a| canonical.starts_with(a)) {
+    // Videos exported to a folder of the user's choosing can be revealed too.
+    let exported = state.queue.list().iter().any(|j| PathBuf::from(&j.output_path).canonicalize().is_ok_and(|o| o == canonical));
+    if !exported && !allowed.iter().filter_map(|a| a.canonicalize().ok()).any(|a| canonical.starts_with(a)) {
         return Err("That location is outside the WordPop Studio folders".into());
     }
     open_in_finder(&canonical, reveal)?;

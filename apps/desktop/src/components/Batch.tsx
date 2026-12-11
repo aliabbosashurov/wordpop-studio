@@ -3,10 +3,11 @@ import { useState } from "react";
 import { api, pickFile, pickFolder, type Row } from "../lib/ipc";
 import { useStudio } from "../store";
 import type { ImageMatch } from "../types/generated/ImageMatch";
+import { OutputFields } from "./Output";
 import { Modal } from "./Templates";
 
 export function BatchDialog() {
-  const { template, setModal, notify } = useStudio();
+  const { template, setModal, notify, output, setOutput } = useStudio();
   const [rows, setRows] = useState<Row[]>([]);
   const [file, setFile] = useState<string>();
   const [warnings, setWarnings] = useState<string[]>([]);
@@ -38,7 +39,7 @@ export function BatchDialog() {
     if (!template) return;
     setBusy(true);
     try {
-      const jobs = await api.exportBatch(template, rows, folder);
+      const jobs = await api.exportBatch(template, rows, folder, output.name.trim() || undefined, output.dir || undefined);
       notify(`Queued ${jobs.length} video${jobs.length === 1 ? "" : "s"}`);
       setModal(null);
     } catch (e) {
@@ -84,6 +85,9 @@ export function BatchDialog() {
           </table>
         </div>
       )}
+      <div className="mt-5">
+        <OutputFields dir={output.dir} name={output.name} onDir={(dir) => void setOutput({ dir })} onName={(name) => void setOutput({ name })} namePlaceholder="Named after each word" hint="Use {n} for the row number, e.g. “Quiz {n}”. Without {n} or {project}, the number is added for you." />
+      </div>
       <div className="mt-6 flex items-center justify-between">
         <span className="text-ink-400">{rows.length ? `${rows.length} video${rows.length === 1 ? "" : "s"}${missing ? ` · ${missing} without an image` : ""}` : "No file chosen yet"}</span>
         <button className="btn btn-primary !h-10" disabled={!rows.length || busy} onClick={run}>Export {rows.length || ""} {rows.length === 1 ? "Video" : "Videos"}</button>

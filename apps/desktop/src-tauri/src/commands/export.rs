@@ -15,40 +15,54 @@ use crate::error::CommandResult;
 /// Queues one video for the design and entry. Progress arrives through the
 /// `export-job` event.
 #[tauri::command]
-pub fn export_video(state: Shared, template: Template, rows: Vec<BTreeMap<String, String>>, file_name: Option<String>) -> CommandResult<ExportJob> {
+pub fn export_video(state: Shared, template: Template, rows: Vec<BTreeMap<String, String>>, file_name: Option<String>, output_dir: Option<String>) -> CommandResult<ExportJob> {
     if rows.is_empty() {
         return Err("Add at least one question first".into());
     }
     let first = rows[0].get("word").filter(|w| !w.trim().is_empty()).cloned().unwrap_or_else(|| template.name.clone());
     let name = if rows.len() > 1 { format!("{first} +{}", rows.len() - 1) } else { first };
-    Ok(enqueue(&state, &template, &name, &rows, None, file_name.as_deref(), "Video"))
+    let dir = resolve_dir(&state, output_dir)?;
+    Ok(enqueue(&state, &template, &name, &rows, None, file_name.as_deref(), &dir, "Video"))
 }
 
 /// Queues one video per row (CSV batch). Rows are processed one after another.
 #[tauri::command]
-pub fn export_batch(state: Shared, template: Template, rows: Vec<BTreeMap<String, String>>, images_dir: Option<String>) -> CommandResult<Vec<ExportJob>> {
+pub fn export_batch(state: Shared, template: Template, rows: Vec<BTreeMap<String, String>>, images_dir: Option<String>, file_name: Option<String>, output_dir: Option<String>) -> CommandResult<Vec<ExportJob>> {
     if rows.is_empty() {
         return Err("There are no entries to export".into());
     }
     let dir = images_dir.map(PathBuf::from);
+    let out_dir = resolve_dir(&state, output_dir)?;
+    // Every video needs its own file: a custom name without {project} or {n} gets the number appended.
+    let pattern = file_name.filter(|p| !p.trim().is_empty()).map(|p| if p.contains("{project}") || p.contains("{n}") { p } else { format!("{p} {{n}}") });
     let total = rows.len();
     Ok(rows
         .iter()
         .enumerate()
         .map(|(i, row)| {
             let name = row.get("word").filter(|w| !w.trim().is_empty()).cloned().unwrap_or_else(|| format!("{}-{}", template.name, i + 1));
-            enqueue(&state, &template, &name, std::slice::from_ref(row), dir.as_deref(), None, &format!("{} of {total}", i + 1))
+            let pattern = pattern.as_ref().map(|p| p.replace("{n}", &(i + 1).to_string()));
+            enqueue(&state, &template, &name, std::slice::from_ref(row), dir.as_deref(), pattern.as_deref(), &out_dir, &format!("{} of {total}", i + 1))
         })
         .collect())
 }
 
-fn enqueue(state: &AppState, template: &Template, name: &str, rows: &[BTreeMap<String, String>], images: Option<&Path>, pattern: Option<&str>, label: &str) -> ExportJob {
+/// The folder for a video: the requested one (created if needed) or the default export folder.
+fn resolve_dir(state: &AppState, requested: Option<String>) -> CommandResult<PathBuf> {
+    let Some(dir) = requested.map(|d| d.trim().to_owned()).filter(|d| !d.is_empty()) else { return Ok(state.export_dir()) };
+    let dir = PathBuf::from(dir);
+    std::fs::create_dir_all(&dir).map_err(|e| format!("The folder “{}” is not usable: {e}", dir.display()))?;
+    Ok(dir)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn enqueue(state: &AppState, template: &Template, name: &str, rows: &[BTreeMap<String, String>], images: Option<&Path>, pattern: Option<&str>, dir: &Path, label: &str) -> ExportJob {
     let settings = crate::state::read(&state.settings).clone();
     let rows = crate::services::cutout::prepare_rows(&state.paths, &settings, rows, images);
     let project = build_project(template, name, &rows, images);
     let date = chrono::Local::now().format("%Y-%m-%d").to_string();
     let pattern = pattern.filter(|n| !n.trim().is_empty()).unwrap_or("{project}");
-    let output = naming::output_path(&state.export_dir(), pattern, name, None, &date);
+    let output = naming::output_path(dir, pattern, name, None, &date);
     let scenes: Vec<usize> = (0..project.scenes.len()).collect();
     state.queue.enqueue(Arc::new(project), state.paths.projects.clone(), scenes, output, label.to_owned())
 }

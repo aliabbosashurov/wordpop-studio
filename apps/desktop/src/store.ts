@@ -27,7 +27,16 @@ let future: Snapshot[] = [];
 let lastPush = 0;
 let lastFold = false;
 
-export type Modal = null | "templates" | "batch" | "save" | "json";
+export type Modal = null | "templates" | "batch" | "save" | "json" | "export";
+
+const NAME_KEY = "wordpop.export.name";
+const loadName = () => {
+  try {
+    return localStorage.getItem(NAME_KEY) ?? "";
+  } catch {
+    return "";
+  }
+};
 
 interface Toast {
   id: number;
@@ -59,6 +68,8 @@ interface Studio {
   canRedo: boolean;
   jobs: ExportJob[];
   toasts: Toast[];
+  /** Where finished videos go and what they are called. An empty name means "named after the first word". */
+  output: { dir: string; name: string };
 
   boot(): Promise<void>;
   refreshTemplates(): Promise<void>;
@@ -76,6 +87,8 @@ interface Studio {
   seek(kind: "question" | "answer", play?: boolean, index?: number): void;
   setPlaying(p: boolean): void;
   setModal(m: Modal): void;
+  /** Changes the export folder (remembered between launches) and/or the file name. */
+  setOutput(patch: Partial<Studio["output"]>): Promise<void>;
   upsertJob(job: ExportJob): void;
   notify(text: string, tone?: Toast["tone"]): void;
   dismiss(id: number): void;
@@ -122,10 +135,11 @@ export const useStudio = create<Studio>((set, get) => {
   canRedo: false,
   jobs: [],
   toasts: [],
+  output: { dir: "", name: loadName() },
 
   async boot() {
     const [info, templates, assets, fonts, jobs] = await Promise.all([api.appInfo(), api.templates(), api.assets(), api.fonts(), api.jobs()]);
-    set({ info, templates, assets, fonts, jobs });
+    set({ info, templates, assets, fonts, jobs, output: { ...get().output, dir: info.exportDir } });
     api.onJob((job) => get().upsertJob(job));
     api.onLibrary(() => void api.assets().then((a) => set({ assets: a })));
 
@@ -227,6 +241,29 @@ export const useStudio = create<Studio>((set, get) => {
 
   setPlaying: (playing) => set({ playing }),
   setModal: (modal) => set({ modal }),
+
+  async setOutput(patch) {
+    const prev = get().output;
+    const next = { ...prev, ...patch };
+    set({ output: next });
+    if (patch.name !== undefined) {
+      try {
+        localStorage.setItem(NAME_KEY, next.name);
+      } catch {
+        /* storage unavailable */
+      }
+    }
+    if (patch.dir !== undefined && patch.dir !== prev.dir) {
+      try {
+        const settings = await api.getSettings();
+        const info = await api.setSettings({ ...settings, exportDir: patch.dir });
+        set({ info, output: { ...get().output, dir: info.exportDir } });
+      } catch (e) {
+        set({ output: { ...get().output, dir: prev.dir } });
+        get().notify(String(e), "error");
+      }
+    }
+  },
 
   upsertJob(job) {
     set((s) => ({ jobs: s.jobs.some((j) => j.id === job.id) ? s.jobs.map((j) => (j.id === job.id ? job : j)) : [...s.jobs, job] }));

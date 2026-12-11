@@ -24,7 +24,7 @@ mod transition;
 pub use fonts::FontLibrary;
 pub use images::ImageCache;
 pub use renderer::{Diagnostics, Frame, Quality, RenderOptions, Renderer};
-pub use text::{TextLayout, layout_text};
+pub use text::{GlyphBitmap, TextLayout, layout_text};
 
 /// Errors produced by the rasterizer.
 #[derive(Debug, thiserror::Error)]

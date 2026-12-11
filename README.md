@@ -42,8 +42,8 @@ your text.
 **Videos**
 - One video can hold any number of questions. Each has its own word, pronunciation and photo, and a
   counter (`1/3`, `2/3`, `3/3`) shows where the viewer is.
-- The answer appears where the countdown was, so the picture never jumps. It stays for one second by
-  default; you can change that from half a second to five.
+- The answer appears where the countdown was, so the picture never jumps. It stays for 1.5 seconds by
+  default; you can change that from half a second to five in steps of 0.1.
 - A language flag in the corner tells viewers which language the vocabulary is in. Ten flags are included.
 - Layouts keep every important element inside the safe area that vertical-video apps (Reels, Shorts,
   TikTok) leave free, away from the buttons and captions drawn on top.
@@ -108,7 +108,7 @@ settings. Edit it, or paste JSON from an assistant, and press **Create**.
   "template": "Neon Night",
   "flag": "de",
   "countdownSeconds": 3,
-  "answerSeconds": 1,
+  "answerSeconds": 1.5,
   "closing": {
     "headline": "How many did you get right?",
     "callToAction": "Follow for a new word every day"

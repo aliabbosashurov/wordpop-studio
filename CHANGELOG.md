@@ -3,6 +3,24 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.2.0] - 2026-12-11
+
+### Added
+- Emoji in any text (title, closing screen, words) now render in color in the preview and the export.
+- Export dialog to choose the output folder and file name. The folder is remembered between launches. JSON
+  accepts `outputDir` and `fileName` (`{name}`, `{n}`, `{project}`, `{date}`), and the CSV dialog has the same fields.
+- Per-answer image fit (Fill, Fit, Stretch) in the Answers panel and as `fit` on each JSON entry.
+
+### Changed
+- The answer stays on screen for 1.5 seconds by default, and the time can be set in steps of 0.1 seconds.
+- The size slider for photos is always visible and has a wider range.
+- The preview builds the video once per edit instead of once per frame, so playback sends far less data.
+- Answer thumbnails show the background-removed photo when that option is on.
+
+### Fixed
+- "Show in Finder" works for videos exported to a custom folder.
+- Photos with the background removed now follow the chosen fit instead of always being shown whole.
+
 ## [0.1.0] - 2026-12-10
 
 First public release.

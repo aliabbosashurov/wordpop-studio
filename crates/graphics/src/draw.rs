@@ -214,8 +214,11 @@ fn draw_text(ctx: &mut DrawContext, target: &mut PixmapMut, scene: &Scene, text:
     if !layout.family_found {
         ctx.diagnostics.missing_fonts.insert(text.style.font.family.clone());
     }
-    let Some(path) = layout.path else { return };
     let ts = ts.pre_translate(padding, padding);
+    let Some(path) = layout.path else {
+        draw_bitmaps(target, &layout.bitmaps, ts);
+        return;
+    };
     if let Some(shadow) = &text.style.shadow {
         let pad = text.style.outline.map_or(0.0, |o| o.width);
         draw_shadow(target, &path, ts, shadow, base_scale, pad);
@@ -226,6 +229,15 @@ fn draw_text(ctx: &mut DrawContext, target: &mut PixmapMut, scene: &Scene, text:
         target.stroke_path(&path, &solid_paint(outline.color), &sk_stroke(outline.width * 2.0), ts, None);
     }
     target.fill_path(&path, &solid_paint(text.style.color), FillRule::Winding, ts, None);
+    draw_bitmaps(target, &layout.bitmaps, ts);
+}
+
+/// Draws color glyphs (emoji) of a text layout.
+fn draw_bitmaps(target: &mut PixmapMut, bitmaps: &[crate::text::GlyphBitmap], ts: Transform) {
+    let paint = tiny_skia::PixmapPaint { quality: tiny_skia::FilterQuality::Bilinear, ..tiny_skia::PixmapPaint::default() };
+    for b in bitmaps {
+        target.draw_pixmap(0, 0, b.pixmap.as_ref(), &paint, ts.pre_translate(b.x.round(), b.y.round()), None);
+    }
 }
 
 /// Destination rect (local coords) and source scale for fitting an image.

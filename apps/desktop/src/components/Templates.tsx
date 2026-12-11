@@ -1,7 +1,7 @@
 import { Copy, Download, FolderInput, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { settledTime } from "../lib/design";
-import { api, pickFile, renderFrame } from "../lib/ipc";
+import { api, pickFile, renderTemplateFrame } from "../lib/ipc";
 import { save } from "@tauri-apps/plugin-dialog";
 import { DEFAULT_ROW, useStudio } from "../store";
 import type { Template } from "../types/generated/Template";
@@ -29,7 +29,7 @@ function Thumb({ template }: { template: Template }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     let live = true;
-    renderFrame(template, [{ ...template.sample, ...DEFAULT_ROW }], settledTime(template, "question"), 0.4)
+    renderTemplateFrame(template, [{ ...template.sample, ...DEFAULT_ROW }], settledTime(template, "question"), 0.4)
       .then((f) => {
         const c = ref.current;
         if (!live || !c) return;

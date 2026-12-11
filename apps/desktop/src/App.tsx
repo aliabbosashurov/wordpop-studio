@@ -2,6 +2,7 @@ import { Braces, ChevronDown, Download, Layers, Monitor, Moon, Plus, Rows3, Save
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { BatchDialog } from "./components/Batch";
 import { JsonDialog } from "./components/JsonImport";
+import { ExportDialog } from "./components/Output";
 import { Panels } from "./components/Panels";
 import { Preview } from "./components/Preview";
 import { SaveTemplateDialog, TemplateGallery } from "./components/Templates";
@@ -47,17 +48,8 @@ function Menu({ label, icon, items }: { label: string; icon: ReactNode; items: {
   );
 }
 
-/** Exports the current design and all of its questions. Used by the toolbar and the File menu. */
-async function exportCurrent() {
-  const { template, rows, notify } = useStudio.getState();
-  if (!template) return;
-  try {
-    await api.exportVideo(template, rows);
-    notify("Export started");
-  } catch (e) {
-    notify(String(e), "error");
-  }
-}
+/** Asks where to save and what to call the video, then exports the design with all of its questions. */
+const exportCurrent = () => useStudio.getState().setModal("export");
 
 const isTextField = (el: EventTarget | null) =>
   el instanceof HTMLElement && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
@@ -69,7 +61,7 @@ function useCommands() {
     const unlisten = api.onMenu((id) => {
       const s = st();
       switch (id) {
-        case "export": return void exportCurrent();
+        case "export": return exportCurrent();
         case "from-json": return s.setModal("json");
         case "batch": return s.setModal("batch");
         case "save-template": return s.setModal("save");
@@ -130,7 +122,7 @@ function TopBar() {
           { icon: <Rows3 size={16} />, label: "Batch from CSV", hint: "⇧⌘B", onClick: () => setModal("batch") },
         ]}
       />
-      <button className="btn btn-primary" title="Export Video (⌘E)" onClick={() => void exportCurrent()}><Download size={16} />Export Video</button>
+      <button className="btn btn-primary" title="Export Video (⌘E)" onClick={exportCurrent}><Download size={16} />Export Video</button>
     </header>
   );
 }
@@ -200,6 +192,7 @@ export default function App() {
       {modal === "save" && <SaveTemplateDialog />}
       {modal === "batch" && <BatchDialog />}
       {modal === "json" && <JsonDialog />}
+      {modal === "export" && <ExportDialog />}
       <ExportTray />
       <Toasts />
     </>

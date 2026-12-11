@@ -1,7 +1,7 @@
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { totalDurationMs } from "../lib/design";
-import { previewAudioUrl, renderFrame, type PreviewFrame } from "../lib/ipc";
+import { previewAudioUrl, preparePreview, renderFrame, type PreviewFrame } from "../lib/ipc";
 import { useStudio } from "../store";
 import { Segmented } from "./controls";
 
@@ -41,6 +41,7 @@ export function Preview() {
 
   const latest = useRef({ template, rows, time, scale, playing });
   latest.current = { template, rows, time, scale, playing };
+  const prepared = useRef<{ template: unknown; rows: unknown }>({ template: null, rows: null });
   const busy = useRef(false);
   const dirty = useRef(true);
   const total = template ? totalDurationMs(template, rows.length) : 1;
@@ -61,8 +62,13 @@ export function Preview() {
         dirty.current = false;
         const { template: t, rows: r, time: ms, scale: sc, playing: pl } = latest.current;
         if (!t || !canvas.current) break;
+        // The video is rebuilt once per edit; frames then only need the time.
+        if (prepared.current.template !== t || prepared.current.rows !== r) {
+          await preparePreview(t, r);
+          prepared.current = { template: t, rows: r };
+        }
         // Playback uses cheaper resampling; every paused frame is export quality.
-        const frame = await renderFrame(t, r, ms, sc, pl);
+        const frame = await renderFrame(ms, sc, pl);
         paint(canvas.current, frame);
         setError(null);
       }

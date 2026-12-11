@@ -13,7 +13,12 @@ export interface JobEntry {
   /** Absolute path to a photo. */
   image?: string;
   removeBackground?: boolean;
+  /** "fill" covers the whole photo box (may crop), "fit" shows the whole picture. Overrides the spec's `fit`. */
+  fit?: ImageFit;
 }
+
+export type ImageFit = "fill" | "fit" | "stretch";
+export const IMAGE_FITS: ImageFit[] = ["fill", "fit", "stretch"];
 
 export interface JobVideo {
   name: string;
@@ -31,6 +36,12 @@ export interface JobSpec {
   music?: string;
   musicVolume?: number;
   closing?: { headline?: string; callToAction?: string };
+  /** Default for every photo that has no `fit` of its own. */
+  fit?: ImageFit;
+  /** Folder for the finished videos; empty uses the app's export folder. */
+  outputDir?: string;
+  /** File name pattern without extension. `{project}`, `{n}` and `{date}` are replaced. */
+  fileName?: string;
   videos: JobVideo[];
 }
 
@@ -44,8 +55,9 @@ export function sampleSpec(t: Template, rows: Row[]): JobSpec {
     pronunciation: r.pronunciation ?? "",
     image: r.image ?? "",
     removeBackground: r.remove_bg === "1",
+    fit: (r.fit as ImageFit | undefined) ?? "fill",
   }));
-  if (entries.length < 2) entries.push({ word: "Apple", pronunciation: "/ˈæp.əl/", image: "", removeBackground: false });
+  if (entries.length < 2) entries.push({ word: "Apple", pronunciation: "/ˈæp.əl/", image: "", removeBackground: false, fit: "fill" });
   const timer = D.first(t, "Timer");
   const flag = D.currentFlag(t);
   return {
@@ -57,6 +69,8 @@ export function sampleSpec(t: Template, rows: Row[]): JobSpec {
     music: music?.source.scope === "absolute" ? music.source.path : "",
     musicVolume: music?.volume ?? 0.35,
     closing: { headline: textOf(t, "Headline") ?? "", callToAction: textOf(t, "Call to action", "Subline") ?? "" },
+    outputDir: "",
+    fileName: "{name}",
     videos: [{ name: "Video 1", flag, entries }],
   };
 }
@@ -89,6 +103,7 @@ export function parseSpec(text: string, templates: Template[]): Parsed {
   if (spec.answerSeconds !== undefined && !(typeof spec.answerSeconds === "number" && spec.answerSeconds >= 0.5 && spec.answerSeconds <= 10)) {
     errors.push("answerSeconds must be a number from 0.5 to 10.");
   }
+  if (spec.fit !== undefined && !IMAGE_FITS.includes(spec.fit)) errors.push(`fit must be one of: ${IMAGE_FITS.join(", ")}.`);
   if (!Array.isArray(spec.videos) || spec.videos.length === 0) {
     errors.push("videos must be a list with at least one video.");
     return { errors };
@@ -100,6 +115,7 @@ export function parseSpec(text: string, templates: Template[]): Parsed {
     if (!Array.isArray(v.entries) || v.entries.length === 0) return errors.push(`${at}.entries needs at least one question.`);
     (v.entries as unknown[]).forEach((e, j) => {
       if (!isObj(e) || typeof e.word !== "string" || !e.word.trim()) errors.push(`${at}.entries[${j}] needs a "word".`);
+      else if (e.fit !== undefined && !IMAGE_FITS.includes(e.fit as ImageFit)) errors.push(`${at}.entries[${j}].fit must be one of: ${IMAGE_FITS.join(", ")}.`);
     });
   });
   return { spec: errors.length ? undefined : spec, errors };
@@ -110,12 +126,14 @@ export function findTemplate(templates: Template[], wanted: string): Template | 
   return templates.find((t) => t.id === wanted.trim()) ?? templates.find((t) => t.name.toLowerCase() === k);
 }
 
-export function rowsOf(video: JobVideo): Row[] {
+export function rowsOf(video: JobVideo, defaultFit?: ImageFit): Row[] {
   return video.entries.map((e) => {
     const r: Row = { word: e.word.trim(), pronunciation: (e.pronunciation ?? "").trim() };
     if (e.image?.trim()) {
       r.image = e.image.trim();
       if (e.removeBackground) r.remove_bg = "1";
+      const fit = e.fit ?? defaultFit;
+      if (fit) r.fit = fit;
     }
     return r;
   });
@@ -132,7 +150,15 @@ export function buildJob(spec: JobSpec, video: JobVideo, templates: Template[], 
   if (spec.music?.trim()) D.setMusic(t, { scope: "absolute", path: spec.music.trim() }, spec.musicVolume ?? 0.35);
   const flag = D.languageCode(video.flag ?? spec.flag ?? "us");
   if (flag) D.setFlag(t, flag);
-  return { template: t, rows: rowsOf(video) };
+  return { template: t, rows: rowsOf(video, spec.fit) };
+}
+
+/** File name pattern for one video: `{name}` is the video's name, `{n}` its number. Undefined lets the app name it. */
+export function fileNameFor(spec: JobSpec, video: JobVideo, index: number, fallback = ""): string | undefined {
+  let p = (spec.fileName ?? "").trim() || fallback.trim() || "{name}";
+  if (spec.videos.length > 1 && !/\{(name|n|project)\}/.test(p)) p += " {n}";
+  p = p.replace(/\{name\}/g, video.name || `Video ${index + 1}`).replace(/\{n\}/g, String(index + 1));
+  return p.trim() || undefined;
 }
 
 /** Every image path mentioned in the spec (for existence checks). */
@@ -146,9 +172,9 @@ export function aiPrompt(sample: JobSpec): string {
 
 Rules:
 - "videos": one object per video. Each has a unique "name" and "entries" (1 or more questions, played in order; a counter 1/3, 2/3, 3/3 is shown when there are several).
-- Each entry: "word" (required), "pronunciation" (IPA text, optional), "image" (absolute file path to a jpg/png/webp — use the paths I give you, otherwise leave ""), "removeBackground" (true to cut the main object out of the photo, false for PNGs that are already transparent).
+- Each entry: "word" (required), "pronunciation" (IPA text, optional), "image" (absolute file path to a jpg/png/webp — use the paths I give you, otherwise leave ""), "removeBackground" (true to cut the main object out of the photo, false for PNGs that are already transparent), "fit" (how that answer's photo fills its box: "fill" covers the box and may crop the edges, "fit" shows the whole picture with space around it, "stretch" distorts it to the box).
 - "flag": language of the vocabulary shown as a flag: ${D.LANGUAGES.map((l) => `${l.code} (${l.name})`).join(", ")}. Default "us".
-- "template": one of the template names I use. "countdownSeconds" is the countdown length and "answerSeconds" is how long the answer stays on screen (0.5 to 10, default 1). Keep the other top-level fields (title, music, closing) as in the sample unless I ask otherwise.
+- "template": one of the template names I use. "countdownSeconds" is the countdown length and "answerSeconds" is how long the answer stays on screen (0.5 to 10 in steps of 0.1, default 1.5). "outputDir" is the folder for the videos and "fileName" the file name pattern without extension ({name} = the video's name, {n} = its number, {project} = its first word, {date}); leave them as in the sample unless I ask. Keep the other top-level fields (title, music, closing) as in the sample unless I ask otherwise.
 
 Sample:
 ${JSON.stringify(sample, null, 2)}

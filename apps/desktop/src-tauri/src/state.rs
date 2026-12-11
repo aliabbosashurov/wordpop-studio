@@ -21,6 +21,12 @@ use crate::settings::AppSettings;
 pub const EVENT_LIBRARY_CHANGED: &str = "library-changed";
 pub const EVENT_EXPORT_JOB: &str = "export-job";
 
+/// A built project and its timeline, ready for frame lookups.
+pub struct PreviewVideo {
+    pub project: wordpop_core::Project,
+    pub timeline: wordpop_core::Timeline,
+}
+
 /// Everything commands need. Cheap to clone via `Arc`.
 pub struct AppState {
     pub paths: AppPaths,
@@ -28,6 +34,8 @@ pub struct AppState {
     pub tools: Arc<RwLock<Option<FfmpegTools>>>,
     pub library: RwLock<LibrarySnapshot>,
     pub preview: Mutex<Renderer>,
+    /// The video currently shown in the preview, built once per edit instead of once per frame.
+    pub preview_video: Mutex<Option<Arc<PreviewVideo>>>,
     pub queue: RenderQueue,
     watcher: Mutex<Option<LibraryWatcher>>,
 }
@@ -93,6 +101,7 @@ impl AppState {
             tools,
             library: RwLock::new(LibrarySnapshot::default()),
             preview: Mutex::new(renderer),
+            preview_video: Mutex::new(None),
             queue,
             watcher: Mutex::new(None),
         })

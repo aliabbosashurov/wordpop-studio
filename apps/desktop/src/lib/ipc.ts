@@ -1,6 +1,7 @@
 import { convertFileSrc, invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
+import type { AppSettings } from "../types/generated/AppSettings";
 import type { AssetEntry } from "../types/generated/AssetEntry";
 import type { CsvImport } from "../types/generated/CsvImport";
 import type { ExportJob } from "../types/generated/ExportJob";
@@ -33,11 +34,13 @@ export const api = {
   fonts: () => invoke<string[]>("list_font_families"),
   parseCsv: (path: string) => invoke<CsvImport>("parse_csv_file", { path }),
   matchImages: (rows: Row[], folder: string) => invoke<ImageMatch[]>("match_row_images", { rows, folder }),
-  exportVideo: (template: Template, rows: Row[], fileName?: string) => invoke<ExportJob>("export_video", { template, rows, fileName }),
+  exportVideo: (template: Template, rows: Row[], fileName?: string, outputDir?: string) => invoke<ExportJob>("export_video", { template, rows, fileName, outputDir }),
+  getSettings: () => invoke<AppSettings>("get_settings"),
+  setSettings: (settings: AppSettings) => invoke<AppInfo>("set_settings", { settings }),
   allowFile: (path: string) => invoke<void>("allow_asset_file", { path }),
   filesExist: (paths: string[]) => invoke<boolean[]>("files_exist", { paths }),
-  exportBatch: (template: Template, rows: Row[], imagesDir?: string) =>
-    invoke<ExportJob[]>("export_batch", { template, rows, imagesDir }),
+  exportBatch: (template: Template, rows: Row[], imagesDir?: string, fileName?: string, outputDir?: string) =>
+    invoke<ExportJob[]>("export_batch", { template, rows, imagesDir, fileName, outputDir }),
   jobs: () => invoke<ExportJob[]>("list_export_jobs"),
   cancelJob: (id: string) => invoke<void>("cancel_export_job", { id }),
   clearJobs: () => invoke<void>("clear_finished_jobs"),
@@ -54,14 +57,24 @@ export interface PreviewFrame {
   pixels: Uint8ClampedArray<ArrayBuffer>;
 }
 
-export async function renderFrame(template: Template, rows: Row[], timeMs: number, scale: number, fast = false): Promise<PreviewFrame> {
-  const buf = await invoke<ArrayBuffer>("render_timeline_frame", { request: { template, rows, timeMs, scale, fast } });
+/** Builds the video shown in the preview. Call after every change to the design or questions, before `renderFrame`. */
+export const preparePreview = (template: Template, rows: Row[]) => invoke<void>("prepare_preview", { template, rows });
+
+export async function renderFrame(timeMs: number, scale: number, fast = false): Promise<PreviewFrame> {
+  const buf = await invoke<ArrayBuffer>("render_timeline_frame", { request: { timeMs, scale, fast } });
   const head = new DataView(buf, 0, 8);
   return {
     width: head.getUint32(0, true),
     height: head.getUint32(4, true),
     pixels: new Uint8ClampedArray(buf, 8),
   };
+}
+
+/** One-off frame of a design that does not disturb the preview (template thumbnails). */
+export async function renderTemplateFrame(template: Template, rows: Row[], timeMs: number, scale: number): Promise<PreviewFrame> {
+  const buf = await invoke<ArrayBuffer>("render_template_frame", { template, rows, request: { timeMs, scale, fast: false } });
+  const head = new DataView(buf, 0, 8);
+  return { width: head.getUint32(0, true), height: head.getUint32(4, true), pixels: new Uint8ClampedArray(buf, 8) };
 }
 
 /** Mixes the video's soundtrack exactly like export; resolves to a playable URL, or null when silent. */

@@ -2,9 +2,10 @@ import { ClipboardCopy, Eye, FileImage, RotateCcw, Video } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import * as D from "../lib/design";
 import { api, pickFile } from "../lib/ipc";
-import { aiPrompt, buildJob, findTemplate, imagePaths, parseSpec, sampleSpec, type JobSpec } from "../lib/jobSpec";
+import { aiPrompt, buildJob, fileNameFor, findTemplate, imagePaths, parseSpec, sampleSpec, type ImageFit, type JobSpec } from "../lib/jobSpec";
 import { useStudio } from "../store";
-import { Field, Select, Slider, Toggle } from "./controls";
+import { Field, Segmented, Select, Slider, Toggle } from "./controls";
+import { OutputFields } from "./Output";
 import { Modal } from "./Templates";
 
 const IMAGE_EXT = ["png", "jpg", "jpeg", "webp", "tiff"];
@@ -16,7 +17,7 @@ const baseName = (p?: string) => (p ? p.split("/").pop() : undefined);
  * right, then preview the first video or create all of them.
  */
 export function JsonDialog() {
-  const { template, rows, templates, setModal, loadJob, notify } = useStudio();
+  const { template, rows, templates, setModal, loadJob, notify, output } = useStudio();
   const sample = useMemo(() => sampleSpec(template!, rows), [template, rows]);
   const [text, setText] = useState(() => JSON.stringify(sample, null, 2));
   const [missing, setMissing] = useState<string[]>([]);
@@ -59,7 +60,7 @@ export function JsonDialog() {
     for (const [i, video] of spec.videos.entries()) {
       try {
         const job = buildJob(spec, video, templates, template!);
-        await api.exportVideo(job.template, job.rows, video.name || `Video ${i + 1}`);
+        await api.exportVideo(job.template, job.rows, fileNameFor(spec, video, i), spec.outputDir?.trim() || output.dir || undefined);
         queued++;
       } catch (e) {
         notify(`“${video.name}”: ${String(e)}`, "error");
@@ -80,6 +81,8 @@ export function JsonDialog() {
       notify("Could not copy to the clipboard.", "error");
     }
   };
+
+  const FITS: { value: ImageFit; label: string }[] = [{ value: "fill", label: "Fill" }, { value: "fit", label: "Fit" }, { value: "stretch", label: "Stretch" }];
 
   const chooseImage = async (v: number, e: number) => {
     const f = await pickFile("Images", IMAGE_EXT);
@@ -147,6 +150,14 @@ export function JsonDialog() {
               <Field label="Countdown">
                 <Slider value={spec.countdownSeconds ?? 3} min={1} max={15} unit="s" onChange={(v) => mutate((s) => (s.countdownSeconds = v))} />
               </Field>
+              <OutputFields
+                dir={spec.outputDir?.trim() || output.dir}
+                name={spec.fileName ?? ""}
+                onDir={(d) => mutate((s) => (s.outputDir = d))}
+                onName={(n) => mutate((s) => (s.fileName = n))}
+                namePlaceholder="{name}"
+                hint="{name} is the video's name, {n} its number. With several videos a number is added if missing."
+              />
               {spec.videos.map((video, vi) => (
                 <div key={vi} className="space-y-3 rounded-xl bg-ink-850 p-4 ring-1 ring-line">
                   <p className="truncate text-[12px] text-ink-300">{video.name || `Video ${vi + 1}`}</p>
@@ -158,6 +169,7 @@ export function JsonDialog() {
                         <span className="truncate">{baseName(entry.image) ?? "Choose Image…"}</span>
                       </button>
                       <Toggle label="Remove background" checked={!!entry.removeBackground} onChange={(on) => mutate((s) => (s.videos[vi]!.entries[ei]!.removeBackground = on))} />
+                      <Segmented value={entry.fit ?? "fill"} options={FITS} onChange={(v) => mutate((s) => (s.videos[vi]!.entries[ei]!.fit = v))} />
                     </div>
                   ))}
                 </div>

@@ -72,10 +72,6 @@ fn render(
 #[serde(rename_all = "camelCase")]
 #[ts(export)]
 pub struct TimelinePreviewRequest {
-    /// The design being edited.
-    pub template: wordpop_core::Template,
-    /// The questions in the video, in order.
-    pub rows: Vec<std::collections::BTreeMap<String, String>>,
     /// Position on the whole-video timeline.
     pub time_ms: f64,
     pub scale: f32,
@@ -84,45 +80,81 @@ pub struct TimelinePreviewRequest {
     pub fast: bool,
 }
 
-/// Renders the frame of the *whole video* at `time_ms`, using exactly the same
-/// instantiation, timeline lookup and renderer as export. Same response layout
-/// as [`render_preview`].
+/// Builds the video shown in the preview (instantiation and background removal) once, so frames
+/// only have to send a time. Call it whenever the design or the questions change.
+#[tauri::command]
+pub async fn prepare_preview(
+    state: Shared<'_>,
+    template: wordpop_core::Template,
+    rows: Vec<std::collections::BTreeMap<String, String>>,
+) -> CommandResult<()> {
+    let state = Arc::clone(&state);
+    tauri::async_runtime::spawn_blocking(move || {
+        let settings = crate::state::read(&state.settings).clone();
+        let rows = crate::services::cutout::prepare_rows(&state.paths, &settings, &rows, None);
+        let project = super::templates::build_project(&template, "Preview", &rows, None);
+        let timeline = wordpop_core::Timeline::build(&project.scenes, project.canvas.fps);
+        *state.preview_video.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Some(Arc::new(crate::state::PreviewVideo { project, timeline }));
+    })
+    .await
+    .map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+/// Renders the frame of the *whole video* at `time_ms` from the prepared preview.
 #[tauri::command]
 pub async fn render_timeline_frame(state: Shared<'_>, request: TimelinePreviewRequest) -> CommandResult<Response> {
     let state = Arc::clone(&state);
     let bytes = tauri::async_runtime::spawn_blocking(move || -> CommandResult<Vec<u8>> {
-        let TimelinePreviewRequest { template, rows, time_ms, scale, fast } = request;
-        let settings = crate::state::read(&state.settings).clone();
-        let rows = crate::services::cutout::prepare_rows(&state.paths, &settings, &rows, None);
-        let project = super::templates::build_project(&template, "Preview", &rows, None);
-        let resolver = Arc::new(AssetRoots {
-            builtin: Some(state.paths.builtin_assets.clone()),
-            library: Some(state.library_dir()),
-            project: None,
-        });
-        let timeline = wordpop_core::Timeline::build(&project.scenes, project.canvas.fps);
-        let last = timeline.total_frames.saturating_sub(1);
-        let frame_no = (time_ms.max(0.0) / project.canvas.fps.frame_to_ms(1)).floor().min(f64::from(last)) as u32;
-        let span = timeline.locate(frame_no).ok_or("frame outside timeline")?;
-        let idx = span.scene_index as usize;
-        let scene_ms = timeline.fps.frame_to_ms(frame_no - span.start_frame);
-        let previous = idx.checked_sub(1).map(|i| &project.scenes[i]);
-        let mut renderer = state.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        renderer.set_resolver(resolver);
-        let mut opts = RenderOptions::preview(scale.clamp(0.1, 1.0), EvalMode::Timeline);
-        if !fast {
-            opts.quality = wordpop_graphics::Quality::Final;
-        }
-        let frame = render(&mut renderer, &project.canvas, previous, &project.scenes[idx], scene_ms, opts)?;
-        let mut out = Vec::with_capacity(8 + frame.rgba().len());
-        out.extend_from_slice(&frame.width().to_le_bytes());
-        out.extend_from_slice(&frame.height().to_le_bytes());
-        out.extend_from_slice(frame.rgba());
-        Ok(out)
+        let video = state.preview_video.lock().unwrap_or_else(std::sync::PoisonError::into_inner).clone().ok_or("The preview is not ready yet")?;
+        video_frame(&state, &video, &request)
     })
     .await
     .map_err(|e| e.to_string())??;
     Ok(Response::new(bytes))
+}
+
+/// One-off frame of a design (template gallery thumbnails); does not touch the prepared preview.
+#[tauri::command]
+pub async fn render_template_frame(
+    state: Shared<'_>,
+    template: wordpop_core::Template,
+    rows: Vec<std::collections::BTreeMap<String, String>>,
+    request: TimelinePreviewRequest,
+) -> CommandResult<Response> {
+    let state = Arc::clone(&state);
+    let bytes = tauri::async_runtime::spawn_blocking(move || -> CommandResult<Vec<u8>> {
+        let project = super::templates::build_project(&template, "Preview", &rows, None);
+        let timeline = wordpop_core::Timeline::build(&project.scenes, project.canvas.fps);
+        video_frame(&state, &crate::state::PreviewVideo { project, timeline }, &request)
+    })
+    .await
+    .map_err(|e| e.to_string())??;
+    Ok(Response::new(bytes))
+}
+
+/// Same timeline lookup and renderer as export. Response layout as in [`render_preview`].
+fn video_frame(state: &crate::state::AppState, video: &crate::state::PreviewVideo, request: &TimelinePreviewRequest) -> CommandResult<Vec<u8>> {
+    let (project, timeline) = (&video.project, &video.timeline);
+    let resolver = Arc::new(AssetRoots { builtin: Some(state.paths.builtin_assets.clone()), library: Some(state.library_dir()), project: None });
+    let last = timeline.total_frames.saturating_sub(1);
+    let frame_no = (request.time_ms.max(0.0) / project.canvas.fps.frame_to_ms(1)).floor().min(f64::from(last)) as u32;
+    let span = timeline.locate(frame_no).ok_or("frame outside timeline")?;
+    let idx = span.scene_index as usize;
+    let scene_ms = timeline.fps.frame_to_ms(frame_no - span.start_frame);
+    let previous = idx.checked_sub(1).map(|i| &project.scenes[i]);
+    let mut renderer = state.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    renderer.set_resolver(resolver);
+    let mut opts = RenderOptions::preview(request.scale.clamp(0.1, 1.0), EvalMode::Timeline);
+    if !request.fast {
+        opts.quality = wordpop_graphics::Quality::Final;
+    }
+    let frame = render(&mut renderer, &project.canvas, previous, &project.scenes[idx], scene_ms, opts)?;
+    let mut out = Vec::with_capacity(8 + frame.rgba().len());
+    out.extend_from_slice(&frame.width().to_le_bytes());
+    out.extend_from_slice(&frame.height().to_le_bytes());
+    out.extend_from_slice(frame.rgba());
+    Ok(out)
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]

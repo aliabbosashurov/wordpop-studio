@@ -296,7 +296,7 @@ export function sceneStartMs(t: Template, kind: "question" | "answer", index = 0
 }
 
 /** How long the answer stays on screen, in seconds. */
-export const answerSeconds = (t: Template): number => (t.item[1]?.durationMs ?? 1000) / 1000;
+export const answerSeconds = (t: Template): number => (t.item[1]?.durationMs ?? 1500) / 1000;
 
 export function setAnswerSeconds(t: Template, seconds: number) {
   if (t.item[1]) t.item[1].durationMs = Math.round(seconds * 1000);

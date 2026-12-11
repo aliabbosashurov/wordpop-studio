@@ -23,7 +23,7 @@ pub const AURORA_GLASS: &str = "builtin.aurora-glass";
 
 /// Durations shared by the built-in quiz layouts (milliseconds).
 const QUESTION_MS: u32 = 4_000;
-const ANSWER_MS: u32 = 1_000;
+const ANSWER_MS: u32 = 1_500;
 const OUTRO_MS: u32 = 3_000;
 const TIMER_START_MS: u32 = 300;
 const COUNTDOWN_MS: u32 = 3_000;
