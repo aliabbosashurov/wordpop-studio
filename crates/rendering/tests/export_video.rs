@@ -96,7 +96,7 @@ fn exports_a_verified_vocabulary_video() {
     let mut stages = Vec::new();
     let outcome = run_export(&ctx, &project, &indices, &output, &AtomicBool::new(false), &mut |p| stages.push(p.stage)).unwrap();
 
-    assert_eq!(outcome.frames, 240, "2 x (2s question + 1s answer) + 2s closing, at 30 fps");
+    assert_eq!(outcome.frames, 270, "2 x (2s question + 1.5s answer) + 2s closing, at 30 fps");
     let report = outcome.verification.unwrap();
     assert!(report.passed, "{report:#?}");
     assert!(outcome.warnings.is_empty(), "{:?}", outcome.warnings);
@@ -114,6 +114,32 @@ fn exports_a_verified_vocabulary_video() {
         .status()
         .unwrap();
     assert!(status.success());
+}
+
+/// A template laid out for 16:9 exports as a real 1920×1080 video (the verifier checks the size).
+#[test]
+fn exports_a_horizontal_video() {
+    let bundle = tempfile::tempdir().unwrap();
+    let work = tempfile::tempdir().unwrap();
+    let Some(ctx) = context(bundle.path(), &work.path().join("job")) else {
+        eprintln!("ffmpeg missing; skipping");
+        return;
+    };
+    photo(bundle.path(), "pencil.png", [240, 180, 40]);
+    let row: DataRow = [("word", "Pencil"), ("pronunciation", "/ˈpensəl/"), ("image", "media/pencil.png")].into_iter().map(|(k, v)| (k.to_owned(), v.to_owned())).collect();
+    let wide = wordpop_project::reflow::fit_to_canvas(&templates::clean_educational(), wordpop_core::Canvas::HORIZONTAL_HD);
+    let mut project = project_from_template(&wide, "E2E Horizontal", &[row]);
+    for s in &mut project.scenes {
+        s.duration_ms = s.duration_ms.min(1_000);
+    }
+    assert_eq!((project.canvas.width, project.canvas.height), (1920, 1080));
+    let output = work.path().join("wide.mp4");
+    let indices: Vec<usize> = (0..project.scenes.len()).collect();
+    let outcome = run_export(&ctx, &project, &indices, &output, &AtomicBool::new(false), &mut |_| {}).unwrap();
+    let report = outcome.verification.unwrap();
+    assert!(report.passed, "{report:#?}");
+    let dims = report.checks.iter().find(|c| c.name == "Dimensions").unwrap();
+    assert_eq!(dims.actual, "1920×1080");
 }
 
 #[test]

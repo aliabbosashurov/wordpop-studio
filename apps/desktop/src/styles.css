@@ -20,6 +20,7 @@
   --color-fg: #ededed; /* primary text */
   --color-line: rgb(237 237 237 / 0.08); /* hairline */
   --color-line-strong: rgb(237 237 237 / 0.16);
+  --color-edge: #6a6a70; /* edge of inputs and other controls: 3.5:1 on the page */
 
   --color-brand-400: #f5b63d; /* accent as text or icon */
   --color-brand-500: #f5b63d; /* accent as fill */
@@ -53,6 +54,7 @@
   --color-fg: #171717;
   --color-line: rgb(23 23 23 / 0.1);
   --color-line-strong: rgb(23 23 23 / 0.18);
+  --color-edge: #85858b; /* 3.3:1 on the page */
   --color-brand-400: #8a5600; /* amber text on white: 6.2:1 */
   --color-brand-500: #b7791f; /* amber fills and rings on white: 3.6:1 */
   --color-brand-600: #9a6419;
@@ -83,11 +85,12 @@ input, textarea, select { user-select: text; }
 ::-webkit-scrollbar-thumb { background: var(--color-ink-700); border-radius: 8px; border: 3px solid transparent; background-clip: content-box; }
 
 :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--color-brand-500) 35%, transparent); }
 
 .field {
   width: 100%;
   background: var(--color-ink-950);
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-edge);
   border-radius: 6px;
   padding: 6px 10px;
   color: inherit;
@@ -95,7 +98,7 @@ input, textarea, select { user-select: text; }
   transition: border-color 140ms var(--ease-out);
 }
 input.field, select.field { height: 28px; padding-block: 0; }
-.field:hover { border-color: var(--color-ink-400); }
+.field:hover { border-color: var(--color-ink-300); }
 .field:focus { border-color: var(--color-brand-500); }
 
 .btn {
@@ -115,8 +118,10 @@ input.field, select.field { height: 28px; padding-block: 0; }
 .btn-ghost { background: transparent; border-color: transparent; }
 .btn-ghost:hover { background: var(--color-ink-800); }
 
-input[type="range"] { -webkit-appearance: none; appearance: none; height: 4px; border-radius: 4px; background: var(--color-ink-600); width: 100%; outline: none; }
-input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--color-fg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); border: 0; cursor: grab; }
+/* A 20 px tall hit area (the Mac minimum) around a 4 px track. */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 20px; background: transparent; width: 100%; outline-offset: 0; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: var(--color-ink-600); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -6px; width: 16px; height: 16px; border-radius: 50%; background: var(--color-fg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); border: 0; cursor: grab; }
 input[type="color"] { -webkit-appearance: none; border: 0; padding: 0; width: 28px; height: 28px; border-radius: 6px; background: none; cursor: default; }
 input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
 input[type="color"]::-webkit-color-swatch { border: 1px solid var(--color-line-strong); border-radius: 6px; }
@@ -135,6 +140,6 @@ button, select, [role="switch"], [role="menuitem"] { cursor: default; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 @media (prefers-contrast: more) {
-  :root { --color-line: rgb(237 237 237 / 0.32); --color-line-strong: rgb(237 237 237 / 0.6); }
-  :root[data-theme="light"] { --color-line: rgb(23 23 23 / 0.4); --color-line-strong: rgb(23 23 23 / 0.7); }
+  :root { --color-line: rgb(237 237 237 / 0.32); --color-line-strong: rgb(237 237 237 / 0.6); --color-edge: #b0b0b6; }
+  :root[data-theme="light"] { --color-line: rgb(23 23 23 / 0.4); --color-line-strong: rgb(23 23 23 / 0.7); --color-edge: #4a4a50; }
 }

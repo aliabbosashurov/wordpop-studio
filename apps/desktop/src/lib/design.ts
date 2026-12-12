@@ -15,6 +15,7 @@ import type { Scene } from "../types/generated/Scene";
 import type { Template } from "../types/generated/Template";
 import type { TextProps } from "../types/generated/TextProps";
 import type { AssetRef } from "../types/generated/AssetRef";
+import type { TimerPreset } from "../types/generated/TimerPreset";
 
 export const HEADING_ROLES = ["Title", "Word", "Headline"];
 export const BODY_ROLES = ["Pronunciation", "Definition", "Subline"];
@@ -206,6 +207,58 @@ export function setCountdown(t: Template, seconds: number) {
   for (const scene of t.item) {
     const timer = scene.elements.find((e) => e.content.type === "timer");
     if (timer) scene.durationMs = Math.max(scene.durationMs, (timer.timing.startMs ?? TIMER_START_MS) + ms + 700);
+  }
+}
+
+/** Box of each timer style at 1080 px on the short side: bars and the digital clock are wide, the rest square. */
+const TIMER_BOX: Record<TimerPreset, [number, number]> = {
+  progressRing: [324, 324],
+  minimalCircle: [324, 324],
+  bigNumber: [324, 324],
+  progressBar: [640, 72],
+  radial: [324, 324],
+  digital: [380, 140],
+  segmented: [324, 324],
+};
+const TIMER_FONT: Partial<Record<TimerPreset, number>> = { progressBar: 0.62, digital: 0.62, bigNumber: 0.6 };
+
+/** Whether the Thickness setting changes how this timer looks. */
+export const timerUsesThickness = (p: TimerPreset) => p === "progressRing" || p === "minimalCircle" || p === "segmented";
+
+/**
+ * Switches the timer style. The timer's box takes the new style's proportions around the same center
+ * (a progress bar drawn into a square box would turn into a blob), and styles that need a panel get one.
+ */
+export function setTimerPreset(t: Template, preset: TimerPreset) {
+  const k = Math.min(t.canvas.width, t.canvas.height) / 1080;
+  const [bw, bh] = TIMER_BOX[preset];
+  for (const el of elementsNamed(t, "Timer")) {
+    if (el.content.type !== "timer") continue;
+    const cx = el.transform.x + el.transform.width / 2;
+    const cy = el.transform.y + el.transform.height / 2;
+    // Keep a custom size for the same box shape, otherwise use the style's own.
+    el.transform.width = bw * k;
+    el.transform.height = bh * k;
+    el.transform.x = cx - el.transform.width / 2;
+    el.transform.y = cy - el.transform.height / 2;
+    const st = el.content.style;
+    el.content.preset = preset;
+    st.fontScale = TIMER_FONT[preset] ?? 0.42;
+    if (preset === "digital" && !st.background) {
+      st.background = { type: "solid", color: "#1B2A4A" };
+      st.textColor = "#FFFFFF";
+    }
+    if (preset === "bigNumber" && !st.background) st.background = { type: "solid", color: t.theme.accent };
+  }
+}
+
+/** Height of a progress bar timer in px at 1080 on the short side. */
+export function setTimerBarHeight(t: Template, height: number) {
+  const k = Math.min(t.canvas.width, t.canvas.height) / 1080;
+  for (const el of elementsNamed(t, "Timer")) {
+    const cy = el.transform.y + el.transform.height / 2;
+    el.transform.height = height * k;
+    el.transform.y = cy - el.transform.height / 2;
   }
 }
 

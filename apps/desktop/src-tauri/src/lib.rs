@@ -134,6 +134,7 @@ pub fn run() {
             commands::preview::allow_asset_file,
             commands::templates::list_templates,
             commands::templates::remove_background,
+            commands::templates::fit_templates,
             commands::templates::save_template,
             commands::templates::duplicate_template,
             commands::templates::rename_template,

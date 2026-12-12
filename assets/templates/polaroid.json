@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "id": "builtin.polaroid",
   "name": "Polaroid",
-  "description": "Kraft paper, a slightly tilted taped instant photo and a tomato-red stamp countdown.",
+  "description": "Deep green felt, a slightly tilted taped instant photo and a tomato-red stamp countdown.",
   "builtin": true,
   "canvas": {
     "width": 1080,
@@ -13,10 +13,10 @@
     }
   },
   "theme": {
-    "background": "#F3E9D8",
-    "text": "#3D2B1F",
+    "background": "#2B5246",
+    "text": "#F6EBD6",
     "accent": "#E4572E",
-    "secondary": "#2A9D8F",
+    "secondary": "#F4B942",
     "headingFont": {
       "family": "Fredoka",
       "weight": 700,
@@ -31,18 +31,28 @@
   "intro": [],
   "item": [
     {
-      "id": "84ec071ac64e441aa0b614f955bf3924",
+      "id": "fa370c998b324c03bb4d64fed0cc18ea",
       "name": "Question",
       "durationMs": 4000,
       "background": {
         "fill": {
-          "type": "solid",
-          "color": "#F3E9D8"
+          "type": "linearGradient",
+          "angle": 168.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#2F5D50"
+            },
+            {
+              "offset": 1.0,
+              "color": "#142B24"
+            }
+          ]
         }
       },
       "elements": [
         {
-          "id": "af76b9c2fe704ec4b0126c2a437f3873",
+          "id": "e435e092f8214c8598f205823b47a9c2",
           "name": "Accent circle",
           "transform": {
             "x": -200.0,
@@ -54,7 +64,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.4,
+          "opacity": 0.16,
           "visible": true,
           "locked": false,
           "timing": {
@@ -72,7 +82,7 @@
           }
         },
         {
-          "id": "81d9b50de56f479985b4889de4e660db",
+          "id": "1b65237a49cc41cf9f363906908ce686",
           "name": "Teal circle",
           "transform": {
             "x": 740.0,
@@ -84,7 +94,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.22,
+          "opacity": 0.14,
           "visible": true,
           "locked": false,
           "timing": {
@@ -96,13 +106,13 @@
             "shape": "ellipse",
             "fill": {
               "type": "solid",
-              "color": "#2A9D8F"
+              "color": "#6FC3A8"
             },
             "cornerRadius": 0.0
           }
         },
         {
-          "id": "78b92bb695cd4b3fb7a0b9270033c9c8",
+          "id": "e4b4c7761962479f9afe285cb6fdbed8",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -143,7 +153,7 @@
                 "italic": false
               },
               "size": 84.0,
-              "color": "#3D2B1F",
+              "color": "#F6EBD6",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -157,7 +167,7 @@
           }
         },
         {
-          "id": "09d9b15393704363a490a3f54ef571e3",
+          "id": "6a32c285e1ab4414b04b142cc2fae285",
           "name": "Photo card",
           "transform": {
             "x": 190.0,
@@ -196,7 +206,7 @@
             },
             "cornerRadius": 14.0,
             "shadow": {
-              "color": "#3D2B1F40",
+              "color": "#00000066",
               "offset": {
                 "x": 0.0,
                 "y": 22.0
@@ -206,7 +216,7 @@
           }
         },
         {
-          "id": "5fe939255d52454fbe9bcb6a4ac6e54c",
+          "id": "68d0d52e626447609024a6ad4526792f",
           "name": "Photo",
           "transform": {
             "x": 240.0,
@@ -250,7 +260,7 @@
           }
         },
         {
-          "id": "f45a61c364134b4bbea7387f47127b0a",
+          "id": "09a32480d42641808433b8a7c183d0a0",
           "name": "Photo tape",
           "transform": {
             "x": 440.0,
@@ -280,7 +290,7 @@
           }
         },
         {
-          "id": "8e488627cebd41b396642e81c6a66e16",
+          "id": "b4fcea0d85014a88a35357d121a16b0e",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -326,7 +336,7 @@
             "countdownMs": 3000,
             "style": {
               "primary": "#FFFFFF",
-              "track": "#3D2B1F40",
+              "track": "#00000040",
               "textColor": "#FFFFFF",
               "background": {
                 "type": "solid",
@@ -356,7 +366,7 @@
           }
         },
         {
-          "id": "c3c4e66c35064014baaf94d37605053b",
+          "id": "eea9fda944514dd1bbcec315c8612159",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -396,7 +406,7 @@
           }
         },
         {
-          "id": "4a1c53c2aa4846b6aa620f4bd5b44095",
+          "id": "3ad3cd782022491192da7605cd52cb25",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -458,18 +468,28 @@
       "data": {}
     },
     {
-      "id": "93b7fcb13913404e9ce7c3e03f043d85",
+      "id": "3730bc02c8214e009379b43314eeb9a7",
       "name": "Answer",
-      "durationMs": 1000,
+      "durationMs": 1500,
       "background": {
         "fill": {
-          "type": "solid",
-          "color": "#F3E9D8"
+          "type": "linearGradient",
+          "angle": 168.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#2F5D50"
+            },
+            {
+              "offset": 1.0,
+              "color": "#142B24"
+            }
+          ]
         }
       },
       "elements": [
         {
-          "id": "be489d7a724448a2b55aa1294ac2ad17",
+          "id": "4d671a2ead1045c89f859ae8b6bd6a3f",
           "name": "Accent circle",
           "transform": {
             "x": -200.0,
@@ -481,7 +501,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.4,
+          "opacity": 0.16,
           "visible": true,
           "locked": false,
           "timing": {
@@ -499,7 +519,7 @@
           }
         },
         {
-          "id": "4418bf78d8ac40ec96ae7a587c015e5d",
+          "id": "4c619f0c793e4ec28fb7bd640f16fb26",
           "name": "Teal circle",
           "transform": {
             "x": 740.0,
@@ -511,7 +531,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.22,
+          "opacity": 0.14,
           "visible": true,
           "locked": false,
           "timing": {
@@ -523,13 +543,13 @@
             "shape": "ellipse",
             "fill": {
               "type": "solid",
-              "color": "#2A9D8F"
+              "color": "#6FC3A8"
             },
             "cornerRadius": 0.0
           }
         },
         {
-          "id": "b86a659aeb0a403d9f66696ead4a96d2",
+          "id": "e2e828dba2604fbeb2965d9e95dd563d",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -558,7 +578,7 @@
                 "italic": false
               },
               "size": 84.0,
-              "color": "#3D2B1F",
+              "color": "#F6EBD6",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -572,7 +592,7 @@
           }
         },
         {
-          "id": "0f682b0a57ec44589001e8f7118e6c88",
+          "id": "0c7bcf4cec1a441e89556254c668651d",
           "name": "Photo card",
           "transform": {
             "x": 190.0,
@@ -600,7 +620,7 @@
             },
             "cornerRadius": 14.0,
             "shadow": {
-              "color": "#3D2B1F40",
+              "color": "#00000066",
               "offset": {
                 "x": 0.0,
                 "y": 22.0
@@ -610,7 +630,7 @@
           }
         },
         {
-          "id": "e3e3424f4a3c48ac81cc9b7135b867ae",
+          "id": "d3f6aef854064fee8d49c9ff405c925d",
           "name": "Photo",
           "transform": {
             "x": 240.0,
@@ -643,7 +663,7 @@
           }
         },
         {
-          "id": "12e24421e91f4cd7a6968881a0322aaf",
+          "id": "942fed3072134be98df08791875e7bb6",
           "name": "Photo tape",
           "transform": {
             "x": 440.0,
@@ -673,11 +693,11 @@
           }
         },
         {
-          "id": "426609d896e246cd9da00768c39a53a4",
+          "id": "5872653421924120b4f5485524f48b53",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1330.0,
+            "y": 1299.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -712,7 +732,7 @@
                 "italic": false
               },
               "size": 120.0,
-              "color": "#3D2B1F",
+              "color": "#F6EBD6",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -726,11 +746,11 @@
           }
         },
         {
-          "id": "500ee52fe5e94e149c784c6ad0b5be72",
+          "id": "e7ec4aa733044871bd6d42156e9fd185",
           "name": "Underline",
           "transform": {
             "x": 390.0,
-            "y": 1464.0,
+            "y": 1475.0,
             "width": 300.0,
             "height": 14.0,
             "rotation": 0.0,
@@ -767,11 +787,11 @@
           }
         },
         {
-          "id": "0e0491ddfe81426bb3b7078adaa7ff69",
+          "id": "aa6be01f583d4db0a77f46204f1c8640",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1482.0,
+            "y": 1505.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -806,7 +826,7 @@
                 "italic": false
               },
               "size": 56.0,
-              "color": "#FFFFFF",
+              "color": "#2A1E14",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -816,7 +836,7 @@
             "background": {
               "fill": {
                 "type": "solid",
-                "color": "#2A9D8F"
+                "color": "#F4B942"
               },
               "padding": 16.0,
               "cornerRadius": 50.0
@@ -828,7 +848,7 @@
           }
         },
         {
-          "id": "6766a9d11326413cafd742c0a143d1fa",
+          "id": "7753e7823d1949d49498796968beef95",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -868,7 +888,7 @@
           }
         },
         {
-          "id": "4cac76305c31489f8b58b433bc5be45e",
+          "id": "5a311d97e6f5423985e524a97d64d43f",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -921,7 +941,7 @@
       ],
       "audio": [
         {
-          "id": "81e98b6433a94339a1bccb8dfa38624e",
+          "id": "b814af328e6f499cb8742c2403552ada",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -948,18 +968,28 @@
   ],
   "outro": [
     {
-      "id": "1f7d3cbff313496c97757f2f3b8c731b",
+      "id": "3a1f0049f36d4faa8c8389dbab25c100",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
         "fill": {
-          "type": "solid",
-          "color": "#F3E9D8"
+          "type": "linearGradient",
+          "angle": 168.0,
+          "stops": [
+            {
+              "offset": 0.0,
+              "color": "#2F5D50"
+            },
+            {
+              "offset": 1.0,
+              "color": "#142B24"
+            }
+          ]
         }
       },
       "elements": [
         {
-          "id": "acaacf82a00e4c49837f1f4f09b06409",
+          "id": "0e8c85b9189f493b9b2636dbdd8f8ede",
           "name": "Accent circle",
           "transform": {
             "x": -200.0,
@@ -971,7 +1001,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.4,
+          "opacity": 0.16,
           "visible": true,
           "locked": false,
           "timing": {
@@ -989,7 +1019,7 @@
           }
         },
         {
-          "id": "a8d0f8f7d87241ccbb6f3a8824b8f79a",
+          "id": "516b08ed0f0a41f993d6b8497cf6f9d0",
           "name": "Teal circle",
           "transform": {
             "x": 740.0,
@@ -1001,7 +1031,7 @@
             "flipX": false,
             "flipY": false
           },
-          "opacity": 0.22,
+          "opacity": 0.14,
           "visible": true,
           "locked": false,
           "timing": {
@@ -1013,13 +1043,13 @@
             "shape": "ellipse",
             "fill": {
               "type": "solid",
-              "color": "#2A9D8F"
+              "color": "#6FC3A8"
             },
             "cornerRadius": 0.0
           }
         },
         {
-          "id": "e92f3c40fb704358aa65347701c4999b",
+          "id": "ae190af1a6ed44849c9e00c7ebe002a6",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1058,7 +1088,7 @@
                 "italic": false
               },
               "size": 92.0,
-              "color": "#3D2B1F",
+              "color": "#F6EBD6",
               "align": "center",
               "verticalAlign": "middle",
               "letterSpacing": 0.0,
@@ -1072,7 +1102,7 @@
           }
         },
         {
-          "id": "b27fe16db1fb4c0992e797293c89889a",
+          "id": "a23cbc7988eb411e847d81c822a20f41",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -1137,7 +1167,7 @@
       ],
       "audio": [
         {
-          "id": "f1ba111446374bc0bc4b764b54bea166",
+          "id": "4a552c60c6734855928fa8a55575ca8e",
           "name": "Transition",
           "source": {
             "scope": "builtin",

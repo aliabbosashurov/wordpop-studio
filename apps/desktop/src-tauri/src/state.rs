@@ -8,8 +8,7 @@ use wordpop_assets::LibraryWatcher;
 use wordpop_core::AssetRoots;
 use wordpop_graphics::Renderer;
 use wordpop_media::FfmpegTools;
-use wordpop_project::{ProjectStore, TemplateStore};
-use wordpop_project::components::ComponentStore;
+use wordpop_project::TemplateStore;
 use wordpop_rendering::queue::{ContextProvider, JobListener};
 use wordpop_rendering::{ExportContext, RenderQueue, RendererFactory};
 
@@ -118,18 +117,8 @@ impl AppState {
     }
 
     #[must_use]
-    pub fn project_store(&self) -> ProjectStore {
-        ProjectStore::new(&self.paths.projects)
-    }
-
-    #[must_use]
     pub fn template_store(&self) -> TemplateStore {
         TemplateStore::new(self.library_dir().join("Templates"))
-    }
-
-    #[must_use]
-    pub fn component_store(&self) -> ComponentStore {
-        ComponentStore::new(self.library_dir().join("Components"))
     }
 
     /// Rescans libraries and reloads preview fonts.

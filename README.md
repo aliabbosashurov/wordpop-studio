@@ -4,8 +4,8 @@
 
 # WordPop Studio
 
-**Vertical vocabulary quiz videos from a word and a photo.**<br>
-Offline, on your Mac. Exports 9:16 video for Instagram Reels, YouTube Shorts, TikTok and any other vertical feed.
+**Vocabulary quiz videos from a word and a photo, vertical (9:16) or horizontal (16:9).**<br>
+Offline, on your Mac. Exports 9:16 for Instagram Reels, YouTube Shorts and TikTok, or 16:9 for long YouTube videos.
 
 [![Release](https://img.shields.io/github/v/release/aliabbosashurov/wordpop-studio?style=flat-square&color=F5B63D)](https://github.com/aliabbosashurov/wordpop-studio/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2f2f33?style=flat-square)](LICENSE)
@@ -31,7 +31,7 @@ Offline, on your Mac. Exports 9:16 video for Instagram Reels, YouTube Shorts, Ti
 
 WordPop Studio turns a list of words into short quiz videos: a photo, the question *"What is this
 called?"*, a countdown, then the answer with its pronunciation. You pick a template, drop in the
-photos and words, and export a 9:16 MP4 that is ready to upload to any vertical-video platform.
+photos and words, choose vertical (9:16) or horizontal (16:9), and export an MP4 that is ready to upload.
 
 It is a desktop app, not a web service. Rendering happens on your machine, nothing is uploaded, and
 there is no generative AI in the pipeline: every frame is composed from the template, your photos and
@@ -47,10 +47,16 @@ your text.
 - A language flag in the corner tells viewers which language the vocabulary is in. Ten flags are included.
 - Layouts keep every important element inside the safe area that vertical-video apps (Reels, Shorts,
   TikTok) leave free, away from the buttons and captions drawn on top.
-- Export is 1080 × 1920, 30 fps, H.264 MP4.
+- **Two shapes.** On launch the preview asks for the shape: Vertical (9:16, 1080 × 1920) or Horizontal
+  (16:9, 1920 × 1080). You can switch at any time from the preview. Export is 30 fps, H.264 MP4.
 
 **Templates**
-- Eleven built-in designs, each fully editable: colours, fonts, sizes, timer style, entrance
+- Every template works in both shapes. Switching shape does not use a second copy of the design: the
+  layout is worked out again from the roles of the elements (title, photo, timer, answer). A horizontal
+  video puts the photo on the left and the title with the timer or the answer on the right. Font sizes,
+  strokes, shadows and corners are rescaled with the canvas, and everything is drawn as vectors at the
+  final size, so nothing is stretched and nothing loses sharpness.
+- Twelve built-in designs, each fully editable: colours, fonts, sizes, timer style, entrance
   animation, background and layout. Save your changes as your own template.
 - Import and export templates as JSON, duplicate and rename them.
 
@@ -61,16 +67,16 @@ your text.
 
 **Sound**
 - Background music, countdown tick, "time's up", answer reveal and a closing sound.
-- About 60 built-in effects, and a play button next to every picker so you can listen before you choose.
+- Dozens of built-in effects, and a play button next to every picker so you can listen before you choose.
 
 **Workflow**
 - Preview is rendered by the same code as the export, so what you see is what you get.
 - Create many videos at once from pasted JSON (handy with an AI assistant) or from a CSV file.
-- Undo and redo, a native menu bar with shortcuts, and an interface that follows the macOS
+- Undo and redo (buttons in the top bar, `⌘Z` / `⇧⌘Z`), including opening a template or changing the shape; a native menu bar with shortcuts, and an interface that follows the macOS
   appearance.
 
 <div align="center">
-<img src="docs/images/screenshot-templates.png" alt="Template gallery with eleven built-in designs" width="900">
+<img src="docs/images/screenshot-templates.png" alt="Template gallery with the built-in designs" width="900">
 </div>
 
 ## Install
@@ -106,6 +112,7 @@ settings. Edit it, or paste JSON from an assistant, and press **Create**.
 ```json
 {
   "template": "Neon Night",
+  "format": "16x9",
   "flag": "de",
   "countdownSeconds": 3,
   "answerSeconds": 1.5,
@@ -124,6 +131,9 @@ settings. Edit it, or paste JSON from an assistant, and press **Create**.
   ]
 }
 ```
+
+`format` is `"9x16"` (vertical) or `"16x9"` (horizontal), and nothing else is accepted. Leave it out to use the shape currently chosen in the app. A single video can carry its own
+`format`, so one file can produce a Short and a long video from the same words.
 
 The window validates the JSON as you type, warns about image paths that do not exist, and has
 pickers for the template, language and photos. **Copy Instructions for AI** puts a ready-made prompt on

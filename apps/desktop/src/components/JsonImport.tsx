@@ -1,15 +1,15 @@
 import { ClipboardCopy, Eye, FileImage, RotateCcw, Video } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import * as D from "../lib/design";
+import { baseName, IMAGE_EXT } from "../lib/files";
 import { api, pickFile } from "../lib/ipc";
-import { aiPrompt, buildJob, fileNameFor, findTemplate, imagePaths, parseSpec, sampleSpec, type ImageFit, type JobSpec } from "../lib/jobSpec";
+import { FORMAT_LIST, FORMATS, formatOf, parseFormat } from "../lib/format";
+import { aiPrompt, buildJob, fileNameFor, findTemplate, fitJob, imagePaths, parseSpec, sampleSpec, type ImageFit, type JobSpec } from "../lib/jobSpec";
 import { useStudio } from "../store";
 import { Field, Segmented, Select, Slider, Toggle } from "./controls";
 import { OutputFields } from "./Output";
 import { Modal } from "./Templates";
 
-const IMAGE_EXT = ["png", "jpg", "jpeg", "webp", "tiff"];
-const baseName = (p?: string) => (p ? p.split("/").pop() : undefined);
 
 /**
  * "From JSON": paste a description of one or many videos (for example written
@@ -46,11 +46,15 @@ export function JsonDialog() {
   const questions = spec?.videos.reduce((n, v) => n + v.entries.length, 0) ?? 0;
   const resolved = spec?.template ? findTemplate(templates, spec.template) : undefined;
 
-  const preview = () => {
+  const preview = async () => {
     if (!spec) return;
-    const job = buildJob(spec, spec.videos[0]!, templates, template!);
-    loadJob(job.template, job.rows);
-    notify(`Loaded “${spec.videos[0]!.name}” into the editor`);
+    try {
+      const job = await fitJob(buildJob(spec, spec.videos[0]!, templates, template!), api.fitTemplates);
+      loadJob(job.template, job.rows);
+      notify(`Loaded “${spec.videos[0]!.name}” into the editor`);
+    } catch (e) {
+      notify(String(e), "error");
+    }
   };
 
   const create = async () => {
@@ -59,7 +63,7 @@ export function JsonDialog() {
     let queued = 0;
     for (const [i, video] of spec.videos.entries()) {
       try {
-        const job = buildJob(spec, video, templates, template!);
+        const job = await fitJob(buildJob(spec, video, templates, template!), api.fitTemplates);
         await api.exportVideo(job.template, job.rows, fileNameFor(spec, video, i), spec.outputDir?.trim() || output.dir || undefined);
         queued++;
       } catch (e) {
@@ -139,6 +143,13 @@ export function JsonDialog() {
             <>
               <Field label="Template">
                 <Select value={resolved?.name ?? template!.name} options={templates.map((t) => ({ value: t.name, label: t.name }))} onChange={(v) => mutate((s) => (s.template = v))} />
+              </Field>
+              <Field label="Video shape">
+                <Segmented
+                  value={parseFormat(spec.format) ?? formatOf(template!)}
+                  options={FORMAT_LIST.map((f) => ({ value: f.id, label: `${f.name} (${f.ratio})` }))}
+                  onChange={(v) => mutate((s) => (s.format = FORMATS[v].code))}
+                />
               </Field>
               <Field label="Language flag">
                 <Select

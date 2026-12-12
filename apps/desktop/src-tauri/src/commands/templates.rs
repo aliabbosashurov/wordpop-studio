@@ -1,9 +1,8 @@
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
-use wordpop_core::{AssetRef, AssetScope, ComponentDef, Element, ElementKind, Project, Template};
+use wordpop_core::Template;
 use wordpop_project::batch::CsvImport;
-use wordpop_project::template_from_project;
 
 use super::Shared;
 use crate::error::CommandResult;
@@ -11,6 +10,19 @@ use crate::error::CommandResult;
 #[tauri::command]
 pub fn list_templates(state: Shared) -> Vec<Template> {
     state.template_store().list()
+}
+
+/// Lays templates out again for a canvas (for example 1920×1080 from the 1080×1920 built-ins) so one
+/// design serves every format. Positions, sizes and pixel quantities are recomputed; the look is kept.
+#[tauri::command]
+pub fn fit_templates(templates: Vec<Template>, width: u32, height: u32) -> CommandResult<Vec<Template>> {
+    if width == 0 || height == 0 || !width.is_multiple_of(2) || !height.is_multiple_of(2) {
+        return Err("The video size must be even numbers greater than zero.".to_owned().into());
+    }
+    Ok(templates
+        .iter()
+        .map(|t| wordpop_project::reflow::fit_to_canvas(t, wordpop_core::Canvas { width, height, fps: t.canvas.fps }))
+        .collect())
 }
 
 #[tauri::command]
@@ -41,29 +53,6 @@ pub fn import_template(state: Shared, path: String) -> CommandResult<Template> {
 #[tauri::command]
 pub fn export_template(state: Shared, id: String, path: String) -> CommandResult<()> {
     Ok(state.template_store().export(&id, &PathBuf::from(path))?)
-}
-
-/// Saves the current project's scenes as a new user template.
-#[tauri::command]
-pub fn create_template_from_project(state: Shared, project: Project, name: String) -> CommandResult<Template> {
-    let base = project.template_id.as_deref().and_then(|id| state.template_store().get(id).ok());
-    let template = template_from_project(&project, name.trim(), base.as_ref());
-    Ok(state.template_store().save(&template)?)
-}
-
-#[tauri::command]
-pub fn list_components(state: Shared) -> Vec<ComponentDef> {
-    state.component_store().list()
-}
-
-#[tauri::command]
-pub fn save_component(state: Shared, name: String, elements: Vec<Element>) -> CommandResult<ComponentDef> {
-    Ok(state.component_store().save(&name, elements)?)
-}
-
-#[tauri::command]
-pub fn delete_component(state: Shared, id: String) -> CommandResult<()> {
-    Ok(state.component_store().delete(&id)?)
 }
 
 pub use wordpop_compose::build_project;

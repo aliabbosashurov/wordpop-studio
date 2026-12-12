@@ -168,8 +168,11 @@ impl Renderer {
     }
 
     fn paint_scene(&mut self, target: &mut Pixmap, canvas: &Canvas, scene: &Scene, scene_ms: f64, opts: RenderOptions, diagnostics: &mut Diagnostics) {
-        let base = Transform::from_scale(opts.scale, opts.scale);
         let (cw, ch) = (canvas.width as f32, canvas.height as f32);
+        // The output size is rounded up to an even number of pixels. Scaling each axis to the exact
+        // pixel size (a difference far below one pixel in a thousand) lets the canvas fill the frame;
+        // a uniform scale would leave a black row or column along the bottom or right edge.
+        let base = Transform::from_scale(target.width() as f32 / cw, target.height() as f32 / ch);
         target.fill(tiny_skia::Color::BLACK);
         if let Some(rect) = Rect::from_xywh(0.0, 0.0, cw, ch) {
             target.fill_rect(rect, &fill_paint(&scene.background.fill, 0.0, 0.0, cw, ch), base, None);

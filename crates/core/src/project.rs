@@ -23,6 +23,8 @@ pub struct Canvas {
 impl Canvas {
     /// 1080×1920 at 30 fps — YouTube Shorts / Reels / TikTok.
     pub const VERTICAL_HD: Self = Self { width: 1080, height: 1920, fps: FrameRate::FPS_30 };
+    /// 1920×1080 at 30 fps — YouTube and other landscape players.
+    pub const HORIZONTAL_HD: Self = Self { width: 1920, height: 1080, fps: FrameRate::FPS_30 };
 }
 
 impl Default for Canvas {

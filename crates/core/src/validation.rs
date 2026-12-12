@@ -53,7 +53,7 @@ pub fn validate_project(project: &Project) -> Vec<Issue> {
     if c.width == 0 || c.height == 0 || c.width > MAX_CANVAS_EDGE || c.height > MAX_CANVAS_EDGE {
         push(Severity::Error, format!("Canvas size {}×{} is out of range", c.width, c.height), None, None);
     }
-    if c.width % 2 != 0 || c.height % 2 != 0 {
+    if !c.width.is_multiple_of(2) || !c.height.is_multiple_of(2) {
         push(Severity::Error, "Canvas width and height must be even for H.264".to_owned(), None, None);
     }
     if c.fps.num == 0 || c.fps.den == 0 || c.fps.as_f64() > 120.0 {

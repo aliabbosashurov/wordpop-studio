@@ -58,11 +58,11 @@ export function Slider({ value, min, max, step = 1, unit = "", onChange, format 
   );
 }
 
-export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode }[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: ReactNode; name?: string }[]; onChange: (v: T) => void; label?: string }) {
   return (
-    <div role="group" className="flex gap-1 rounded-[10px] bg-ink-850 p-1 ring-1 ring-line">
+    <div role="group" aria-label={label} className="flex gap-1 rounded-[10px] bg-ink-850 p-1 ring-1 ring-line">
       {options.map((o) => (
-        <button key={o.value} aria-pressed={o.value === value} onClick={() => onChange(o.value)} className={`flex-1 whitespace-nowrap rounded-md px-3 py-2 text-[12px] font-medium transition-colors ${o.value === value ? "bg-ink-700 text-fg" : "text-ink-300 hover:text-fg"}`}>
+        <button key={o.value} aria-label={o.name} aria-pressed={o.value === value} onClick={() => onChange(o.value)} className={`flex-1 whitespace-nowrap rounded-md px-3 py-2 text-[12px] font-medium transition-colors ${o.value === value ? "bg-ink-700 text-fg" : "text-ink-300 hover:text-fg"}`}>
           {o.label}
         </button>
       ))}
@@ -111,7 +111,7 @@ export function FileButton({ label, name, onPick, onClear, icon }: { label: stri
         <span className="truncate">{name || label}</span>
       </button>
       {name && onClear && (
-        <button className="btn btn-ghost !px-2" onClick={onClear} title="Remove">
+        <button className="btn btn-ghost !px-2" onClick={onClear} title="Remove" aria-label="Remove">
           <X size={16} strokeWidth={1.5} />
         </button>
       )}
