@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "0c5c83383654414fab65def9afef19a6",
+      "id": "6fdad849140a4cd6826a004984650485",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "d0330756a8284e6b9d9db24a374f118b",
+          "id": "6a17bd5859184cfd8d1cb769f1bcddc1",
           "name": "Photo",
           "transform": {
             "x": 0.0,
@@ -70,6 +70,17 @@
               "delayMs": 0,
               "durationMs": 260,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.0,
+                "to": 1.04
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -86,7 +97,7 @@
           }
         },
         {
-          "id": "4dd4b28601c7496e858298c1bc428d7b",
+          "id": "473d02b15b594d01ab9eec3816a092e7",
           "name": "Panel",
           "transform": {
             "x": 0.0,
@@ -116,7 +127,7 @@
           }
         },
         {
-          "id": "e491010e86f84117907da7edc81320c8",
+          "id": "e0f753e0f0e3494bb1c2c28db0e2241c",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -179,7 +190,7 @@
           }
         },
         {
-          "id": "e433fc7d7f6d4dcd98083b39cd320cc8",
+          "id": "13898b3a817b41e3a1a5db35bdfb1b13",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -251,7 +262,7 @@
           }
         },
         {
-          "id": "d84426b58a5745c493adee46feb61b26",
+          "id": "89997062a45e40a59d88535dc8861927",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -291,7 +302,7 @@
           }
         },
         {
-          "id": "1b3fb7e7bea84617911506703172dab0",
+          "id": "0f6d5c16e69e418e99dfc595fec55664",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -353,7 +364,7 @@
       "data": {}
     },
     {
-      "id": "8d8a994a13ab42daaefac0698a8d47ec",
+      "id": "350305658afc4e268eab154beee8d35e",
       "name": "Answer",
       "durationMs": 1500,
       "background": {
@@ -364,7 +375,7 @@
       },
       "elements": [
         {
-          "id": "80e4b6b909a54b5b93a91f18ee4c4c57",
+          "id": "28aaba14e41e4d0d92ab623dbc514b80",
           "name": "Photo",
           "transform": {
             "x": 0.0,
@@ -382,7 +393,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.04,
+                "to": 1.055
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "image",
             "binding": "image",
@@ -397,7 +420,7 @@
           }
         },
         {
-          "id": "0033033279c54c25bee04af5ecd276a7",
+          "id": "42f1a514e4d44f6bbdc53b59fc2f6ce0",
           "name": "Panel",
           "transform": {
             "x": 0.0,
@@ -427,7 +450,7 @@
           }
         },
         {
-          "id": "146787b84404492e83cf7b33cc3d561c",
+          "id": "e03da8f40f8b4489a120760bfac1bdc5",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -478,11 +501,11 @@
           }
         },
         {
-          "id": "f5af1687514f4077bfc4114b98a4ade8",
+          "id": "8795e27c30e64e978f0378176a5d8095",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1194.0,
+            "y": 1212.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -539,11 +562,11 @@
           }
         },
         {
-          "id": "8125c15755b84c88ba8b4dcbac053a68",
+          "id": "4e229b34ec68478493b5663126414e10",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1400.0,
+            "y": 1382.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -600,7 +623,7 @@
           }
         },
         {
-          "id": "aa6f33a879d54825968a731ed8949443",
+          "id": "4d6c6500eb7b470d8bd4f60f3a508151",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -640,7 +663,7 @@
           }
         },
         {
-          "id": "74bd32b99add4323b69d9c86112a0715",
+          "id": "3f2cf750217c449588a53f37d72de660",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -693,7 +716,7 @@
       ],
       "audio": [
         {
-          "id": "0a70d9eceff74132965fa6de3047802c",
+          "id": "951dd88dd3374100a0ee8ff8a9552d0a",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -720,7 +743,7 @@
   ],
   "outro": [
     {
-      "id": "194f708ce671489e803f3c5b06c0fbb1",
+      "id": "2f972e7de91046c8a8259525b5a77203",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -731,7 +754,7 @@
       },
       "elements": [
         {
-          "id": "c9555b7d3e1a4c6e8d78c22d0593ac81",
+          "id": "6928b96f7620463696668732aa131d06",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -784,7 +807,7 @@
           }
         },
         {
-          "id": "79a46269f097408f9866d2efe68311b9",
+          "id": "1ac4fa2cf4404963a13838e64f89a4c7",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -813,6 +836,17 @@
               "delayMs": 350,
               "durationMs": 400,
               "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.05,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -849,7 +883,7 @@
       ],
       "audio": [
         {
-          "id": "2e9e680f5615463c86a674100bcc964b",
+          "id": "da3bb8f9de9d406eba7803dd904f74d2",
           "name": "Transition",
           "source": {
             "scope": "builtin",
@@ -857,7 +891,7 @@
           },
           "startMs": 0,
           "trimStartMs": 0,
-          "volume": 1.0,
+          "volume": 0.7,
           "fadeInMs": 0,
           "fadeOutMs": 0,
           "loop": false,

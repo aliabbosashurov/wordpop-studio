@@ -92,7 +92,7 @@ export function AudioSection() {
           <SoundPicker label="Time's up" kind="sound" categories={["countdown", "general"]} value={sounds?.finish} onChange={(r) => edit((d) => D.eachTimer(d, (x) => (x.sounds.finish = r ?? undefined)))} />
         </>
       )}
-      {t!.outro.length > 0 && <SoundPicker label="Closing Screen Sound" kind="sound" value={closing?.source} onChange={(r) => edit((d) => D.setClosingSound(d, r, closing?.volume ?? 0.5))} />}
+      {t!.outro.length > 0 && <SoundPicker label="Closing Screen Sound" kind="sound" value={closing?.source} onChange={(r) => edit((d) => D.setClosingSound(d, r, closing?.volume ?? 0.7))} />}
       {hasWord && <SoundPicker label="Answer reveal" kind="sound" categories={["answer-reveal", "general", "camera"]} value={reveal?.source} onChange={(r) => edit((d) => D.setRevealSound(d, r, reveal?.volume ?? 0.8))} />}
     </Section>
   );

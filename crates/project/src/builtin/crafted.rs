@@ -1,4 +1,4 @@
-//! Designs with their own layout: Polaroid, Split Screen, Aurora Glass, Blueprint and Cinema.
+//! Designs with their own layout: Polaroid, Split Screen, Aurora Glass and Cinema.
 
 
 use wordpop_core::{
@@ -178,84 +178,6 @@ pub fn aurora_glass() -> Template {
         builtin: true,
         canvas: Canvas::VERTICAL_HD,
         theme: Theme { background: Color::hex(0x070B1A), text: white, accent: teal, secondary: violet, heading_font: heading, body_font: body },
-        intro: Vec::new(),
-        item: vec![question, answer],
-        outro: vec![outro],
-        music: Vec::new(),
-        sample: sample(),
-    }
-}
-
-// ─── Blueprint ──────────────────────────────────────────────────────────────
-
-#[must_use]
-pub fn blueprint() -> Template {
-    let paper = Color::hex(0x0A2A4F);
-    let line = Color::hex(0x7DD3FC);
-    let heading = FontSpec::new("Poppins", 700);
-    let body = FontSpec::new("Inter", 600);
-    let bg = gradient(160.0, 0x0A2A4F, None, 0x0D4276);
-    let ring = |name: &str, x: f32, y: f32, d: f32| {
-        shape(name, ShapeKind::Ellipse, rect(x, y, d, d), None, Some(Stroke { color: line.with_alpha(0x3A), width: 3.0 }), 0.0)
-    };
-    // Compass rings in two corners, drawn as outlines like construction lines.
-    let rings = |scene: &mut Scene| {
-        scene.elements.push(ring("Accent circle", -300.0, -260.0, 900.0));
-        scene.elements.push(ring("Accent circle", -150.0, -110.0, 600.0));
-        scene.elements.push(ring("Teal circle", 620.0, 1480.0, 760.0));
-        scene.elements.push(ring("Teal circle", 770.0, 1630.0, 460.0));
-    };
-    // Registration squares at the corners of the photo and a dimension line under it.
-    let marks = |scene: &mut Scene| {
-        let mark = |x: f32, y: f32, w: f32, h: f32| shape("Photo tape", ShapeKind::Rectangle, rect(x, y, w, h), Some(Fill::solid(line)), None, 0.0);
-        for (x, y) in [(148.0, 488.0), (908.0, 488.0), (148.0, 1248.0), (908.0, 1248.0)] {
-            scene.elements.push(mark(x, y, 24.0, 24.0));
-        }
-        scene.elements.push(mark(160.0, 1292.0, 760.0, 3.0));
-        scene.elements.push(mark(160.0, 1280.0, 3.0, 27.0));
-        scene.elements.push(mark(917.0, 1280.0, 3.0, 27.0));
-    };
-
-    let mut question = Scene::new("Question", QUESTION_MS, bg.clone());
-    rings(&mut question);
-    let mut label = style(&body, 30.0, line);
-    label.letter_spacing = 8.0;
-    question.elements.push(text("Label", "VOCABULARY SHEET", label, rect(140.0, 225.0, 800.0, 56.0)).with_animation(fade_in(0, 250)));
-    let mut title = style(&heading, 72.0, Color::WHITE);
-    title.letter_spacing = 2.0;
-    question.elements.push(upper(text("Title", "What is this called?", title, rect(90.0, 300.0, 900.0, 200.0))).with_animation(slide_up(0, 300, 24.0)));
-    question.elements.push(shape("Photo card", ShapeKind::Rectangle, rect(160.0, 500.0, 760.0, 760.0), None, Some(Stroke { color: line, width: 4.0 }), 8.0).with_animation(scale_in(0, 350, 0.96)));
-    question.elements.push(image_slot("Photo", rect(200.0, 540.0, 680.0, 680.0), 4.0, None).with_animation(scale_in(0, 350, 0.96)));
-    marks(&mut question);
-    let mut gauge = timer_style(line, line.with_alpha(0x30), Color::WHITE, &heading);
-    gauge.thickness = 18.0;
-    gauge.segments = 12;
-    question.elements.push(timer("Timer", rect(390.0, 1330.0, 300.0, 300.0), TimerPreset::Segmented, COUNTDOWN_MS, gauge).with_timing(TIMER_START_MS, None).with_animation(pop(0, 350)));
-
-    let mut answer = Scene::new("Answer", ANSWER_MS, bg.clone());
-    answer.audio.push(reveal_sound());
-    answer.elements.push(upper(text("Word", "{{word}}", style(&heading, 112.0, Color::WHITE), rect(60.0, 860.0, 960.0, 170.0))).with_animation(pop(0, 350)));
-    answer.elements.push(shape("Underline", ShapeKind::Rectangle, rect(390.0, 1034.0, 300.0, 6.0), Some(Fill::solid(line)), None, 0.0).with_animation(reveal(150, 300, Direction::Right)));
-    answer.elements.push(with_panel_stroke(
-        panel_text("Pronunciation", "{{pronunciation}}", style(&body, 52.0, line), rect(270.0, 1075.0, 540.0, 100.0), Fill::solid(line.with_alpha(0x14)), 12.0, 16.0).with_animation(fade_in(120, 250)),
-        Stroke { color: line, width: 3.0 },
-    ));
-
-    let mut outro = Scene::new("Complete", OUTRO_MS, bg);
-    outro.transition_in = crossfade(300);
-    outro.audio.push(whoosh());
-    rings(&mut outro);
-    outro.elements.push(upper(text("Headline", "How many did you get right?", style(&heading, 80.0, Color::WHITE), rect(90.0, 520.0, 900.0, 360.0))).with_animation(pop(100, 450)));
-    outro.elements.push(panel_text("Call to action", "Follow for a new word every day", style(&heading, 40.0, paper), rect(150.0, 930.0, 780.0, 130.0), Fill::solid(line), 16.0, 24.0).with_animation(slide_up(350, 400, 50.0)));
-
-    Template {
-        format_version: TEMPLATE_FORMAT_VERSION,
-        id: BLUEPRINT.to_owned(),
-        name: "Blueprint".to_owned(),
-        description: "A technical drawing: cyan linework on drafting blue, a registration-marked photo and a segmented gauge.".to_owned(),
-        builtin: true,
-        canvas: Canvas::VERTICAL_HD,
-        theme: Theme { background: paper, text: Color::WHITE, accent: line, secondary: line, heading_font: heading, body_font: body },
         intro: Vec::new(),
         item: vec![question, answer],
         outro: vec![outro],

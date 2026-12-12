@@ -234,11 +234,17 @@ function Stage() {
         <span className="shrink-0 whitespace-nowrap text-right font-mono text-[12px] tabular-nums text-ink-300">
           {fmt(time)} / {fmt(total)}
         </span>
-        <button className="btn btn-ghost !px-2" onClick={() => setMuted((m) => !m)} title={hasSound ? (muted ? "Unmute" : "Mute") : "This design has no sound — add music in Audio"}>
-          {muted || !hasSound ? <VolumeX size={16} /> : <Volume2 size={16} />}
+        <button
+          className={`btn !h-11 !w-11 shrink-0 !rounded-full !p-0 ${muted || !hasSound ? "" : "text-brand-500"}`}
+          onClick={() => setMuted((m) => !m)}
+          aria-pressed={muted}
+          aria-label={muted ? "Unmute" : "Mute"}
+          title={hasSound ? (muted ? "Unmute" : "Mute") : "This design has no sound — add music in Audio"}
+        >
+          {muted || !hasSound ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
-        <button className="btn btn-ghost !px-2" onClick={() => (setPlaying(false), setTime(0))} title="Back to Start" aria-label="Back to start">
-          <RotateCcw size={16} />
+        <button className="btn !h-11 !w-11 shrink-0 !rounded-full !p-0" onClick={() => (setPlaying(false), setTime(0))} title="Back to Start" aria-label="Back to start">
+          <RotateCcw size={20} />
         </button>
       </div>
     </div>

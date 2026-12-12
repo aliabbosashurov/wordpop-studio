@@ -3,6 +3,36 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.4.0] - 2026-12-12
+
+### Added
+- Three new art-style templates: **Pixel Quest** (8-bit game world with a pixel font, hearts and a gold pixel frame),
+  **Paper Cut** (layered craft paper, round photo on a coral disc) and **Comic Pop** (halftone dots, burst lines, ink outlines).
+- Eight more art-style templates: **Cubism**, **Dada**, **Futurism**, **Pop Art**, **Ukiyo-e**, **Anime**, **Isometric**
+  and **Claymation**, each with its own world, photo frame, timer, lettering and motion.
+- A polygon shape (`ShapeKind::Polygon`, points as fractions of the element's box) for angular planes, waves, starbursts
+  and isometric cubes. It scales, rotates and re-fits like every other shape; existing files are unchanged.
+- "Petal" decoration name for drifting petals.
+- Press Start 2P (SIL OFL) is bundled for the pixel look.
+- `scripts/normalize-sounds.sh` levels every bundled sound effect.
+
+### Changed
+- Videos are alive from the first second. A final pass (`builtin/motion.rs`) adds quiet endless motion that carries over
+  from the question into the answer without a jump: a slow push-in on the photo (designs without tape or studs on the
+  photo), breathing glows (Neon Night, Aurora Glass, Sunset Glow, Midnight Gold, Cinema, Polaroid), calmer confetti
+  (Playful), a pulsing "Follow" button on every closing screen, twinkling stars and drifting clouds (Pixel Quest),
+  drifting clouds and turning paper scraps (Paper Cut), and turning burst lines and throbbing halftone (Comic Pop).
+  Changing the entrance in the Animation panel keeps this motion. New "Cloud" decoration.
+- Settings order: Title, Answers, Closing Screen, Typography, Language & Counter, then the rest.
+- Title size, color and alignment, and the photo's zoom, focus and size, moved under Advanced.
+- The pronunciation sits closer to the word in every template.
+- Sound effects are balanced: the default tick, chime, time-up and whoosh were 5-10 dB too quiet and several others
+  10-20 dB too loud. Ticks are the softest, the answer reveal the most present. The closing sound defaults to 70%.
+- The preview's mute and back-to-start buttons are round like Play.
+
+### Removed
+- The Blueprint template.
+
 ## [0.3.0] - 2026-12-12
 
 ### Added

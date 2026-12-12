@@ -18,8 +18,18 @@ pub const MIDNIGHT_GOLD: &str = "builtin.midnight-gold";
 pub const POLAROID: &str = "builtin.polaroid";
 pub const SPLIT_SCREEN: &str = "builtin.split-screen";
 pub const AURORA_GLASS: &str = "builtin.aurora-glass";
-pub const BLUEPRINT: &str = "builtin.blueprint";
 pub const CINEMA: &str = "builtin.cinema";
+pub const PIXEL_QUEST: &str = "builtin.pixel-quest";
+pub const PAPER_CUT: &str = "builtin.paper-cut";
+pub const COMIC_POP: &str = "builtin.comic-pop";
+pub const CUBISM: &str = "builtin.cubism";
+pub const DADA: &str = "builtin.dada";
+pub const FUTURISM: &str = "builtin.futurism";
+pub const POP_ART: &str = "builtin.pop-art";
+pub const UKIYO_E: &str = "builtin.ukiyo-e";
+pub const ANIME: &str = "builtin.anime";
+pub const ISOMETRIC: &str = "builtin.isometric";
+pub const CLAYMATION: &str = "builtin.claymation";
 
 /// Durations shared by the built-in quiz layouts (milliseconds).
 pub(super) const QUESTION_MS: u32 = 4_000;
@@ -48,7 +58,7 @@ pub(super) fn reveal_sound() -> AudioClip {
 
 pub(super) fn whoosh() -> AudioClip {
     let mut clip = AudioClip::new("Transition", builtin_sound("transitions/whoosh-1.wav"), 0);
-    clip.volume = 1.0;
+    clip.volume = 0.7;
     clip
 }
 

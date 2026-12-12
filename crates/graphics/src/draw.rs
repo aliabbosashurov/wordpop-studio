@@ -160,11 +160,29 @@ pub fn shape_path(kind: ShapeKind, w: f32, h: f32, radius: f32) -> Option<Path> 
             pb.line_to(w, h / 2.0);
             pb.finish()
         }
+        // Needs its points: see `polygon_path`.
+        ShapeKind::Polygon => None,
     }
 }
 
+/// The outline through `points` (fractions of the box), closed.
+fn polygon_path(points: &[wordpop_core::Vec2], w: f32, h: f32) -> Option<Path> {
+    let (first, rest) = points.split_first()?;
+    if rest.len() < 2 {
+        return None;
+    }
+    let mut pb = tiny_skia::PathBuilder::new();
+    pb.move_to(first.x * w, first.y * h);
+    for p in rest {
+        pb.line_to(p.x * w, p.y * h);
+    }
+    pb.close();
+    pb.finish()
+}
+
 fn draw_shape(target: &mut PixmapMut, shape: &ShapeProps, w: f32, h: f32, ts: Transform, base_scale: f32) {
-    let Some(path) = shape_path(shape.shape, w, h, shape.corner_radius) else { return };
+    let path = if shape.shape == ShapeKind::Polygon { polygon_path(&shape.points, w, h) } else { shape_path(shape.shape, w, h, shape.corner_radius) };
+    let Some(path) = path else { return };
     let is_line = shape.shape == ShapeKind::Line;
     if let Some(shadow) = &shape.shadow {
         let pad = if is_line { shape.stroke.map_or(h / 2.0, |s| s.width / 2.0) } else { 0.0 };

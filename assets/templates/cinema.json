@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "73c870a60edd486ea5e552e30b03690a",
+      "id": "7253304d29224929bc21fba64d0fe571",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -52,7 +52,7 @@
       },
       "elements": [
         {
-          "id": "3b566b056f9f4c1bbf3646dce951e4f8",
+          "id": "83d9934374884cc59f221ed21f7c0a54",
           "name": "Accent circle",
           "transform": {
             "x": -60.0,
@@ -70,7 +70,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.07,
+                "periodMs": 2000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -91,7 +103,7 @@
           }
         },
         {
-          "id": "12e8f72256fc4d3f84069198b31c2f9c",
+          "id": "8d216520c4c34953a10734b3d93b580f",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -134,7 +146,7 @@
           }
         },
         {
-          "id": "3a4c826bd5274311866df32130252847",
+          "id": "e76544f525b941ce9bb72a9c6036964f",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -189,7 +201,7 @@
           }
         },
         {
-          "id": "7b4ad757579c4b5b8fed6e6784d46f00",
+          "id": "c979540148f34d518dd18d7e048c023c",
           "name": "Photo card",
           "transform": {
             "x": 140.0,
@@ -238,7 +250,7 @@
           }
         },
         {
-          "id": "c749067df0bf49db915a2a060de5960f",
+          "id": "2297bf52fb5248e9a3809d515d7d8f52",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -268,7 +280,7 @@
           }
         },
         {
-          "id": "97fadab82e2f4499a7b468a21d1829bf",
+          "id": "1babcd0750a748b2b67d2aae2ac56c97",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -298,7 +310,7 @@
           }
         },
         {
-          "id": "10730482d6fb4f93adaa03a4f10d6ce2",
+          "id": "28e3dd03c0ad42219d81a1c405694e2c",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -328,7 +340,7 @@
           }
         },
         {
-          "id": "11f7c7a5fcd448aba930ba3c2bc28506",
+          "id": "4884216c39134624b2f2d127f1385658",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -358,7 +370,7 @@
           }
         },
         {
-          "id": "4783a8e80187496b82b298e90182f1ab",
+          "id": "8166667264bb443f81db2c963344a627",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -388,7 +400,7 @@
           }
         },
         {
-          "id": "419adb4c15784183ada464c90148f5b4",
+          "id": "ef038275b5e040bdac8afb16e47a4992",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -418,7 +430,7 @@
           }
         },
         {
-          "id": "ddb20f4d7fb4498b97c648e9cf9d54f2",
+          "id": "05a74b2d7b8c4a3280a45d2aee91a511",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -448,7 +460,7 @@
           }
         },
         {
-          "id": "c2568a89ff744324b5ad2248ac8a283b",
+          "id": "1e6a902db7a549a2977b3da466413f86",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -478,7 +490,7 @@
           }
         },
         {
-          "id": "4737a2cc0e8647f1bd629d6cc915d65f",
+          "id": "c8f7b746e0d341afbeacac7a71c79a4a",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -508,7 +520,7 @@
           }
         },
         {
-          "id": "ecbaeb9ec519490cb39a54e6f8e2a6bb",
+          "id": "b8e34fdd1a0b4658986a3ea4f02a640d",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -538,7 +550,7 @@
           }
         },
         {
-          "id": "c5276c6dc85e466b8b7932133dda3b6d",
+          "id": "dc3ed77203d640dd9bd88989f79e48af",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -568,7 +580,7 @@
           }
         },
         {
-          "id": "034af765e71544aead32ec5517ce4b7c",
+          "id": "bfd09cf530fe45008a457bf23c4e7afb",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -598,7 +610,7 @@
           }
         },
         {
-          "id": "845f7ae240c64476bd123814673d36c8",
+          "id": "6b5fa4f082de4fe8bb8398c90d305d93",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -628,7 +640,7 @@
           }
         },
         {
-          "id": "49d7e76196174e62a37b0af3d569a0a3",
+          "id": "ed7470974f8b449781bb494b195dffb8",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -658,7 +670,7 @@
           }
         },
         {
-          "id": "586dccebd6824aa6bb165010999a4968",
+          "id": "c4955b60d928441cb7da8b4c3c79364a",
           "name": "Photo",
           "transform": {
             "x": 204.0,
@@ -702,7 +714,7 @@
           }
         },
         {
-          "id": "c002740016e14f73b5439891d038dc87",
+          "id": "e81b69ea3fa74eab95883e4a0ff0bbcf",
           "name": "Timer",
           "transform": {
             "x": 340.0,
@@ -778,7 +790,7 @@
           }
         },
         {
-          "id": "97df5c742eac44aea9336ec9bf229a6f",
+          "id": "d495bcfcf5344be085ef6e2fc358fbfa",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -818,7 +830,7 @@
           }
         },
         {
-          "id": "606aceefb61b4969acb296f73116b35d",
+          "id": "cabc2d19dff441c4b34f5719baaab59e",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -880,7 +892,7 @@
       "data": {}
     },
     {
-      "id": "575941e1ce964727835b73cf3c4df35f",
+      "id": "5d492ca530e0405b9d15f3ea34f4bbba",
       "name": "Answer",
       "durationMs": 1500,
       "background": {
@@ -901,7 +913,7 @@
       },
       "elements": [
         {
-          "id": "ffbefb638c544ceea534268b104e9034",
+          "id": "6f3683f908cf427a949a3158a63a2c31",
           "name": "Accent circle",
           "transform": {
             "x": -60.0,
@@ -919,7 +931,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.07,
+                "periodMs": 2000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -940,7 +964,7 @@
           }
         },
         {
-          "id": "9fe0413a4b734f30971b63fc07783bcd",
+          "id": "8678162eb5de499883cbc47eea5192be",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -983,7 +1007,7 @@
           }
         },
         {
-          "id": "4d00cb9fb82d40f48ed119901e402141",
+          "id": "7e6baace6ac54f0ca68ff290797e4949",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -1026,7 +1050,7 @@
           }
         },
         {
-          "id": "3b3ef36e0b18415682b086b879bf14fe",
+          "id": "2760859e08a54cf789af225c34ccbb0a",
           "name": "Photo card",
           "transform": {
             "x": 140.0,
@@ -1064,7 +1088,7 @@
           }
         },
         {
-          "id": "667bf9aead154199b844a3feaf9b9e03",
+          "id": "75c4ed358be7441997c8733203d41173",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1094,7 +1118,7 @@
           }
         },
         {
-          "id": "113ed2ae99374544b2d52aa49b86afae",
+          "id": "b7a4dd32490f465aab159575d2d92499",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1124,7 +1148,7 @@
           }
         },
         {
-          "id": "b56d5cc091c64057bdc16f33a42e4f63",
+          "id": "b751195ebf98469d998926564f07dbcc",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1154,7 +1178,7 @@
           }
         },
         {
-          "id": "cc26968d49784bcf9a9143daa553cf36",
+          "id": "fdc5902c1059425ba5eec4e55551a143",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1184,7 +1208,7 @@
           }
         },
         {
-          "id": "d364289e851e47c6a351126d12846cc5",
+          "id": "30494d37e26046a29311eeedfeddab93",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1214,7 +1238,7 @@
           }
         },
         {
-          "id": "ca0c22203c5748fc88193952ccb9c35e",
+          "id": "dbfb076d1538490186ece6ecd6b5c92c",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1244,7 +1268,7 @@
           }
         },
         {
-          "id": "5beec6376d604771ae214a03e7cdfdc1",
+          "id": "c0b350cffbd841cfa2078b28639a771e",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1274,7 +1298,7 @@
           }
         },
         {
-          "id": "c4cb5f143f7141e4991cb1b626033fac",
+          "id": "657ede600cee4bfdab4271888a444265",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1304,7 +1328,7 @@
           }
         },
         {
-          "id": "5d064c28d7184fd59b23b1b98cc44cb4",
+          "id": "76bc30cc01d9449b803d826c349184f3",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1334,7 +1358,7 @@
           }
         },
         {
-          "id": "d8c4ecb3f8a448b6b81493305d17d0eb",
+          "id": "38bb3bd92fc940f3a53086dba7e8c7fc",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1364,7 +1388,7 @@
           }
         },
         {
-          "id": "c43c9370f4344b91b566ada72f0af831",
+          "id": "9c81aee253a640178223cdd450e605bb",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1394,7 +1418,7 @@
           }
         },
         {
-          "id": "b70bccae792b4a538f08bd2344a6597d",
+          "id": "1cf14f285fed47fd84ddce96079a46fd",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1424,7 +1448,7 @@
           }
         },
         {
-          "id": "1d1aa12aa6474e37a9fc8e126c46dbb9",
+          "id": "b09710f0ca7e49339d099cfeda96e24a",
           "name": "Photo tape",
           "transform": {
             "x": 158.0,
@@ -1454,7 +1478,7 @@
           }
         },
         {
-          "id": "39c89255d81349a686794e741de058c7",
+          "id": "96b75386c0b44c9aac3b97c052d763c6",
           "name": "Photo tape",
           "transform": {
             "x": 894.0,
@@ -1484,7 +1508,7 @@
           }
         },
         {
-          "id": "58e7a3c8e605461ebcb421138df1ab2c",
+          "id": "faf9f6d0374b401b8b7d5397ef503294",
           "name": "Photo",
           "transform": {
             "x": 204.0,
@@ -1517,11 +1541,11 @@
           }
         },
         {
-          "id": "8b6e98183d2b402e950b052edcc036eb",
+          "id": "31c49e65c3f7463b9740496e8b4abdff",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1297.0,
+            "y": 1315.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -1570,11 +1594,11 @@
           }
         },
         {
-          "id": "c144418dd3fb4f209cf0b3ef05a4b841",
+          "id": "1eb473a8486f46e0a03220004c108c07",
           "name": "Underline",
           "transform": {
             "x": 390.0,
-            "y": 1473.0,
+            "y": 1463.0,
             "width": 300.0,
             "height": 8.0,
             "rotation": 0.0,
@@ -1611,11 +1635,11 @@
           }
         },
         {
-          "id": "3879d3dea7af4fc1803bbe1748744584",
+          "id": "13f1bdce4b464dc48a89e36925ae0abf",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1503.0,
+            "y": 1485.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -1672,7 +1696,7 @@
           }
         },
         {
-          "id": "ab38b68ed8524e79b042cec9ee5abead",
+          "id": "3be6fdbff7314bbe9c1b55850572546f",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -1712,7 +1736,7 @@
           }
         },
         {
-          "id": "50ecd1e63c8f40c18ed4c06fdbe52be7",
+          "id": "b7f26b3564f5475aa9719f92c599354a",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -1765,7 +1789,7 @@
       ],
       "audio": [
         {
-          "id": "6f0bc6a0ba694eed954d17f5a123bef0",
+          "id": "3b71a21c9fb645ed969e6967be75e2c7",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -1792,7 +1816,7 @@
   ],
   "outro": [
     {
-      "id": "b2651a9c03564848be4a605baf63cd05",
+      "id": "67b2c4cfa04c4168b466a0ffed163970",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -1813,7 +1837,7 @@
       },
       "elements": [
         {
-          "id": "0c023c2cd8bd44a88d5154c36000b963",
+          "id": "2d2e26c230a848a59d11f2185d390d44",
           "name": "Accent circle",
           "transform": {
             "x": -60.0,
@@ -1831,7 +1855,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.07,
+                "periodMs": 2000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -1852,7 +1888,7 @@
           }
         },
         {
-          "id": "b84c05ef05cf4c56b94078f24ee7cafa",
+          "id": "2236b3a644ab4242ab20cc3786ee68c1",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1905,7 +1941,7 @@
           }
         },
         {
-          "id": "45dd4d4c8b9d48b985216b83a1e3ef30",
+          "id": "6ee651c58db742be9d8620aa4ca60f8c",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -1934,6 +1970,17 @@
               "delayMs": 350,
               "durationMs": 400,
               "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.05,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -1970,7 +2017,7 @@
       ],
       "audio": [
         {
-          "id": "e4eb96b80caf4a809478bf9cc8274d3b",
+          "id": "d5b285bf47dc42c9962c62ee138bee28",
           "name": "Transition",
           "source": {
             "scope": "builtin",
@@ -1978,7 +2025,7 @@
           },
           "startMs": 0,
           "trimStartMs": 0,
-          "volume": 1.0,
+          "volume": 0.7,
           "fadeInMs": 0,
           "fadeOutMs": 0,
           "loop": false,

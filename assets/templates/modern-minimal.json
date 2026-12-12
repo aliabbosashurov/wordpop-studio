@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "33cf09bd61764ba6920f3ad4f426b502",
+      "id": "3da251d240454d908d7e2952c334fa4a",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "e9c0fe656c18413f9959ffa27706eb6f",
+          "id": "52d71347fdf64ffb87bca013c94bd78f",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -85,7 +85,7 @@
           }
         },
         {
-          "id": "eb319a05e4ed4d61b302b5b22f20d5a4",
+          "id": "742e8bcd84b848d08f95b38312418458",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -128,7 +128,7 @@
           }
         },
         {
-          "id": "cf2852a76db048888090b95a2a5fba7a",
+          "id": "e02b1919f05140fd88526cb58848277d",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -146,7 +146,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.0,
+                "to": 1.04
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "image",
             "binding": "image",
@@ -161,7 +173,7 @@
           }
         },
         {
-          "id": "418d318cb2e94e67ab18fd96cde0a08d",
+          "id": "5d653c365a3f43b8ace9dbae9235a3de",
           "name": "Divider",
           "transform": {
             "x": 140.0,
@@ -191,7 +203,7 @@
           }
         },
         {
-          "id": "d49a4aee12ed449890cabff1c9c9edbb",
+          "id": "d6a6110c21304facbf3ed01046cd85e9",
           "name": "Timer",
           "transform": {
             "x": 396.0,
@@ -253,7 +265,7 @@
           }
         },
         {
-          "id": "ac535324094e4aeb8319222a18cc4ef0",
+          "id": "c724042f82624c0f955f46f6e2db182c",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -293,7 +305,7 @@
           }
         },
         {
-          "id": "cd25d432dc2544dd8b0f63fc39ea6b3c",
+          "id": "f02f01da062f45089820a8f13ece6518",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -355,7 +367,7 @@
       "data": {}
     },
     {
-      "id": "3c0811f223874720b25101a50d55ef0b",
+      "id": "546cf9d7a4c149d7bf52fcd559886166",
       "name": "Answer",
       "durationMs": 1500,
       "background": {
@@ -366,7 +378,7 @@
       },
       "elements": [
         {
-          "id": "ba34afdb25904869ae33b50c9e505352",
+          "id": "41f95b03ca2c44629dc22ee8ba5a33c8",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -409,7 +421,7 @@
           }
         },
         {
-          "id": "da9a2491ae1940b2990b8413602f74bb",
+          "id": "379e82a07b6f49ffa3b46841998f6f11",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -452,7 +464,7 @@
           }
         },
         {
-          "id": "d6c4388c37934603b8d04971956fc466",
+          "id": "eb38b2e2db9748cc8b267585d4fef420",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -470,7 +482,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.04,
+                "to": 1.055
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "image",
             "binding": "image",
@@ -485,7 +509,7 @@
           }
         },
         {
-          "id": "e568d8e05a484b55a47730abf3fbb998",
+          "id": "7246a066f61e4a99b36a5a2ece276173",
           "name": "Divider",
           "transform": {
             "x": 140.0,
@@ -515,11 +539,11 @@
           }
         },
         {
-          "id": "0573ac8d6f58439885584a8634512a5c",
+          "id": "e93836736888464e915d0994ddd5f5c8",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1311.0,
+            "y": 1329.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -568,11 +592,11 @@
           }
         },
         {
-          "id": "0654ee70363b4e4e907c85bf1bd5124c",
+          "id": "27595aca86944466976895b148d067a1",
           "name": "Pronunciation",
           "transform": {
             "x": 90.0,
-            "y": 1517.0,
+            "y": 1499.0,
             "width": 900.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -621,7 +645,7 @@
           }
         },
         {
-          "id": "76ccc918294144db8162eab0e0d8edd8",
+          "id": "a5905b2a58f048d8921fff6cb8907ec7",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -661,7 +685,7 @@
           }
         },
         {
-          "id": "2a4214765e6d4453be3aa9d1618d372f",
+          "id": "c1829abe57d845e689aaf8e245bfdb83",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -714,7 +738,7 @@
       ],
       "audio": [
         {
-          "id": "e7135c380b1549b2bb059c15e26e271e",
+          "id": "3512081af65c4f7a8444cf9a246c474e",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -741,7 +765,7 @@
   ],
   "outro": [
     {
-      "id": "efbc24e9839a4e989c7cd29dd4fadd5f",
+      "id": "105055b75684436da9565cbb0ebd7f24",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -752,7 +776,7 @@
       },
       "elements": [
         {
-          "id": "3676cfe919c441488e232a13aaee8aa7",
+          "id": "7201d149f50f4c7a8a11d4b1ba5d7a87",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -805,7 +829,7 @@
           }
         },
         {
-          "id": "ca05053cf416464598f161316785f84f",
+          "id": "c40d7f561e854eb5940174aa56fafe32",
           "name": "Subline",
           "transform": {
             "x": 90.0,

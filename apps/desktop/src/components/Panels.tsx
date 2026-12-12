@@ -22,12 +22,12 @@ export function Panels() {
   return (
     <div>
       <TitleSection />
-      <BackgroundSection />
-      <TimerSection />
       <AnswerSection />
-      <FlagSection />
       <ClosingSection />
       <TypographySection />
+      <FlagSection />
+      <BackgroundSection />
+      <TimerSection />
       <AudioSection />
       <AnimationSection />
       <LayoutSection />
@@ -56,18 +56,18 @@ function TitleSection() {
       <Field label="Font">
         <Select value={x.style.font.family} options={fonts.map((f) => ({ value: f, label: f }))} onChange={(v) => set((e) => (e.style.font.family = v))} />
       </Field>
-      <Field label="Size">
-        <Slider value={x.style.size} min={36} max={160} unit="px" onChange={setSize} />
-      </Field>
-      <div className="flex items-end justify-between gap-4">
-        <Field label="Color">
-          <ColorField value={x.style.color} onChange={(v) => set((e) => (e.style.color = v))} />
-        </Field>
-        <Field label="Alignment">
-          <Segmented value={x.style.align} options={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} onChange={(v) => set((e) => (e.style.align = v))} />
-        </Field>
-      </div>
       <Advanced>
+        <Field label="Size">
+          <Slider value={x.style.size} min={36} max={160} unit="px" onChange={setSize} />
+        </Field>
+        <div className="flex items-end justify-between gap-4">
+          <Field label="Color">
+            <ColorField value={x.style.color} onChange={(v) => set((e) => (e.style.color = v))} />
+          </Field>
+          <Field label="Alignment">
+            <Segmented value={x.style.align} options={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} onChange={(v) => set((e) => (e.style.align = v))} />
+          </Field>
+        </div>
         <Field label="Weight"><Select value={x.style.font.weight} options={WEIGHTS} onChange={(v) => set((e) => (e.style.font.weight = v))} /></Field>
         <Field label="Line height"><Slider value={x.style.lineHeight} min={0.9} max={1.6} step={0.05} onChange={(v) => set((e) => (e.style.lineHeight = v))} /></Field>
         <Field label="Letter spacing"><Slider value={x.style.letterSpacing} min={-4} max={20} step={0.5} unit="px" onChange={(v) => set((e) => (e.style.letterSpacing = v))} /></Field>
@@ -128,16 +128,16 @@ function ImageFields() {
           </div>
         </Field>
       )}
-      <Field label="Zoom"><Slider value={zoom} min={1} max={4} step={0.05} format={(v) => `${v.toFixed(2)}×`} onChange={(v) => frame(v, px, py)} /></Field>
-      <div className="grid grid-cols-2 gap-4">
-        <Field label="Focus ←→"><Slider value={px} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, v, py)} /></Field>
-        <Field label="Focus ↑↓"><Slider value={py} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, px, v)} /></Field>
-      </div>
       <Field label="Fit" hint={fit === "fill" ? "The picture covers the whole box; the edges may be cropped." : fit === "fit" ? "The whole picture is shown, with empty space if its shape differs." : "The picture is stretched to the box; its shape changes."}>
         <Segmented value={fit} options={[{ value: "fill", label: "Fill" }, { value: "fit", label: "Fit" }, { value: "stretch", label: "Stretch" }]} onChange={(v) => setRow({ fit: v })} />
       </Field>
-      <Field label="Size"><Slider value={photo.transform.scale} min={0.3} max={1.6} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.setPhotoScale(d, v))} /></Field>
       <Advanced>
+        <Field label="Zoom"><Slider value={zoom} min={1} max={4} step={0.05} format={(v) => `${v.toFixed(2)}×`} onChange={(v) => frame(v, px, py)} /></Field>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Focus ←→"><Slider value={px} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, v, py)} /></Field>
+          <Field label="Focus ↑↓"><Slider value={py} min={0} max={1} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => frame(zoom, px, v)} /></Field>
+        </div>
+        <Field label="Size"><Slider value={photo.transform.scale} min={0.3} max={1.6} step={0.01} format={(v) => `${Math.round(v * 100)}%`} onChange={(v) => edit((d) => D.setPhotoScale(d, v))} /></Field>
         <div className="grid grid-cols-2 gap-4">
           <Field label="Move ←→"><Slider value={0} min={-200} max={200} onChange={(v) => edit((d) => D.movePhoto(d, v, 0))} format={() => "nudge"} /></Field>
           <Field label="Move ↑↓"><Slider value={0} min={-200} max={200} onChange={(v) => edit((d) => D.movePhoto(d, 0, v))} format={() => "nudge"} /></Field>
