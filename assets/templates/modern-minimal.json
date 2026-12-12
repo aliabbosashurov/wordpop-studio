@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "850b075cb50b474bae4e635393e6610d",
+      "id": "33cf09bd61764ba6920f3ad4f426b502",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "b53a301acca04f64b1367db7eb5600f5",
+          "id": "e9c0fe656c18413f9959ffa27706eb6f",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -85,7 +85,7 @@
           }
         },
         {
-          "id": "5735f84bdfce41f9b1f8e52988e9969d",
+          "id": "eb319a05e4ed4d61b302b5b22f20d5a4",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -128,7 +128,7 @@
           }
         },
         {
-          "id": "eb4345ef96fd4914a6097652bafef61a",
+          "id": "cf2852a76db048888090b95a2a5fba7a",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -161,7 +161,7 @@
           }
         },
         {
-          "id": "be1f5d14f25941e18cd79ef74cc52e63",
+          "id": "418d318cb2e94e67ab18fd96cde0a08d",
           "name": "Divider",
           "transform": {
             "x": 140.0,
@@ -191,7 +191,7 @@
           }
         },
         {
-          "id": "36ebab43ce5c40ccbce81cd9b52b8ca1",
+          "id": "d49a4aee12ed449890cabff1c9c9edbb",
           "name": "Timer",
           "transform": {
             "x": 396.0,
@@ -253,7 +253,7 @@
           }
         },
         {
-          "id": "f4cbad86a2f94ade88bd7f149ca854c5",
+          "id": "ac535324094e4aeb8319222a18cc4ef0",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -293,7 +293,7 @@
           }
         },
         {
-          "id": "f863afbf3ccc4468855bac8f1ba88838",
+          "id": "cd25d432dc2544dd8b0f63fc39ea6b3c",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -355,9 +355,9 @@
       "data": {}
     },
     {
-      "id": "186cdac0713841348d90d58c9dbcdcc8",
+      "id": "3c0811f223874720b25101a50d55ef0b",
       "name": "Answer",
-      "durationMs": 1000,
+      "durationMs": 1500,
       "background": {
         "fill": {
           "type": "solid",
@@ -366,7 +366,7 @@
       },
       "elements": [
         {
-          "id": "c5bdc859090040dd8464e5f29c9b0ffb",
+          "id": "ba34afdb25904869ae33b50c9e505352",
           "name": "Label",
           "transform": {
             "x": 140.0,
@@ -409,7 +409,7 @@
           }
         },
         {
-          "id": "f80b2ce1c1934a7d93658832c2f2bdd3",
+          "id": "da9a2491ae1940b2990b8413602f74bb",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -452,7 +452,7 @@
           }
         },
         {
-          "id": "3612ee5caab9471bb44b24df2816f633",
+          "id": "d6c4388c37934603b8d04971956fc466",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -485,7 +485,7 @@
           }
         },
         {
-          "id": "cf317946d39e4bf8b2e060fd02cc230f",
+          "id": "e568d8e05a484b55a47730abf3fbb998",
           "name": "Divider",
           "transform": {
             "x": 140.0,
@@ -515,11 +515,11 @@
           }
         },
         {
-          "id": "6bd0ba59ba9e48d2b2245b50fc9512e8",
+          "id": "0573ac8d6f58439885584a8634512a5c",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1342.0,
+            "y": 1311.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -568,11 +568,11 @@
           }
         },
         {
-          "id": "65709f567c474bb6911b9d7034916a1e",
+          "id": "0654ee70363b4e4e907c85bf1bd5124c",
           "name": "Pronunciation",
           "transform": {
             "x": 90.0,
-            "y": 1494.0,
+            "y": 1517.0,
             "width": 900.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -621,7 +621,7 @@
           }
         },
         {
-          "id": "9c83e21440c34496b1378da27e0b041a",
+          "id": "76ccc918294144db8162eab0e0d8edd8",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -661,7 +661,7 @@
           }
         },
         {
-          "id": "b17e3ba7c8324a69aa8d5198d172e591",
+          "id": "2a4214765e6d4453be3aa9d1618d372f",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -714,7 +714,7 @@
       ],
       "audio": [
         {
-          "id": "e15f17f4a88c4386a5c1d85740a80bff",
+          "id": "e7135c380b1549b2bb059c15e26e271e",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -741,7 +741,7 @@
   ],
   "outro": [
     {
-      "id": "8fe1b327d2ee4ecaa5624c1ff2b0f966",
+      "id": "efbc24e9839a4e989c7cd29dd4fadd5f",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -752,7 +752,7 @@
       },
       "elements": [
         {
-          "id": "4438e18c79d040c1b7d83ed37494771f",
+          "id": "3676cfe919c441488e232a13aaee8aa7",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -805,7 +805,7 @@
           }
         },
         {
-          "id": "39cf0abdb1bb41dba860ce3e75352523",
+          "id": "ca05053cf416464598f161316785f84f",
           "name": "Subline",
           "transform": {
             "x": 90.0,

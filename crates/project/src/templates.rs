@@ -62,7 +62,7 @@ impl TemplateStore {
                 t
             })
             .collect();
-        user.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+        user.sort_by_key(|a| a.name.to_lowercase());
         let mut all = builtin::templates::all();
         all.extend(user);
         all

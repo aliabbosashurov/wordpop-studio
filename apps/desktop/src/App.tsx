@@ -1,4 +1,4 @@
-import { Braces, ChevronDown, Download, Layers, Monitor, Moon, Plus, Rows3, Save, Sun } from "lucide-react";
+import { Braces, ChevronDown, Download, Layers, Monitor, Moon, Plus, Redo2, Rows3, Save, Sun, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { BatchDialog } from "./components/Batch";
 import { JsonDialog } from "./components/JsonImport";
@@ -39,7 +39,7 @@ function Menu({ label, icon, items }: { label: string; icon: ReactNode; items: {
             <button key={it.label} role="menuitem" className="flex h-8 w-full items-center gap-3 rounded-md px-3 text-left text-[13px] transition-colors hover:bg-ink-800" onClick={() => (setOpen(false), it.onClick())}>
               <span className="text-ink-300">{it.icon}</span>
               <span className="flex-1">{it.label}</span>
-              {it.hint && <span className="font-mono text-[12px] text-ink-400">{it.hint}</span>}
+              {it.hint && <kbd className="min-w-6 rounded-[4px] bg-ink-800 px-1 text-center font-mono text-[12px] leading-5 text-ink-300 ring-1 ring-line">{it.hint}</kbd>}
             </button>
           ))}
         </div>
@@ -90,7 +90,7 @@ function useCommands() {
 }
 
 function TopBar() {
-  const { template, sourceId, templates, dirty, setModal } = useStudio();
+  const { template, sourceId, templates, dirty, setModal, canUndo, canRedo, undo, redo } = useStudio();
   const src = templates.find((t) => t.id === sourceId);
   const [mode, setMode] = useState<Mode>(loadMode);
   const cycleMode = () => {
@@ -107,9 +107,16 @@ function TopBar() {
       <button className="btn btn-ghost ml-4" onClick={() => setModal("templates")}>
         <Layers size={16} className="text-ink-300" />
         <span className="max-w-[200px] truncate">{template?.name ?? "Templates"}</span>
-        {dirty && <span className="h-2 w-2 rounded-full bg-brand-500" title="Unsaved changes" />}
+        {dirty && (
+          <>
+            <span className="h-2 w-2 rounded-full bg-brand-500" title="Unsaved changes" aria-hidden />
+            <span className="sr-only">Unsaved changes</span>
+          </>
+        )}
       </button>
       <div data-tauri-drag-region className="flex-1" />
+      <button className="btn btn-ghost !px-2 disabled:opacity-30" onClick={undo} disabled={!canUndo} title="Undo (⌘Z)" aria-label="Undo"><Undo2 size={16} /></button>
+      <button className="btn btn-ghost !px-2 disabled:opacity-30" onClick={redo} disabled={!canRedo} title="Redo (⇧⌘Z)" aria-label="Redo"><Redo2 size={16} /></button>
       <button className="btn btn-ghost !px-2" onClick={cycleMode} title={`${modeLabel(mode)}. Click to change.`} aria-label={modeLabel(mode)}>
         {mode === "auto" ? <Monitor size={16} /> : mode === "light" ? <Sun size={16} /> : <Moon size={16} />}
       </button>
@@ -160,7 +167,7 @@ function usePanelWidth() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, [clamp]);
-  return { width: clamp(width), startDrag, reset: () => setWidth(440) };
+  return { width: clamp(width), startDrag, reset: () => setWidth(440), nudge: (d: number) => setWidth((w) => clamp(w + d)) };
 }
 
 export default function App() {
@@ -178,6 +185,10 @@ export default function App() {
           <div
             role="separator"
             aria-orientation="vertical"
+            aria-label="Resize the settings panel"
+            aria-valuenow={panel.width}
+            tabIndex={0}
+            onKeyDown={(e) => (e.key === "ArrowLeft" || e.key === "ArrowRight") && (e.preventDefault(), panel.nudge(e.key === "ArrowLeft" ? 24 : -24))}
             title="Drag to resize · double-click to reset"
             onPointerDown={panel.startDrag}
             onDoubleClick={panel.reset}

@@ -19,8 +19,8 @@ pub fn plan_parts(scenes: &[Scene], rule: SplitRule) -> Vec<Vec<usize>> {
     // stay with the preceding item.
     let mut items: Vec<Vec<usize>> = Vec::new();
     let mut current_key: Option<&str> = None;
-    for i in intro_end..outro_start {
-        let key = scenes[i].item_key.as_deref();
+    for (i, scene) in scenes.iter().enumerate().take(outro_start).skip(intro_end) {
+        let key = scene.item_key.as_deref();
         match (key, items.last_mut()) {
             (Some(k), Some(group)) if current_key == Some(k) => group.push(i),
             (None, Some(group)) => group.push(i),

@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "040d72ee33ce44aeb765571aa91543e6",
+      "id": "e77f488decb645b3b4cf538cceb6c935",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -52,7 +52,7 @@
       },
       "elements": [
         {
-          "id": "1700fdf6f04640a8b0f119086300c7a9",
+          "id": "7a1cc4b444de4ca6b87c5d3b49e2df5e",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -94,7 +94,7 @@
           }
         },
         {
-          "id": "7cc74883379142cc983303b9f7514b02",
+          "id": "1ab462c835f7435b92097b1c0f267ab2",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -136,7 +136,7 @@
           }
         },
         {
-          "id": "8bfa8c60c7c24b3eaaed875b99a91e22",
+          "id": "f0afb09a5a594ffc86a1dc4c47c52ad7",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "d7c4700f45474111889e51ce654ff306",
+          "id": "cb8e4fe4e7124f48985fdd04a3ef02b2",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -220,7 +220,7 @@
           }
         },
         {
-          "id": "449bb2508dd049d5bac0d32482b32c37",
+          "id": "920cb3efa1084308a45f969c8d0102b7",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -262,7 +262,7 @@
           }
         },
         {
-          "id": "665b28770dfa4039a6cb4ae7898e065b",
+          "id": "e6decbcddfb24d65881179c781d9c581",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -328,7 +328,7 @@
           }
         },
         {
-          "id": "f49e88577870408ea7f81ae088fc8411",
+          "id": "ba5b7d71e7644c8ea02fe83b01326ca9",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -376,7 +376,7 @@
           }
         },
         {
-          "id": "00cf773976254b8a8fa0ab15357e05e4",
+          "id": "73f80cf2005449a7b98fc3672fb97573",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -452,7 +452,7 @@
           }
         },
         {
-          "id": "be36cca340bb4fb792892fb6b17f5185",
+          "id": "f9121006267246488949113ebd6f29e9",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -492,7 +492,7 @@
           }
         },
         {
-          "id": "53eaaaec103a4edeb65f37b5dc4f903d",
+          "id": "b3d216b6414640ca9c8e439b322365d6",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -554,9 +554,9 @@
       "data": {}
     },
     {
-      "id": "5e367bf950f84971a82b1d65ecd74ef6",
+      "id": "0e0fcc4c9f934a5db2c50a30a7b8eb93",
       "name": "Answer",
-      "durationMs": 1000,
+      "durationMs": 1500,
       "background": {
         "fill": {
           "type": "linearGradient",
@@ -575,7 +575,7 @@
       },
       "elements": [
         {
-          "id": "7b31364ff9fb40939fec01d03f361d78",
+          "id": "c03aabd8138246c49efc98f0bccd141b",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -605,7 +605,7 @@
           }
         },
         {
-          "id": "be13c96553764ca8998035c36349ce0f",
+          "id": "66a8e74965b54b128d7ce66ae77f93d1",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -635,7 +635,7 @@
           }
         },
         {
-          "id": "3aba4fcd5f5c481eb3fd0aa48de888ee",
+          "id": "3c9366340c8949abbd276d71c9275a80",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -665,7 +665,7 @@
           }
         },
         {
-          "id": "41466bfecbb64c0c9de7d9fb0f333c3a",
+          "id": "938dd647a5fe46dcb36d8f6ff80d3ddc",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -695,7 +695,7 @@
           }
         },
         {
-          "id": "3c4ed01b4bcf41be9f062effcb042a7b",
+          "id": "f60365bf8e3b4f33931dc67e3178974b",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -725,7 +725,7 @@
           }
         },
         {
-          "id": "844403ed48e14ff9a9bbf6260b03684f",
+          "id": "21f8f6ee2aa049f7b9a3d740f9f2b47b",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -780,7 +780,7 @@
           }
         },
         {
-          "id": "2bd745e9e42b4c18848d376ed01737e0",
+          "id": "e226071529664e0cb2812104e07b9abe",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -817,11 +817,11 @@
           }
         },
         {
-          "id": "0782442d33594571b2398e1a72ba052f",
+          "id": "e5aedeca03cc446883919d0fcfae217c",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1335.0,
+            "y": 1304.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -882,11 +882,11 @@
           }
         },
         {
-          "id": "a963f34238604b65b1007acf4783ce77",
+          "id": "ab01550fe6ec4c94854742eaac209cb6",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1487.0,
+            "y": 1510.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -943,7 +943,7 @@
           }
         },
         {
-          "id": "4c7ce2a83b5c4979ae91565fcdaba01e",
+          "id": "d0eaad125d244ea5948d0322c80a4379",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -983,7 +983,7 @@
           }
         },
         {
-          "id": "2fe49f49801240cda5a087ee8de008cc",
+          "id": "2cc4cec8225f4f5d997f8b81b37867a7",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -1036,7 +1036,7 @@
       ],
       "audio": [
         {
-          "id": "fa60ead87b3948a19ebed8b30a62beb9",
+          "id": "f798f795e823407382266287d81707ec",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -1063,7 +1063,7 @@
   ],
   "outro": [
     {
-      "id": "9e34d5a751c44093a7333888f326f60a",
+      "id": "9d958085fddd4dfb8301733642b1dde2",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -1084,7 +1084,7 @@
       },
       "elements": [
         {
-          "id": "959c87a58a664186b694c496baaa59a9",
+          "id": "c6547cd0027742ebbef27492612e41d8",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -1126,7 +1126,7 @@
           }
         },
         {
-          "id": "38c4d489287344718aef6977982a81df",
+          "id": "4f650d389fc349a880b6de66de97a34d",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -1168,7 +1168,7 @@
           }
         },
         {
-          "id": "9444bba30b3d4f8693c4714a72d3aee6",
+          "id": "7b56ce37ec5d42a29aa27a29f7ce2253",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -1210,7 +1210,7 @@
           }
         },
         {
-          "id": "909ac4a634d64b239fa44ffc458bd3ee",
+          "id": "377691be267e4be58faede3ac36e377d",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -1252,7 +1252,7 @@
           }
         },
         {
-          "id": "972718f53d7c449db2dff728f8a7d52b",
+          "id": "01f5940982e345498b505e03818b8452",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -1294,7 +1294,7 @@
           }
         },
         {
-          "id": "9db82547b16442b8b9745b280b5ce486",
+          "id": "9fbc4dca7bd842f6a16345ea9ffd5a5c",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1347,7 +1347,7 @@
           }
         },
         {
-          "id": "d96f2cf5635e4814b63eeeb1fd04a3e9",
+          "id": "d3c6878684bb41e6b7e4bdf648e95c16",
           "name": "Call to action",
           "transform": {
             "x": 170.0,
@@ -1410,7 +1410,7 @@
       ],
       "audio": [
         {
-          "id": "c19beba877d5459e8e5ffdf261176341",
+          "id": "8d8e7e41c49044a7ae0401ca82c09514",
           "name": "Transition",
           "source": {
             "scope": "builtin",

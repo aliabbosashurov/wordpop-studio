@@ -44,6 +44,24 @@ The settings panels never touch scenes directly. They edit elements by role name
 `Timer`, `Word`, …) through helpers in `apps/desktop/src/lib/design.ts`. Any template that uses the
 same names works with every panel, which is why new templates need no interface changes.
 
+## One template, any shape
+
+Templates are authored once (the built-in ones at 1080 × 1920). `crates/project/src/reflow.rs`
+(`fit_to_canvas`, exposed to the interface as `fit_templates`) returns the template laid out for any
+canvas. It is a pure function of the template and the target size:
+
+- same shape, other resolution: every position, size and pixel quantity is multiplied;
+- same orientation, other proportions: the design is scaled to fit and shapes touching an edge are
+  extended to the new edge;
+- other orientation (9:16 ⇄ 16:9): elements are placed again by role. Header (`Flag`, `Badge`, `Label`,
+  `Progress`), photo group (`Photo`, `Photo card`, `Photo tape`), `Title`, the timer / answer slot,
+  the closing block, and everything else (decorations) keeping its relative place. The canvas area is the
+  size unit, so a 9:16 and a 16:9 canvas with the same pixel count keep their font sizes.
+
+Colours, fonts, timing, animations and audio are not touched, and the renderer draws at the target size,
+so quality does not depend on the size the template was authored in. The interface calls it when a format
+is chosen, a template is opened or a JSON job is built.
+
 ## Interface
 
 - `apps/desktop/src/store.ts` is a Zustand store holding the template, the list of questions and an

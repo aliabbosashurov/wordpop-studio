@@ -3,6 +3,53 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-12
+
+### Added
+- Horizontal 16:9 (1920 × 1080) videos next to the vertical 9:16 ones, for long YouTube videos. On launch the
+  preview asks for the shape (Vertical 9:16 or Horizontal 16:9), and a 9:16 / 16:9 switch above the preview changes it later.
+- Templates adapt to the chosen shape instead of being copied: the layout is recomputed from element roles in
+  Rust (`wordpop_project::reflow`), and pixel sizes (fonts, strokes, shadows, corners, timer thickness) follow
+  the canvas. This also works for other sizes of the same shape (720p, 4K) without losing sharpness.
+- JSON accepts `format` (`9x16` or `16x9`) for the whole file or per video, and the
+  dialog has a Video shape picker.
+- The template gallery shows every design in the chosen shape.
+- Undo / Redo buttons in the top bar. Opening another template is now an undoable step.
+
+### Changed
+- Ocean Deep is removed. Polaroid now sits on deep green felt with cream type and a mustard pronunciation pill, so it no
+  longer resembles Clean Educational.
+- Two new templates: **Blueprint** (cyan linework on drafting blue, registration marks, a segmented gauge) and
+  **Cinema** (a strip of 35 mm film in a dark theatre, projector light, a film-counter countdown).
+- Internal: the built-in templates are split into `classic`, `looks`, `crafted`, `common` and `passes` modules with
+  identical output; dead Tauri commands and unused workspace dependencies are removed; the workspace builds without
+  warnings under `cargo clippy`.
+- The answer's underline and pronunciation sit lower, so letters such as p, y and g no longer touch the line.
+
+### Lighter
+- The app bundle no longer ships the template JSON examples (the app builds its templates in code), and the release
+  build uses full link-time optimisation and strips symbols. Riser and other unused sound effects are gone.
+
+### Accessibility
+- Dialogs are real dialogs: focus moves in, Tab stays inside, Esc closes and focus returns where it was.
+- Icon-only buttons have names for VoiceOver; template actions also show when focused with the keyboard.
+- Errors stay until dismissed; messages are announced. Export progress is exposed as a progress bar.
+- Input edges meet 3:1 against the page in both appearances; sliders have a 20 px hit area; the settings
+  panel can be resized with the arrow keys; the preview scrubber and shape switch are labelled.
+
+### Fixed
+- A thin black line along one edge of the preview (most visible on horizontal videos). The renderer rounds the
+  frame to an even size and left the extra row or column black; the canvas now fills the frame exactly. The
+  frame also sits on whole pixels over the design's own background. Exported videos were not affected.
+- Choppy playback. Frames are drawn at most 1200 px on the long side while playing (paused frames stay full
+  quality), a frame already on screen is not drawn again, and the playhead no longer re-renders the whole
+  interface 60 times a second.
+- Choosing the Progress Bar (or Digital) timer style reshapes the timer box instead of drawing the bar into a square.
+
+### Removed
+- Sounds: the riser category, `tick-tock`, `click-1`, `click-4`, `pop-1`, `typewriter`, `whoosh-2`, `whoosh-4`, `whoosh-air`,
+  `cash-1/2/3/6`, `charge`, `data`, `inquiry-2`, `livechat`, `camera-1`, `camera-flash`, `camera-shot` and `shutter-1`.
+
 ## [0.2.0] - 2026-12-11
 
 ### Added

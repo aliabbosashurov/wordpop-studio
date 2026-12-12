@@ -23,6 +23,8 @@ export const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS
 export const api = {
   appInfo: () => invoke<AppInfo>("get_app_info"),
   templates: () => invoke<Template[]>("list_templates"),
+  /** The templates laid out for a canvas size (one design, any format). */
+  fitTemplates: (templates: Template[], width: number, height: number) => invoke<Template[]>("fit_templates", { templates, width, height }),
   saveTemplate: (template: Template) => invoke<Template>("save_template", { template }),
   duplicateTemplate: (id: string, name?: string) => invoke<Template>("duplicate_template", { id, name }),
   renameTemplate: (id: string, name: string) => invoke<Template>("rename_template", { id, name }),

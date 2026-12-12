@@ -32,7 +32,7 @@ fn format_digital(seconds: u32) -> String {
     format!("{:02}:{:02}", seconds / 60, seconds % 60)
 }
 
-fn draw_number(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerProps, label: &str, w: f32, h: f32, size: f32, ts: Transform) {
+fn draw_number(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerProps, label: &str, (w, h): (f32, f32), size: f32, ts: Transform) {
     let style = TextStyle {
         font: timer.style.font.clone(),
         size,
@@ -60,8 +60,18 @@ fn draw_disc_background(target: &mut PixmapMut, fill: Option<&Fill>, cx: f32, cy
     }
 }
 
-fn stroke_arc(target: &mut PixmapMut, color: Color, cx: f32, cy: f32, r: f32, start: f32, sweep: f32, width: f32, cap: LineCap, ts: Transform) {
-    if let Some(path) = arc(cx, cy, r, start, sweep) {
+/// A circular arc: centre, radius, and start and sweep angles in degrees.
+#[derive(Clone, Copy)]
+struct ArcSpan {
+    cx: f32,
+    cy: f32,
+    r: f32,
+    start: f32,
+    sweep: f32,
+}
+
+fn stroke_arc(target: &mut PixmapMut, color: Color, span: ArcSpan, width: f32, cap: LineCap, ts: Transform) {
+    if let Some(path) = arc(span.cx, span.cy, span.r, span.start, span.sweep) {
         let mut s = sk_stroke(width);
         s.line_cap = cap;
         target.stroke_path(&path, &solid_paint(color), &s, ts, None);
@@ -83,11 +93,12 @@ pub fn draw_timer(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerPr
         TimerPreset::MinimalCircle | TimerPreset::ProgressRing => {
             draw_disc_background(target, st.background.as_ref(), cx, cy, side / 2.0, ts);
             let cap = if timer.preset == TimerPreset::ProgressRing { LineCap::Round } else { LineCap::Butt };
-            stroke_arc(target, st.track, cx, cy, ring_r, 0.0, 360.0, thick, LineCap::Butt, ts);
+            let ring = |start: f32, sweep: f32| ArcSpan { cx, cy, r: ring_r, start, sweep };
+            stroke_arc(target, st.track, ring(0.0, 360.0), thick, LineCap::Butt, ts);
             // The remaining arc shrinks counter-clockwise towards 12 o'clock.
-            stroke_arc(target, st.primary, cx, cy, ring_r, 0.0, 360.0 * reading.remaining, thick, cap, ts);
+            stroke_arc(target, st.primary, ring(0.0, 360.0 * reading.remaining), thick, cap, ts);
             if st.show_number {
-                draw_number(ctx, target, timer, &number, w, h, number_size, ts);
+                draw_number(ctx, target, timer, &number, (w, h), number_size, ts);
             }
         }
         TimerPreset::BigNumber => {
@@ -95,7 +106,7 @@ pub fn draw_timer(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerPr
             let p = reading.second_phase.clamp(0.0, 1.0);
             let pop = 1.0 + 0.22 * (1.0 - (p * 5.0).min(1.0)).powi(2);
             let local = ts.pre_translate(cx, cy).pre_scale(pop, pop).pre_translate(-cx, -cy);
-            draw_number(ctx, target, timer, &number, w, h, number_size, local);
+            draw_number(ctx, target, timer, &number, (w, h), number_size, local);
         }
         TimerPreset::ProgressBar => {
             let radius = h / 2.0;
@@ -109,7 +120,7 @@ pub fn draw_timer(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerPr
                 target.fill_path(&bar, &solid_paint(st.primary), FillRule::Winding, ts, None);
             }
             if st.show_number {
-                draw_number(ctx, target, timer, &number, w, h, h * st.font_scale, ts);
+                draw_number(ctx, target, timer, &number, (w, h), h * st.font_scale, ts);
             }
         }
         TimerPreset::Radial => {
@@ -121,14 +132,14 @@ pub fn draw_timer(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerPr
                 target.fill_path(&slice, &solid_paint(st.primary), FillRule::Winding, ts, None);
             }
             if st.show_number {
-                draw_number(ctx, target, timer, &number, w, h, number_size, ts);
+                draw_number(ctx, target, timer, &number, (w, h), number_size, ts);
             }
         }
         TimerPreset::Digital => {
             if let (Some(bg), Some(panel)) = (&st.background, rounded_rect(0.0, 0.0, w, h, h * 0.25)) {
                 target.fill_path(&panel, &fill_paint(bg, 0.0, 0.0, w, h), FillRule::Winding, ts, None);
             }
-            draw_number(ctx, target, timer, &format_digital(reading.seconds), w * 0.86, h, h * st.font_scale, ts.pre_translate(w * 0.07, 0.0));
+            draw_number(ctx, target, timer, &format_digital(reading.seconds), (w * 0.86, h), h * st.font_scale, ts.pre_translate(w * 0.07, 0.0));
         }
         TimerPreset::Segmented => {
             draw_disc_background(target, st.background.as_ref(), cx, cy, side / 2.0, ts);
@@ -138,10 +149,10 @@ pub fn draw_timer(ctx: &mut DrawContext, target: &mut PixmapMut, timer: &TimerPr
             let active = (reading.remaining * n as f32).ceil() as u32;
             for i in 0..n {
                 let color = if i < active { st.primary } else { st.track };
-                stroke_arc(target, color, cx, cy, ring_r, i as f32 * slot + gap / 2.0, slot - gap, thick, LineCap::Butt, ts);
+                stroke_arc(target, color, ArcSpan { cx, cy, r: ring_r, start: i as f32 * slot + gap / 2.0, sweep: slot - gap }, thick, LineCap::Butt, ts);
             }
             if st.show_number {
-                draw_number(ctx, target, timer, &number, w, h, number_size, ts);
+                draw_number(ctx, target, timer, &number, (w, h), number_size, ts);
             }
         }
     }

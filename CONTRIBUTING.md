@@ -78,7 +78,11 @@ guides:
 
 ```sh
 cargo run --release -p wordpop-rendering --example template_sheet        # writes /tmp/template_sheet_*.png
+cargo run --release -p wordpop-rendering --example format_sheet horizontal  # every template at 16:9 (or `vertical`, or `WxH`)
 ```
+
+Templates are written once for 1080 × 1920; `wordpop_project::reflow` lays them out for other sizes, so a new
+design should use the standard element names (`Title`, `Photo`, `Timer`, `Word`, …) and needs no 16:9 variant.
 
 Add a test if you add behaviour, and regenerate the JSON examples with
 `cargo run -p wordpop-project --example export_builtins`.

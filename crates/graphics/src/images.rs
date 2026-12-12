@@ -50,7 +50,7 @@ fn bucket_for(needed_edge: f32, original_edge: u32) -> u32 {
 fn to_pixmap(img: &RgbaImage) -> Option<Pixmap> {
     let size = IntSize::from_wh(img.width(), img.height())?;
     let mut data = img.as_raw().clone();
-    for px in data.chunks_exact_mut(4) {
+    for px in data.as_chunks_mut::<4>().0 {
         let a = u16::from(px[3]);
         if a < 255 {
             for c in &mut px[..3] {

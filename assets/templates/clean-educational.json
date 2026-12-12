@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "8dd9475132d546fbbf77eab08c048a14",
+      "id": "a010a5079588444888b69f3ee3bfdd0e",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "096218d464f447fcab5fed9a91ba546a",
+          "id": "71c4464da6d14c28b29da46d26e1f666",
           "name": "Accent circle",
           "transform": {
             "x": 760.0,
@@ -72,7 +72,7 @@
           }
         },
         {
-          "id": "d75ff4da2e77483f9ada653dfc032f7d",
+          "id": "b2ab311a7da145c5a677eac844cf8801",
           "name": "Teal circle",
           "transform": {
             "x": -140.0,
@@ -102,7 +102,7 @@
           }
         },
         {
-          "id": "b7bdd4f919c54ac1974c74ddf343fd40",
+          "id": "0321a3fae9f547e0a1947412925a2eac",
           "name": "Badge",
           "transform": {
             "x": 380.0,
@@ -164,7 +164,7 @@
           }
         },
         {
-          "id": "f9a59f0d5b4b4845b5bc0ea8a56fdebd",
+          "id": "60f0c74000c24fd4b15b7c923f48d25c",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -219,7 +219,7 @@
           }
         },
         {
-          "id": "49d6238fc1b04feb99802703b6d64c84",
+          "id": "875c4596273f4c8e98b6e077be923dfe",
           "name": "Photo card",
           "transform": {
             "x": 180.0,
@@ -268,7 +268,7 @@
           }
         },
         {
-          "id": "b038d1f076bc46869c35a07523f629be",
+          "id": "cd55b89e35354bcfa33e940dfd43490a",
           "name": "Photo",
           "transform": {
             "x": 205.0,
@@ -312,7 +312,7 @@
           }
         },
         {
-          "id": "5257214b549c413da1850def6a07e834",
+          "id": "5733aa36c67f4c67be035cdce19cf46a",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -388,7 +388,7 @@
           }
         },
         {
-          "id": "7774675b371a46689ac71eba4057f64e",
+          "id": "92363870c369430a8a5b394e90c52d50",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -428,7 +428,7 @@
           }
         },
         {
-          "id": "22c020a07a2741a382ab7fe2e68430ad",
+          "id": "07468aae85ee4501bb554a8e2577591e",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -490,9 +490,9 @@
       "data": {}
     },
     {
-      "id": "96d55038c7f74ff99289bc0ee0cc35bd",
+      "id": "a73387cb3a9248f3bf1c61cf7d8d8e08",
       "name": "Answer",
-      "durationMs": 1000,
+      "durationMs": 1500,
       "background": {
         "fill": {
           "type": "solid",
@@ -501,7 +501,7 @@
       },
       "elements": [
         {
-          "id": "edb45f9611a549d8b721c171f8532b22",
+          "id": "f6f781eb1f5c49bfb19324ddd0f4c23e",
           "name": "Accent circle",
           "transform": {
             "x": 760.0,
@@ -531,7 +531,7 @@
           }
         },
         {
-          "id": "38db9dea70f4401699434793cc4ef363",
+          "id": "01f9ff2aed6c4740a0b8688b40909318",
           "name": "Teal circle",
           "transform": {
             "x": -140.0,
@@ -561,7 +561,7 @@
           }
         },
         {
-          "id": "9fe2083a4de64324b161a084b68a2623",
+          "id": "a488bd2f76014c2dbb9fa8f8d072f668",
           "name": "Badge",
           "transform": {
             "x": 380.0,
@@ -612,7 +612,7 @@
           }
         },
         {
-          "id": "c5d4affb2b3e49fe82ed8f0944ceec3d",
+          "id": "009c37dcda794026a342b567b084b6c1",
           "name": "Title",
           "transform": {
             "x": 90.0,
@@ -655,7 +655,7 @@
           }
         },
         {
-          "id": "ec20b1b83cbe42e7afd54c4787735696",
+          "id": "cb7d534855f6457991ed88ef0e20fdb0",
           "name": "Photo card",
           "transform": {
             "x": 180.0,
@@ -693,7 +693,7 @@
           }
         },
         {
-          "id": "84a4928d73cf44d4a978c10d21102a3c",
+          "id": "9157a5e5445a444aad74344c11fdfc13",
           "name": "Photo",
           "transform": {
             "x": 205.0,
@@ -726,11 +726,11 @@
           }
         },
         {
-          "id": "b7346c01ed2d4312b97332b81a14241c",
+          "id": "40b8119f79db407190548793cfdefc9b",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1340.0,
+            "y": 1309.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -779,11 +779,11 @@
           }
         },
         {
-          "id": "e68861a7dd534b248c39e9cda664b182",
+          "id": "b0ce2c66848c4ddea47bca58395a2975",
           "name": "Underline",
           "transform": {
             "x": 390.0,
-            "y": 1474.0,
+            "y": 1485.0,
             "width": 300.0,
             "height": 14.0,
             "rotation": 0.0,
@@ -820,11 +820,11 @@
           }
         },
         {
-          "id": "0c06d357c1624da2bbe327e572bb5413",
+          "id": "877afe6c6223491aa694e8432bf63606",
           "name": "Pronunciation",
           "transform": {
             "x": 90.0,
-            "y": 1492.0,
+            "y": 1515.0,
             "width": 900.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -884,7 +884,7 @@
           }
         },
         {
-          "id": "881c754c06304e3e82194214e38b20e1",
+          "id": "d3edd068cc0f4e0cb810b7427a504ee8",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -924,7 +924,7 @@
           }
         },
         {
-          "id": "b16920b96edb40d3b5f72dec1fc256d0",
+          "id": "a371783e0f7645dca848e89f6f16c73c",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -977,7 +977,7 @@
       ],
       "audio": [
         {
-          "id": "bf8516c443b149878e175a20931f38a0",
+          "id": "4ebe61c8fd2e4226b76ed2c6170bffd1",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -1004,7 +1004,7 @@
   ],
   "outro": [
     {
-      "id": "62e9d23c225f4acca94639f7eeb3b361",
+      "id": "458434d1830c4b53871dade0fadb5be7",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -1015,7 +1015,7 @@
       },
       "elements": [
         {
-          "id": "db3e802ae2ff4d40a091d48bf5130d66",
+          "id": "f73771aa5c674e87bb476cd35fcd460d",
           "name": "Accent circle",
           "transform": {
             "x": 760.0,
@@ -1055,7 +1055,7 @@
           }
         },
         {
-          "id": "5b96aa41bfae403cbcdd247b88f56bae",
+          "id": "f70425623ef3485282bc29823afcaf93",
           "name": "Teal circle",
           "transform": {
             "x": -140.0,
@@ -1095,7 +1095,7 @@
           }
         },
         {
-          "id": "5e6dc71124b64c9dac9ad0491b4ed054",
+          "id": "1d52ddd2e4fe4f1d9b491e83ea895f54",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1148,7 +1148,7 @@
           }
         },
         {
-          "id": "507d1f3d72ec44bea9bd177c6fba9b3a",
+          "id": "1c6b9af287dc443788fe770378f6d431",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -1222,7 +1222,7 @@
       ],
       "audio": [
         {
-          "id": "8f15ce26cc764770932c65f9e70a739e",
+          "id": "cd4ac9d9a6244359af41350315dfb7f4",
           "name": "Transition",
           "source": {
             "scope": "builtin",

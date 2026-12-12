@@ -5,3 +5,9 @@
 pub mod components;
 pub mod kit;
 pub mod templates;
+
+mod classic;
+mod common;
+mod crafted;
+mod looks;
+mod passes;

@@ -10,6 +10,7 @@ pub mod components;
 pub mod instantiate;
 pub mod media;
 pub mod migrate;
+pub mod reflow;
 pub mod split;
 pub mod templates;
 

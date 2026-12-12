@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aiPrompt, buildJob, fileNameFor, type JobSpec, imagePaths, parseSpec, sampleSpec } from "./jobSpec";
+import { aiPrompt, buildJob, fileNameFor, fitJob, formatFor, type JobSpec, imagePaths, parseSpec, sampleSpec } from "./jobSpec";
+import { formatOf, parseFormat } from "./format";
 import type { Template } from "../types/generated/Template";
 
 const text = (name: string, content: string) => ({
@@ -62,6 +63,46 @@ describe("jobSpec", () => {
     expect(parseSpec(JSON.stringify({ videos: [{ name: "v", entries: [{ word: "a", fit: "zoom" }] }] }), templates).errors.length).toBe(1);
   });
 
+  it("understands exactly 9x16 and 16x9", () => {
+    expect(parseFormat("9x16")).toBe("vertical");
+    expect(parseFormat("16x9")).toBe("horizontal");
+    for (const other of ["9:16", "16:9", "vertical", "horizontal", "Shorts", "YouTube", "square"]) expect(parseFormat(other)).toBeUndefined();
+    expect(parseFormat(3)).toBeUndefined();
+    expect(formatOf({ canvas: { width: 1920, height: 1080 } } as Template)).toBe("horizontal");
+    expect(formatOf({ canvas: { width: 1080, height: 1920 } } as Template)).toBe("vertical");
+  });
+
+  it("puts the format in the sample and validates it", () => {
+    expect(sampleSpec(templates[0]!, [{ word: "Pencil" }]).format).toBe("9x16");
+    const spec = (extra: object) => JSON.stringify({ ...extra, videos: [{ name: "a", entries: [{ word: "x" }] }] });
+    expect(parseSpec(spec({ format: "16x9" }), templates).errors).toEqual([]);
+    expect(parseSpec(spec({ format: "horizontal" }), templates).errors[0]).toContain("Unknown format");
+    expect(parseSpec(spec({ format: "cinema" }), templates).errors[0]).toContain("Unknown format");
+    const bad = JSON.stringify({ videos: [{ name: "a", format: "tall?", entries: [{ word: "x" }] }] });
+    expect(parseSpec(bad, templates).errors[0]).toContain("videos[0].format");
+  });
+
+  it("picks the format per video, then per spec, then from the design being edited", () => {
+    const raw = { format: "16x9", videos: [{ name: "a", entries: [{ word: "x" }] }, { name: "b", format: "9x16", entries: [{ word: "y" }] }] };
+    const { spec } = parseSpec(JSON.stringify(raw), templates);
+    expect(formatFor(spec!, spec!.videos[0]!, templates[0]!)).toBe("horizontal");
+    expect(formatFor(spec!, spec!.videos[1]!, templates[0]!)).toBe("vertical");
+    const none = parseSpec(JSON.stringify({ videos: [{ name: "a", entries: [{ word: "x" }] }] }), templates).spec!;
+    expect(formatFor(none, none.videos[0]!, templates[0]!)).toBe("vertical");
+    const wide = { ...templates[0]!, canvas: { width: 1920, height: 1080 } } as Template;
+    expect(formatFor(none, none.videos[0]!, wide)).toBe("horizontal");
+  });
+
+  it("lays the built template out for the video's format", async () => {
+    const { spec } = parseSpec(JSON.stringify({ format: "16x9", videos: [{ name: "a", entries: [{ word: "x" }] }] }), templates);
+    const job = buildJob(spec!, spec!.videos[0]!, templates, templates[0]!);
+    expect(job.format).toBe("horizontal");
+    const calls: number[][] = [];
+    const fitted = await fitJob(job, async (ts, w, h) => (calls.push([ts.length, w, h]), ts.map((t) => ({ ...t, canvas: { ...t.canvas, width: w, height: h } }))));
+    expect(calls).toEqual([[1, 1920, 1080]]);
+    expect(fitted.template.canvas).toMatchObject({ width: 1920, height: 1080 });
+  });
+
   it("names the files", () => {
     const one = { videos: [{ name: "A", entries: [{ word: "x" }] }] } as JobSpec;
     expect(fileNameFor(one, one.videos[0]!, 0)).toBe("A");
@@ -71,6 +112,9 @@ describe("jobSpec", () => {
   });
 
   it("writes an AI prompt that embeds the sample", () => {
-    expect(aiPrompt(sampleSpec(templates[0]!, [{ word: "Pencil" }]))).toContain('"videos"');
+    const prompt = aiPrompt(sampleSpec(templates[0]!, [{ word: "Pencil" }]));
+    expect(prompt).toContain('"videos"');
+    expect(prompt).toContain('"format"');
+    expect(prompt).toContain("16x9");
   });
 });

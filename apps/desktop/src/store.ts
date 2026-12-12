@@ -1,7 +1,9 @@
 import { produce } from "immer";
+import { useRef, useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { api, type AppInfo, type Row } from "./lib/ipc";
 import { sceneStartMs, settledTime } from "./lib/design";
+import { FORMATS, formatOf, type VideoFormat } from "./lib/format";
 import type { AssetEntry } from "./types/generated/AssetEntry";
 import type { ExportJob } from "./types/generated/ExportJob";
 import type { Template } from "./types/generated/Template";
@@ -17,6 +19,7 @@ interface Snapshot {
   template: Template | null;
   rows: Row[];
   active: number;
+  sourceId: string | null;
 }
 
 const HISTORY_LIMIT = 200;
@@ -55,6 +58,8 @@ interface Studio {
   /** Id of the stored template this design started from. */
   sourceId: string | null;
   dirty: boolean;
+  /** The video shape (9:16 or 16:9). Null until the user picks one on launch. */
+  format: VideoFormat | null;
   /** The questions of the video, in order. */
   rows: Row[];
   /** Index of the question being edited. */
@@ -73,9 +78,12 @@ interface Studio {
 
   boot(): Promise<void>;
   refreshTemplates(): Promise<void>;
-  openTemplate(t: Template): void;
+  /** Opens a template, laid out for the chosen format. */
+  openTemplate(t: Template): Promise<void>;
+  /** Chooses the video shape and lays the current design out for it. */
+  setFormat(f: VideoFormat): Promise<void>;
   edit(fn: (draft: Template) => void): void;
-  /** Replaces the whole design and its questions (used by "From JSON"). */
+  /** Replaces the whole design and its questions (used by "From JSON"). The template is already laid out for its format. */
   loadJob(template: Template, rows: Row[]): void;
   undo(): void;
   redo(): void;
@@ -101,13 +109,13 @@ let toastId = 0;
 
 const clone = <T,>(v: T): T => structuredClone(v);
 
-export const useStudio = create<Studio>((set, get) => {
+const studioStore = create<Studio>((set, get) => {
   /** Records the current state before a change. `fold` merges quick successive changes. */
   const record = (fold = false) => {
-    const { template, rows, active } = get();
+    const { template, rows, active, sourceId } = get();
     const now = Date.now();
     if (!(fold && lastFold && past.length && now - lastPush < COALESCE_MS)) {
-      past.push({ template, rows, active });
+      past.push({ template, rows, active, sourceId });
       if (past.length > HISTORY_LIMIT) past.shift();
     }
     lastPush = now;
@@ -115,7 +123,7 @@ export const useStudio = create<Studio>((set, get) => {
     future = [];
     set({ canUndo: true, canRedo: false });
   };
-  const restore = (snap: Snapshot) => set({ template: snap.template, rows: snap.rows, active: snap.active, row: snap.rows[snap.active] ?? snap.rows[0]!, dirty: true, canUndo: past.length > 0, canRedo: future.length > 0 });
+  const restore = (snap: Snapshot) => set({ template: snap.template, format: get().format && snap.template ? formatOf(snap.template) : get().format, rows: snap.rows, active: snap.active, sourceId: snap.sourceId, row: snap.rows[snap.active] ?? snap.rows[0]!, dirty: true, canUndo: past.length > 0, canRedo: future.length > 0 });
   return {
   ready: false,
   info: null,
@@ -125,6 +133,7 @@ export const useStudio = create<Studio>((set, get) => {
   template: null,
   sourceId: null,
   dirty: false,
+  format: null,
   rows: [{ ...DEFAULT_ROW }],
   active: 0,
   row: { ...DEFAULT_ROW },
@@ -159,12 +168,32 @@ export const useStudio = create<Studio>((set, get) => {
     set({ templates: await api.templates() });
   },
 
-  openTemplate(t) {
-    past = [];
-    future = [];
-    set({ canUndo: false, canRedo: false });
-    set({ template: clone(t), sourceId: t.id, dirty: false, modal: null, playing: false });
+  async openTemplate(t) {
+    const { format } = get();
+    let shown = t;
+    try {
+      if (format) shown = (await api.fitTemplates([t], FORMATS[format].width, FORMATS[format].height))[0] ?? t;
+    } catch (e) {
+      get().notify(String(e), "error");
+    }
+    // Opening a template is an undoable step (a slip must not lose the current design); the very first one has nothing to go back to.
+    if (get().template) record();
+    set({ template: clone(shown), sourceId: t.id, dirty: false, modal: null, playing: false });
     get().seek("question");
+  },
+
+  async setFormat(f) {
+    const { template, format } = get();
+    if (!template || (format === f && formatOf(template) === f)) return set({ format: f });
+    try {
+      const [fitted] = await api.fitTemplates([template], FORMATS[f].width, FORMATS[f].height);
+      if (!fitted) return;
+      record();
+      set({ template: fitted, format: f, playing: false });
+      get().seek("question");
+    } catch (e) {
+      get().notify(String(e), "error");
+    }
   },
 
   edit(fn) {
@@ -177,7 +206,7 @@ export const useStudio = create<Studio>((set, get) => {
   loadJob(template, rows) {
     record();
     const list = rows.length ? rows : [{ ...DEFAULT_ROW }];
-    set({ template: clone(template), sourceId: null, dirty: true, rows: list, active: 0, row: list[0]!, modal: null, playing: false });
+    set({ template: clone(template), format: formatOf(template), sourceId: null, dirty: true, rows: list, active: 0, row: list[0]!, modal: null, playing: false });
     get().seek("question", false, 0);
   },
 
@@ -185,8 +214,8 @@ export const useStudio = create<Studio>((set, get) => {
     const snap = past.pop();
     if (!snap) return;
     lastFold = false;
-    const { template, rows, active } = get();
-    future.push({ template, rows, active });
+    const { template, rows, active, sourceId } = get();
+    future.push({ template, rows, active, sourceId });
     restore(snap);
   },
 
@@ -194,8 +223,8 @@ export const useStudio = create<Studio>((set, get) => {
     const snap = future.pop();
     if (!snap) return;
     lastFold = false;
-    const { template, rows, active } = get();
-    past.push({ template, rows, active });
+    const { template, rows, active, sourceId } = get();
+    past.push({ template, rows, active, sourceId });
     restore(snap);
   },
 
@@ -274,7 +303,8 @@ export const useStudio = create<Studio>((set, get) => {
   notify(text, tone = "info") {
     const id = ++toastId;
     set((s) => ({ toasts: [...s.toasts, { id, text, tone }] }));
-    setTimeout(() => get().dismiss(id), tone === "error" ? 8000 : 3500);
+    // Errors stay until dismissed (nobody should miss one while looking elsewhere); notes fade.
+    if (tone !== "error") setTimeout(() => get().dismiss(id), 3500);
   },
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
@@ -298,3 +328,33 @@ export const useStudio = create<Studio>((set, get) => {
   },
 };
 });
+
+/** Whether two states differ in anything but the playhead. */
+function sameIgnoringTime(a: Studio, b: Studio): boolean {
+  if (a === b) return true;
+  for (const k of Object.keys(b) as (keyof Studio)[]) if (k !== "time" && !Object.is(a[k], b[k])) return false;
+  return true;
+}
+
+/**
+ * The studio state. Called with a selector it works like any zustand hook. Called without one it
+ * returns the whole state but does not re-render for playhead changes: the playhead moves 30 times a
+ * second during playback, and only the preview and its controls read it (`useStudio(s => s.time)`).
+ */
+function useWholeStudio(): Studio {
+  const last = useRef<Studio | null>(null);
+  return useSyncExternalStore(studioStore.subscribe, () => {
+    const s = studioStore.getState();
+    if (last.current && sameIgnoringTime(last.current, s)) return last.current;
+    last.current = s;
+    return s;
+  });
+}
+
+export const useStudio = Object.assign(
+  // A call site either always passes a selector or never does, so the hooks below never change order.
+  function useStudio<T = Studio>(selector?: (s: Studio) => T): T {
+    return (selector ? studioStore(selector) : useWholeStudio()) as T; // eslint-disable-line react-hooks/rules-of-hooks
+  },
+  { getState: studioStore.getState, setState: studioStore.setState, subscribe: studioStore.subscribe },
+);
