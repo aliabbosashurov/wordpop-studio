@@ -21,7 +21,7 @@ Offline, on your Mac. Exports 9:16 for Instagram Reels, YouTube Shorts and TikTo
 
 <br>
 
-<img src="docs/images/screenshot-editor.png" alt="WordPop Studio editor with the Bold Poster template, live preview and language picker" width="900">
+<img src="docs/images/screenshot-horizontal.png" alt="WordPop Studio editing a horizontal 16:9 video with the Comic Pop template, the live preview and the language picker" width="900">
 
 </div>
 
@@ -76,7 +76,7 @@ your text.
   appearance.
 
 <div align="center">
-<img src="docs/images/screenshot-templates.png" alt="Template gallery with the built-in designs" width="900">
+<img src="docs/images/screenshot-vertical.png" alt="WordPop Studio editing a vertical 9:16 video with the Modern Minimal template, with the Answers panel on the right" width="900">
 </div>
 
 ## Install
@@ -139,6 +139,10 @@ The window validates the JSON as you type, warns about image paths that do not e
 pickers for the template, language and photos. **Copy Instructions for AI** puts a ready-made prompt on
 the clipboard.
 
+<div align="center">
+<img src="docs/images/screenshot-json.png" alt="The Create Videos from JSON window with the sample, the template and shape pickers and the save folder" width="900">
+</div>
+
 ### Keyboard shortcuts
 
 | Shortcut | Action |
@@ -150,10 +154,6 @@ the clipboard.
 | `⇧⌘B` | Batch from CSV |
 | `⌘S` | Save as template |
 | `⌘E` | Export video |
-
-<div align="center">
-<img src="docs/images/screenshot-audio.png" alt="Audio settings with a listen button next to every sound picker" width="900">
-</div>
 
 ## Build from source
 
