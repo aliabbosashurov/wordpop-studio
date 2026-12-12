@@ -54,7 +54,8 @@ fn main() {
                     }
                 }
             }
-            let at = [1900.0, 1300.0, 1800.0];
+            let q_at: f64 = std::env::var("SHEET_T").ok().and_then(|v| v.parse().ok()).unwrap_or(1900.0);
+            let at = [q_at, 1300.0, 1800.0];
             let mut strip: Vec<RgbaImage> = Vec::new();
             for (scene, ms) in p.scenes.iter().zip(at) {
                 let f = r.render_scene(&p.canvas, scene, ms, RenderOptions::export().with_scale(scale)).unwrap();

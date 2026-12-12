@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "e77f488decb645b3b4cf538cceb6c935",
+      "id": "059044f3010b45d18f23d44439bd18be",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -52,7 +52,7 @@
       },
       "elements": [
         {
-          "id": "7a1cc4b444de4ca6b87c5d3b49e2df5e",
+          "id": "58a641de18ee43ccb3b6d88c2899bc3c",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -74,12 +74,12 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1400
+                "amount": 0.14,
+                "periodMs": 2000
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 260,
+              "durationMs": 4000,
               "easing": "linear"
             }
           ],
@@ -94,7 +94,7 @@
           }
         },
         {
-          "id": "1ab462c835f7435b92097b1c0f267ab2",
+          "id": "a2361ccda7f648c2a7ab688ae4e5c9da",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -116,12 +116,12 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1580
+                "amount": 0.14,
+                "periodMs": 1000
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 260,
+              "durationMs": 4000,
               "easing": "linear"
             }
           ],
@@ -136,7 +136,7 @@
           }
         },
         {
-          "id": "f0afb09a5a594ffc86a1dc4c47c52ad7",
+          "id": "74ac8454533c40fd80d2dfe06acca5f1",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -158,12 +158,12 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1760
+                "amount": 0.14,
+                "periodMs": 4000
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 260,
+              "durationMs": 4000,
               "easing": "linear"
             }
           ],
@@ -178,7 +178,7 @@
           }
         },
         {
-          "id": "cb8e4fe4e7124f48985fdd04a3ef02b2",
+          "id": "ded30e8381e14f00bf5ef77405d450b2",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -200,12 +200,12 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1940
+                "amount": 0.14,
+                "periodMs": 2000
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 260,
+              "durationMs": 4000,
               "easing": "linear"
             }
           ],
@@ -220,7 +220,7 @@
           }
         },
         {
-          "id": "920cb3efa1084308a45f969c8d0102b7",
+          "id": "4d0718722cc84924bbc4ab35a43e09c0",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -242,12 +242,12 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 2120
+                "amount": 0.14,
+                "periodMs": 1000
               },
               "anchor": "start",
               "delayMs": 0,
-              "durationMs": 260,
+              "durationMs": 4000,
               "easing": "linear"
             }
           ],
@@ -262,7 +262,7 @@
           }
         },
         {
-          "id": "e6decbcddfb24d65881179c781d9c581",
+          "id": "efd56ac9048b461aaa40bd70f35a2c62",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -328,7 +328,7 @@
           }
         },
         {
-          "id": "ba5b7d71e7644c8ea02fe83b01326ca9",
+          "id": "68c1e7da6acc4155a24139562aa9188c",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -356,6 +356,17 @@
               "delayMs": 0,
               "durationMs": 260,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.0,
+                "to": 1.04
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -376,7 +387,7 @@
           }
         },
         {
-          "id": "73f80cf2005449a7b98fc3672fb97573",
+          "id": "30b742e5a8354d46b9a7856b93622130",
           "name": "Timer",
           "transform": {
             "x": 378.0,
@@ -452,7 +463,7 @@
           }
         },
         {
-          "id": "f9121006267246488949113ebd6f29e9",
+          "id": "0c6f69f876ec41bebc986c7c7cab2e24",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -492,7 +503,7 @@
           }
         },
         {
-          "id": "b3d216b6414640ca9c8e439b322365d6",
+          "id": "2930ff11c6cd4345aba44fab68fb41b8",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -554,7 +565,7 @@
       "data": {}
     },
     {
-      "id": "0e0fcc4c9f934a5db2c50a30a7b8eb93",
+      "id": "3c52320c434e4ebf973d509b9168c481",
       "name": "Answer",
       "durationMs": 1500,
       "background": {
@@ -575,7 +586,7 @@
       },
       "elements": [
         {
-          "id": "c03aabd8138246c49efc98f0bccd141b",
+          "id": "d225eba46d864ec996472fc0704fd5f1",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -593,7 +604,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.14,
+                "periodMs": 2000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -605,7 +628,7 @@
           }
         },
         {
-          "id": "66a8e74965b54b128d7ce66ae77f93d1",
+          "id": "df5bafdaabff478ca83cc5d6b8f18bae",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -623,7 +646,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.14,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -635,7 +670,7 @@
           }
         },
         {
-          "id": "3c9366340c8949abbd276d71c9275a80",
+          "id": "d61802314cf441639c590a3aeca9a432",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -653,7 +688,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.14,
+                "periodMs": 4000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -665,7 +712,7 @@
           }
         },
         {
-          "id": "938dd647a5fe46dcb36d8f6ff80d3ddc",
+          "id": "4dfd3b7a85754acbb444036367a02c18",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -683,7 +730,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.14,
+                "periodMs": 2000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -695,7 +754,7 @@
           }
         },
         {
-          "id": "f60365bf8e3b4f33931dc67e3178974b",
+          "id": "f3fb9e8c94c442e6adfe5796b3c123dd",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -713,7 +772,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.14,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "ellipse",
@@ -725,7 +796,7 @@
           }
         },
         {
-          "id": "21f8f6ee2aa049f7b9a3d740f9f2b47b",
+          "id": "af51179896e747558b9b3dd1c3d7349b",
           "name": "Title",
           "transform": {
             "x": 110.0,
@@ -780,7 +851,7 @@
           }
         },
         {
-          "id": "e226071529664e0cb2812104e07b9abe",
+          "id": "cfa5a033131447a688222ab08161669d",
           "name": "Photo",
           "transform": {
             "x": 180.0,
@@ -798,7 +869,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.04,
+                "to": 1.055
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "image",
             "binding": "image",
@@ -817,11 +900,11 @@
           }
         },
         {
-          "id": "e5aedeca03cc446883919d0fcfae217c",
+          "id": "2af7741ab33641a8ab737a0d85aa2800",
           "name": "Word",
           "transform": {
             "x": 60.0,
-            "y": 1304.0,
+            "y": 1322.0,
             "width": 960.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -882,11 +965,11 @@
           }
         },
         {
-          "id": "ab01550fe6ec4c94854742eaac209cb6",
+          "id": "018f8b04d3d64fb5a1336e7e6a014757",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1510.0,
+            "y": 1492.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -943,7 +1026,7 @@
           }
         },
         {
-          "id": "d0eaad125d244ea5948d0322c80a4379",
+          "id": "ae77590bd89540978057df7daeaea74b",
           "name": "Flag",
           "transform": {
             "x": 84.0,
@@ -983,7 +1066,7 @@
           }
         },
         {
-          "id": "2cc4cec8225f4f5d997f8b81b37867a7",
+          "id": "bd1da47e53c54e9fbf697aaf7b104763",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -1036,7 +1119,7 @@
       ],
       "audio": [
         {
-          "id": "f798f795e823407382266287d81707ec",
+          "id": "ff2701932e1d49dbad1a61254836341e",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -1063,7 +1146,7 @@
   ],
   "outro": [
     {
-      "id": "9d958085fddd4dfb8301733642b1dde2",
+      "id": "f96b90523f3f4c7598fedba5ca593265",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -1084,7 +1167,7 @@
       },
       "elements": [
         {
-          "id": "c6547cd0027742ebbef27492612e41d8",
+          "id": "48a15faf453f4527b1c022430300fbca",
           "name": "Confetti",
           "transform": {
             "x": 70.0,
@@ -1106,8 +1189,8 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1400
+                "amount": 0.14,
+                "periodMs": 2000
               },
               "anchor": "start",
               "delayMs": 0,
@@ -1126,7 +1209,7 @@
           }
         },
         {
-          "id": "4f650d389fc349a880b6de66de97a34d",
+          "id": "373d42a71cd046b7b7c6db5949ae820b",
           "name": "Confetti",
           "transform": {
             "x": 930.0,
@@ -1148,8 +1231,8 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1580
+                "amount": 0.14,
+                "periodMs": 1000
               },
               "anchor": "start",
               "delayMs": 0,
@@ -1168,7 +1251,7 @@
           }
         },
         {
-          "id": "7b56ce37ec5d42a29aa27a29f7ce2253",
+          "id": "5d0fdbbe941547949e338ad6f387b11e",
           "name": "Confetti",
           "transform": {
             "x": 40.0,
@@ -1190,8 +1273,8 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1760
+                "amount": 0.14,
+                "periodMs": 4000
               },
               "anchor": "start",
               "delayMs": 0,
@@ -1210,7 +1293,7 @@
           }
         },
         {
-          "id": "377691be267e4be58faede3ac36e377d",
+          "id": "72e9df93be4a4b7cae754edc3a5c51c8",
           "name": "Confetti",
           "transform": {
             "x": 960.0,
@@ -1232,8 +1315,8 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 1940
+                "amount": 0.14,
+                "periodMs": 2000
               },
               "anchor": "start",
               "delayMs": 0,
@@ -1252,7 +1335,7 @@
           }
         },
         {
-          "id": "01f5940982e345498b505e03818b8452",
+          "id": "40c6c51aff174aa1abfb97ef3f18adb0",
           "name": "Confetti",
           "transform": {
             "x": 880.0,
@@ -1274,8 +1357,8 @@
             {
               "kind": {
                 "type": "pulse",
-                "amount": 0.12,
-                "periodMs": 2120
+                "amount": 0.14,
+                "periodMs": 1000
               },
               "anchor": "start",
               "delayMs": 0,
@@ -1294,7 +1377,7 @@
           }
         },
         {
-          "id": "9fbc4dca7bd842f6a16345ea9ffd5a5c",
+          "id": "dbe6874d16ef4900af1c5109873599fc",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -1347,7 +1430,7 @@
           }
         },
         {
-          "id": "d3c6878684bb41e6b7e4bdf648e95c16",
+          "id": "913e1ee1ef15453295959cfe98e24537",
           "name": "Call to action",
           "transform": {
             "x": 170.0,
@@ -1374,6 +1457,17 @@
               "delayMs": 500,
               "durationMs": 500,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.05,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -1410,7 +1504,7 @@
       ],
       "audio": [
         {
-          "id": "8d8e7e41c49044a7ae0401ca82c09514",
+          "id": "8c8b2e9e662944f284b987e6acc65386",
           "name": "Transition",
           "source": {
             "scope": "builtin",
@@ -1418,7 +1512,7 @@
           },
           "startMs": 0,
           "trimStartMs": 0,
-          "volume": 1.0,
+          "volume": 0.7,
           "fadeInMs": 0,
           "fadeOutMs": 0,
           "loop": false,

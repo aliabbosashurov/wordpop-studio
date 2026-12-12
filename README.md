@@ -56,7 +56,7 @@ your text.
   video puts the photo on the left and the title with the timer or the answer on the right. Font sizes,
   strokes, shadows and corners are rescaled with the canvas, and everything is drawn as vectors at the
   final size, so nothing is stretched and nothing loses sharpness.
-- Twelve built-in designs, each fully editable: colours, fonts, sizes, timer style, entrance
+- Twenty-two built-in designs, from clean classroom looks to art styles (pixel, cubism, dada, futurism, pop art, ukiyo-e, anime, isometric, claymation), each fully editable: colours, fonts, sizes, timer style, entrance
   animation, background and layout. Save your changes as your own template.
 - Import and export templates as JSON, duplicate and rename them.
 

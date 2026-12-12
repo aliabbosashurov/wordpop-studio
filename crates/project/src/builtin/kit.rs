@@ -55,7 +55,7 @@ pub fn with_panel_stroke(mut el: Element, stroke: Stroke) -> Element {
 }
 
 pub fn shape(name: &str, kind: ShapeKind, t: Transform, fill: Option<Fill>, stroke: Option<Stroke>, radius: f32) -> Element {
-    Element::new(name, t, ElementKind::Shape(ShapeProps { shape: kind, fill, stroke, corner_radius: radius, shadow: None }))
+    Element::new(name, t, ElementKind::Shape(ShapeProps { shape: kind, fill, stroke, corner_radius: radius, shadow: None, points: Vec::new() }))
 }
 
 pub fn circle(name: &str, x: f32, y: f32, d: f32, color: Color) -> Element {
@@ -184,4 +184,22 @@ pub fn opacity(mut el: Element, value: f32) -> Element {
 pub fn rotated(mut el: Element, degrees: f32) -> Element {
     el.transform.rotation = degrees;
     el
+}
+
+/// A filled polygon given in canvas coordinates; the box and the 0-1 points are worked out from them.
+pub fn poly(name: &str, pts: &[(f32, f32)], fill: Option<Fill>, stroke: Option<Stroke>) -> Element {
+    let (x0, x1) = pts.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.0), b.max(p.0)));
+    let (y0, y1) = pts.iter().fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.1), b.max(p.1)));
+    let (w, h) = ((x1 - x0).max(1.0), (y1 - y0).max(1.0));
+    let points = pts.iter().map(|p| Vec2::new((p.0 - x0) / w, (p.1 - y0) / h)).collect();
+    Element::new(
+        name,
+        rect(x0, y0, w, h),
+        ElementKind::Shape(ShapeProps { shape: ShapeKind::Polygon, fill, stroke, corner_radius: 0.0, shadow: None, points }),
+    )
+}
+
+/// A solid polygon.
+pub fn poly_solid(name: &str, pts: &[(f32, f32)], color: Color) -> Element {
+    poly(name, pts, Some(Fill::solid(color)), None)
 }

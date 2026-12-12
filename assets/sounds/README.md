@@ -23,3 +23,11 @@ Folders are the categories shown in the Audio section:
   file removed, open an issue and it will be taken out.
 - Adding sounds: prefer your own recordings or clearly licensed (CC0 / similar) material, and note
   the source in your pull request.
+
+## Levels
+
+All effects are normalized by `scripts/normalize-sounds.sh` so that every sound is usable at its default
+volume. Targets per folder (loudest 50 ms window, with a peak ceiling): timer ticks about -30 dBFS (peak
+at most -12), countdown -22 (-6), answer reveal -20 (-5), transitions -24 (-8), camera and general -22 (-6).
+Ticks repeat every second, so they are the softest; the answer reveal is the most present. Run the script
+again after adding or regenerating a sound; it only touches files that are off target.

@@ -8,6 +8,7 @@ use ts_rs::TS;
 
 use crate::animation::Animation;
 use crate::asset_ref::AssetRef;
+use crate::geometry::Vec2;
 use crate::paint::{Fill, Shadow, Stroke};
 use crate::time::Millis;
 use crate::timer::TimerProps;
@@ -153,6 +154,8 @@ pub enum ShapeKind {
     Ellipse,
     /// Horizontal line through the vertical center of the box (dividers).
     Line,
+    /// A filled shape through `ShapeProps::points` (angular planes, waves, starbursts).
+    Polygon,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, TS)]
@@ -170,6 +173,11 @@ pub struct ShapeProps {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[ts(optional)]
     pub shadow: Option<Shadow>,
+    /// Corners of a [`ShapeKind::Polygon`], as fractions (0-1) of the element's box, so the shape
+    /// scales and re-fits with the box like every other element.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    #[ts(skip)]
+    pub points: Vec<Vec2>,
 }
 
 /// Type-specific element content.
@@ -254,6 +262,7 @@ impl Element {
                 stroke: None,
                 corner_radius,
                 shadow: None,
+                points: Vec::new(),
             }),
         )
     }

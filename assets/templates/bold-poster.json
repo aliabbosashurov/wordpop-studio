@@ -31,7 +31,7 @@
   "intro": [],
   "item": [
     {
-      "id": "7e9a78a2cab94d049f7fa21627c922bb",
+      "id": "2d2f0f04827541348cda2da09a0df970",
       "name": "Question",
       "durationMs": 4000,
       "background": {
@@ -42,7 +42,7 @@
       },
       "elements": [
         {
-          "id": "ead21e81b3f549e68d0b8fc40786d370",
+          "id": "c56e13bb41bc475283d8f8b4e17887b8",
           "name": "Badge",
           "transform": {
             "x": 80.0,
@@ -104,7 +104,7 @@
           }
         },
         {
-          "id": "96fd2a24e8c04d63887c4606c9255b7b",
+          "id": "ac8a3c55ba7846808c0c75cd5e5007f1",
           "name": "Title",
           "transform": {
             "x": 80.0,
@@ -159,7 +159,7 @@
           }
         },
         {
-          "id": "eec344a658624144af7bc6e94d019c4f",
+          "id": "00ad4ac41ca04dc4b937922179c5a602",
           "name": "Photo card",
           "transform": {
             "x": 130.0,
@@ -187,6 +187,17 @@
               "delayMs": 0,
               "durationMs": 260,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.0,
+                "to": 1.04
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -208,7 +219,7 @@
           }
         },
         {
-          "id": "c34dfd2c089140719983c5ae5fcc3843",
+          "id": "305785692f5041fd84fb87b6b847e12c",
           "name": "Photo",
           "transform": {
             "x": 150.0,
@@ -236,6 +247,17 @@
               "delayMs": 0,
               "durationMs": 260,
               "easing": "backOut"
+            },
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.0,
+                "to": 1.04
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 4000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -252,7 +274,7 @@
           }
         },
         {
-          "id": "01f65bcab45340698a45809aa6057ab4",
+          "id": "ad43a87dde3640ac805c1fc2bfc99918",
           "name": "Timer",
           "transform": {
             "x": 390.0,
@@ -328,7 +350,7 @@
           }
         },
         {
-          "id": "a418636fe6814a0ba9d154de1855b9fc",
+          "id": "f116e63388054391ad86f60e41e20b0d",
           "name": "Flag",
           "transform": {
             "x": 300.0,
@@ -368,7 +390,7 @@
           }
         },
         {
-          "id": "0e0dfb14034d421b8c40b8e2388d759f",
+          "id": "65ec50112a5f46b8965cee02543535ff",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -430,7 +452,7 @@
       "data": {}
     },
     {
-      "id": "f57c579ab11b4b9785d5b87ea3b8d1fb",
+      "id": "10ef9c6b2f7e4457816c0bb38845c370",
       "name": "Answer",
       "durationMs": 1500,
       "background": {
@@ -441,7 +463,7 @@
       },
       "elements": [
         {
-          "id": "a831004e6c0a4ca6a46bccc42bbc31af",
+          "id": "c5f470af0e5a43f38a033eeaa9dd5f6d",
           "name": "Badge",
           "transform": {
             "x": 80.0,
@@ -492,7 +514,7 @@
           }
         },
         {
-          "id": "47cde7c105ed40b5a61d1148524084e9",
+          "id": "8266d32dfc1a4ec5ad2cd5da8063ce38",
           "name": "Title",
           "transform": {
             "x": 80.0,
@@ -535,7 +557,7 @@
           }
         },
         {
-          "id": "f4f95db5668b4b808c3c2b01cd311128",
+          "id": "ebf0abfa505b4749a665d261b1238a77",
           "name": "Photo card",
           "transform": {
             "x": 130.0,
@@ -553,7 +575,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.04,
+                "to": 1.055
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "shape",
             "shape": "rectangle",
@@ -573,7 +607,7 @@
           }
         },
         {
-          "id": "29a9ec8e03224c0d9859a7903e46447a",
+          "id": "b9cd1c37dbae4e2b989024aa01e1ccf4",
           "name": "Photo",
           "transform": {
             "x": 150.0,
@@ -591,7 +625,19 @@
           "timing": {
             "startMs": 0
           },
-          "animations": [],
+          "animations": [
+            {
+              "kind": {
+                "type": "zoom",
+                "from": 1.04,
+                "to": 1.055
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 1500,
+              "easing": "linear"
+            }
+          ],
           "content": {
             "type": "image",
             "binding": "image",
@@ -606,11 +652,11 @@
           }
         },
         {
-          "id": "edeb427451244a609766a9180dc1981d",
+          "id": "a9d2065831a44b5f8f9b1811f0756c39",
           "name": "Word",
           "transform": {
             "x": 80.0,
-            "y": 1307.0,
+            "y": 1325.0,
             "width": 920.0,
             "height": 140.0,
             "rotation": 0.0,
@@ -667,11 +713,11 @@
           }
         },
         {
-          "id": "7b91c2e86dfc49a9a37272291ed7f806",
+          "id": "76996d98001446e1883b41978d0cefe0",
           "name": "Pronunciation",
           "transform": {
             "x": 270.0,
-            "y": 1513.0,
+            "y": 1495.0,
             "width": 540.0,
             "height": 110.0,
             "rotation": 0.0,
@@ -728,7 +774,7 @@
           }
         },
         {
-          "id": "4e11278c54774135a6b1956d9c6df1dd",
+          "id": "29d9f22466bb4404aee3c6285dcbc60d",
           "name": "Flag",
           "transform": {
             "x": 300.0,
@@ -768,7 +814,7 @@
           }
         },
         {
-          "id": "db5f36a9c695460585b2ac6cf4edc09c",
+          "id": "9f46daabae474436b1448e5bfc44a75b",
           "name": "Progress",
           "transform": {
             "x": 806.0,
@@ -821,7 +867,7 @@
       ],
       "audio": [
         {
-          "id": "a909cbf12de342758f1d79f8ab611ef4",
+          "id": "7de44306191547a2ba82e8b7184f37ae",
           "name": "Answer reveal",
           "source": {
             "scope": "builtin",
@@ -848,7 +894,7 @@
   ],
   "outro": [
     {
-      "id": "08727ac28a334475b35a6d09b7ececae",
+      "id": "2692e12843a84c9db704653991710ae8",
       "name": "Complete",
       "durationMs": 3000,
       "background": {
@@ -859,7 +905,7 @@
       },
       "elements": [
         {
-          "id": "a7ace22476134f7b929c6b894db27574",
+          "id": "970e759bdf464a6185146b88e8323195",
           "name": "Headline",
           "transform": {
             "x": 90.0,
@@ -912,7 +958,7 @@
           }
         },
         {
-          "id": "0f90c0ab850647b6b9104ad07f3f31df",
+          "id": "b35ec9c2f43f4ca6a44889ded43623c4",
           "name": "Call to action",
           "transform": {
             "x": 150.0,
@@ -941,6 +987,17 @@
               "delayMs": 350,
               "durationMs": 400,
               "easing": "easeOut"
+            },
+            {
+              "kind": {
+                "type": "pulse",
+                "amount": 0.05,
+                "periodMs": 1000
+              },
+              "anchor": "start",
+              "delayMs": 0,
+              "durationMs": 3000,
+              "easing": "linear"
             }
           ],
           "content": {
@@ -977,7 +1034,7 @@
       ],
       "audio": [
         {
-          "id": "b488fb04bfce46d4b08cab7a1339ac54",
+          "id": "a02ec0fa44aa44b7afb0299b6770d396",
           "name": "Transition",
           "source": {
             "scope": "builtin",
@@ -985,7 +1042,7 @@
           },
           "startMs": 0,
           "trimStartMs": 0,
-          "volume": 1.0,
+          "volume": 0.7,
           "fadeInMs": 0,
           "fadeOutMs": 0,
           "loop": false,

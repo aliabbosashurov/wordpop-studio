@@ -28,8 +28,8 @@ pub fn quick_answer(mut template: Template) -> Template {
 
 /// Offsets inside the answer block (the word box is 140 px tall). Letters like p, y and g hang
 /// below the box's baseline, so the underline and the pronunciation start well below the glyphs.
-const UNDERLINE_DY: f32 = 176.0;
-const PRONUNCIATION_DY: f32 = 206.0;
+const UNDERLINE_DY: f32 = 148.0;
+const PRONUNCIATION_DY: f32 = 170.0;
 const ANSWER_BLOCK_H: f32 = PRONUNCIATION_DY + 110.0;
 
 /// The answer takes the countdown's place instead of replacing the whole
@@ -112,7 +112,17 @@ fn hud_for(id: &str) -> Hud {
         NEON_NIGHT => (flag, 38.0, ring(0x22D3EE, 5.0), pill, 0x7C3AED, 0xFFFFFF, FontSpec::new("Poppins", 700), 38.0),
         BOLD_POSTER => (rect(300.0, 205.0, 76.0, 76.0), 14.0, ring(0x141414, 6.0), pill, 0x141414, 0xFFD60A, FontSpec::new("Poppins", 800), 14.0),
         SUNSET_GLOW => (flag, 38.0, ring(0xFFFFFF, 6.0), pill, 0xFFFFFF, 0x6A2BD9, FontSpec::new("Poppins", 700), 38.0),
-        BLUEPRINT => (flag, 12.0, ring(0x7DD3FC, 4.0), pill, 0x7DD3FC, 0x0A2A4F, FontSpec::new("Inter", 700), 12.0),
+        PIXEL_QUEST => (flag, 0.0, ring(0xFFD23F, 6.0), pill, 0xFFD23F, 0x0B0720, FontSpec::new("Press Start 2P", 400), 0.0),
+        PAPER_CUT => (flag, 38.0, ring(0xFFF3E0, 6.0), pill, 0x264653, 0xFFF3E0, FontSpec::new("Fredoka", 700), 38.0),
+        CUBISM => (flag, 0.0, ring(0x1B1713, 5.0), pill, 0x1B1713, 0xF6EEDA, FontSpec::new("Poppins", 800), 0.0),
+        DADA => (flag, 0.0, ring(0x141414, 5.0), pill, 0x141414, 0xFFFFFF, FontSpec::new("Inter", 800), 0.0),
+        FUTURISM => (flag, 0.0, ring(0xF2A900, 5.0), pill, 0xE63B2E, 0xF2E8D5, FontSpec::new("Poppins", 800), 0.0),
+        POP_ART => (flag, 0.0, ring(0x111111, 6.0), pill, 0x111111, 0xFFD60A, FontSpec::new("Poppins", 800), 0.0),
+        UKIYO_E => (flag, 8.0, ring(0x1D3B6E, 4.0), pill, 0x1D3B6E, 0xF7EEDA, FontSpec::new("Poppins", 700), 8.0),
+        ANIME => (flag, 38.0, ring(0xFFFFFF, 6.0), pill, 0xFF5FA8, 0xFFFFFF, FontSpec::new("Poppins", 800), 38.0),
+        ISOMETRIC => (flag, 14.0, ring(0x7A5AE0, 5.0), pill, 0x7A5AE0, 0xFFFFFF, FontSpec::new("Poppins", 800), 14.0),
+        CLAYMATION => (flag, 38.0, ring(0xFFD23F, 6.0), pill, 0xFFD23F, 0x4A2370, FontSpec::new("Fredoka", 700), 38.0),
+        COMIC_POP => (flag, 12.0, ring(0x111111, 6.0), pill, 0x111111, 0xFFE14D, FontSpec::new("Poppins", 800), 12.0),
         CINEMA => (flag, 38.0, ring(0xF2A93B, 5.0), pill, 0xF2A93B, 0x0B0907, FontSpec::new("Poppins", 700), 38.0),
         POLAROID => (flag, 38.0, ring(0xF4B942, 6.0), pill, 0xE4572E, 0xFFFFFF, FontSpec::new("Fredoka", 700), 38.0),
         SPLIT_SCREEN => (flag, 38.0, ring(0xFFFFFF, 6.0), pill, 0x0B1B3A, 0xFFC93C, FontSpec::new("Poppins", 800), 38.0),

@@ -193,7 +193,9 @@ export function setEntrance(t: Template, style: EntranceStyle, durationMs: numbe
       if (!isAnimatable(el)) continue;
       const timed = el.content.type === "timer" ? TIMER_START_MS : 0;
       const delay = i === 0 && el.name !== "Timer" ? 0 : timed || 100 + i * staggerMs;
-      el.animations = entranceAnimations(style, el.name === "Timer" ? 0 : delay, durationMs);
+      // Ambient motion (slow zoom, pulses, spin) belongs to the design, not to the entrance.
+      const ambient = el.animations.filter((a) => ["zoom", "pulse", "rotate"].includes(a.kind.type));
+      el.animations = [...entranceAnimations(style, el.name === "Timer" ? 0 : delay, durationMs), ...ambient];
       if (el.name !== "Photo card") i += 1;
     }
   }
@@ -320,7 +322,7 @@ export function setAnswerGap(t: Template, gap: number) {
   for (const el of elementsNamed(t, "Pronunciation", "Definition")) el.transform.y += delta;
 }
 
-export const DECORATION_NAMES = ["Accent circle", "Teal circle", "Confetti", "Underline", "Divider"];
+export const DECORATION_NAMES = ["Accent circle", "Teal circle", "Confetti", "Cloud", "Petal", "Underline", "Divider"];
 
 export function setVisible(t: Template, names: string[], visible: boolean) {
   for (const el of elementsNamed(t, ...names)) el.visible = visible;

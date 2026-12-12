@@ -1,15 +1,20 @@
-//! The built-in templates. Designs live in `classic`, `looks` and `crafted`; `passes` finishes each one.
+//! The built-in templates. Designs live in `classic`, `looks`, `crafted` and `art`; `passes` finishes each one.
 
 use wordpop_core::{Template, Theme};
 
+pub use super::art::*;
 pub use super::classic::*;
 pub use super::common::{
-    AURORA_GLASS, BLUEPRINT, BOLD_POSTER, CINEMA, CLEAN_EDUCATIONAL, MIDNIGHT_GOLD, MODERN_MINIMAL, NEON_NIGHT, PLAYFUL_VOCABULARY,
-    POLAROID, SPLIT_SCREEN, SUNSET_GLOW,
+    ANIME, AURORA_GLASS, BOLD_POSTER, CINEMA, CLAYMATION, CLEAN_EDUCATIONAL, COMIC_POP, CUBISM, DADA, FUTURISM, ISOMETRIC,
+    MIDNIGHT_GOLD, MODERN_MINIMAL, NEON_NIGHT, PAPER_CUT, PIXEL_QUEST, PLAYFUL_VOCABULARY, POLAROID, POP_ART, SPLIT_SCREEN,
+    SUNSET_GLOW, UKIYO_E,
 };
 pub use super::crafted::*;
 pub use super::looks::*;
+pub use super::motion::*;
 pub use super::passes::*;
+pub use super::styles_a::*;
+pub use super::styles_b::*;
 
 /// The theme new user templates start from.
 #[must_use]
@@ -20,12 +25,13 @@ pub fn default_theme() -> Theme {
 /// Every built-in template, each with the shared passes applied.
 #[must_use]
 pub fn all() -> Vec<Template> {
-    [clean_educational, modern_minimal, playful_vocabulary, neon_night, bold_poster, sunset_glow, midnight_gold, polaroid, split_screen, aurora_glass, blueprint, cinema]
+    [clean_educational, modern_minimal, playful_vocabulary, neon_night, bold_poster, sunset_glow, midnight_gold, polaroid, split_screen, aurora_glass, cinema, pixel_quest, paper_cut, comic_pop, cubism, dada, futurism, pop_art, ukiyo_e, anime, isometric, claymation]
         .into_iter()
         .map(|design| design())
         .map(hook_first)
         .map(quick_answer)
         .map(continuous_answer)
         .map(add_hud)
+        .map(add_motion)
         .collect()
 }
