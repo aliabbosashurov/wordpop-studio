@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aiPrompt, buildJob, fileNameFor, fitJob, formatFor, type JobSpec, imagePaths, parseSpec, sampleSpec } from "./jobSpec";
+import { aiPrompt, buildJob, fileNameFor, findSound, fitJob, formatFor, type JobSpec, imagePaths, parseSpec, sampleSpec, soundRef } from "./jobSpec";
+import type { AssetEntry } from "../types/generated/AssetEntry";
 import { formatOf, parseFormat } from "./format";
 import type { Template } from "../types/generated/Template";
 
@@ -105,7 +106,8 @@ describe("jobSpec", () => {
 
   it("names the files", () => {
     const one = { videos: [{ name: "A", entries: [{ word: "x" }] }] } as JobSpec;
-    expect(fileNameFor(one, one.videos[0]!, 0)).toBe("A");
+    expect(fileNameFor(one, one.videos[0]!, 0)).toBeUndefined(); // the app numbers it: video-001, …
+    expect(fileNameFor(one, one.videos[0]!, 0, "{name}")).toBe("A");
     const many = { fileName: "Quiz", videos: [{ name: "A", entries: [] }, { name: "B", entries: [] }] } as JobSpec;
     expect(fileNameFor(many, many.videos[1]!, 1)).toBe("Quiz 2");
     expect(fileNameFor({ ...many, fileName: "{n} - {name}" }, many.videos[1]!, 1)).toBe("2 - B");
@@ -116,5 +118,59 @@ describe("jobSpec", () => {
     expect(prompt).toContain('"videos"');
     expect(prompt).toContain('"format"');
     expect(prompt).toContain("16x9");
+  });
+});
+
+const sound = (fileName: string, scope: "builtin" | "library" = "builtin", kind = "sound"): AssetEntry =>
+  ({ id: `${scope}:${fileName}`, kind, category: "transitions", scope, path: `sounds/transitions/${fileName}`, fileName, displayName: fileName.replace(/\.\w+$/, ""), hash: "h", status: { type: "ok" } }) as unknown as AssetEntry;
+const assets = [sound("whoosh-1.wav"), sound("whoosh.wav"), sound("whoosh-1.wav", "library"), sound("calm.mp3", "builtin", "music")];
+
+describe("sounds by name", () => {
+  it("finds a sound by file name, ignoring case and the extension, and prefers the user's library", () => {
+    expect(findSound(assets, "whoosh.wav")?.path).toBe("sounds/transitions/whoosh.wav");
+    expect(findSound(assets, "WHOOSH-1")?.scope).toBe("library");
+    expect(findSound(assets, "calm.mp3")?.kind).toBe("music");
+    expect(findSound(assets, "nope.wav")).toBeUndefined();
+  });
+
+  it("tells keep, silence and a file apart", () => {
+    expect(soundRef(assets, undefined)).toBeUndefined();
+    expect(soundRef(assets, "")).toBeUndefined();
+    expect(soundRef(assets, "none")).toBeNull();
+    expect(soundRef(assets, "/Users/me/pop.wav")).toEqual({ scope: "absolute", path: "/Users/me/pop.wav" });
+    expect(soundRef(assets, "whoosh.wav")?.scope).toBe("builtin");
+  });
+
+  it("rejects unknown names and suggests close ones", () => {
+    const e = parseSpec(JSON.stringify({ revealSound: "whoosh-9.wav", videos: [{ name: "a", entries: [{ word: "x" }] }] }), templates, assets).errors;
+    expect(e).toHaveLength(1);
+    expect(e[0]).toContain("revealSound");
+    const near = parseSpec(JSON.stringify({ closingSound: "whoosh-1", videos: [{ name: "a", entries: [{ word: "x" }] }] }), templates, assets);
+    expect(near.errors).toEqual([]);
+  });
+
+  it("puts the chosen sounds on the design and leaves the rest alone", () => {
+    const raw = { revealSound: "whoosh.wav", closingSound: "none", videos: [{ name: "v", entries: [{ word: "x" }] }] };
+    const { spec } = parseSpec(JSON.stringify(raw), templates, assets);
+    const base = structuredClone(templates[0]!);
+    base.item[1]!.elements.push(text("Word", "x") as never);
+    const t = buildJob(spec!, spec!.videos[0]!, templates, base, assets).template;
+    const reveal = t.item.flatMap((s) => s.audio).find((c) => c.name === "Answer reveal");
+    expect(reveal?.source.path).toBe("sounds/transitions/whoosh.wav");
+    expect(t.outro.flatMap((s) => s.audio)).toEqual([]);
+    expect(t.music).toEqual([]);
+  });
+
+  it("keeps the design's own flag, countdown and answer length when the spec leaves them out", () => {
+    const { spec } = parseSpec(JSON.stringify({ videos: [{ name: "v", entries: [{ word: "x" }] }] }), templates, assets);
+    const base = structuredClone(templates[0]!);
+    const t = buildJob(spec!, spec!.videos[0]!, templates, base, assets).template;
+    expect(t.item[1]!.durationMs).toBe(1500);
+    expect(JSON.stringify(t)).toContain("flags/us.png");
+    expect(fileNameFor(spec!, spec!.videos[0]!, 0, "Quiz {n}")).toBe("Quiz 1");
+  });
+
+  it("lists the available sound names in the AI instructions", () => {
+    expect(aiPrompt(sampleSpec(templates[0]!, [{ word: "x" }]), assets)).toContain("whoosh-1.wav");
   });
 });

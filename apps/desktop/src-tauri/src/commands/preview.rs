@@ -5,7 +5,7 @@ use serde::Deserialize;
 use tauri::ipc::Response;
 use ts_rs::TS;
 use wordpop_animation::EvalMode;
-use wordpop_core::{AssetRoots, Canvas, Scene};
+use wordpop_core::{Canvas, Scene};
 use wordpop_graphics::{RenderOptions, Renderer};
 
 use super::Shared;
@@ -36,21 +36,12 @@ pub struct PreviewRequest {
 pub async fn render_preview(state: Shared<'_>, request: PreviewRequest) -> CommandResult<Response> {
     let state = Arc::clone(&state);
     let bytes = tauri::async_runtime::spawn_blocking(move || -> CommandResult<Vec<u8>> {
-        let resolver = Arc::new(AssetRoots {
-            builtin: Some(state.paths.builtin_assets.clone()),
-            library: Some(state.library_dir()),
-            project: request.project_dir.map(PathBuf::from),
-        });
-        let mut renderer = state.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        renderer.set_resolver(resolver);
+        let mut renderer = state.lock_renderer();
+        renderer.set_resolver(state.asset_roots(request.project_dir.map(PathBuf::from)));
         let mode = if request.settled { EvalMode::Settled } else { EvalMode::Timeline };
         let opts = RenderOptions::preview(request.scale.clamp(0.1, 1.0), mode);
         let frame = render(&mut renderer, &request.canvas, request.previous.as_ref(), &request.scene, request.time_ms, opts)?;
-        let mut out = Vec::with_capacity(8 + frame.rgba().len());
-        out.extend_from_slice(&frame.width().to_le_bytes());
-        out.extend_from_slice(&frame.height().to_le_bytes());
-        out.extend_from_slice(frame.rgba());
-        Ok(out)
+        Ok(super::pack_frame(&frame))
     })
     .await
     .map_err(|e| e.to_string())??;
@@ -136,25 +127,19 @@ pub async fn render_template_frame(
 /// Same timeline lookup and renderer as export. Response layout as in [`render_preview`].
 fn video_frame(state: &crate::state::AppState, video: &crate::state::PreviewVideo, request: &TimelinePreviewRequest) -> CommandResult<Vec<u8>> {
     let (project, timeline) = (&video.project, &video.timeline);
-    let resolver = Arc::new(AssetRoots { builtin: Some(state.paths.builtin_assets.clone()), library: Some(state.library_dir()), project: None });
     let last = timeline.total_frames.saturating_sub(1);
     let frame_no = (request.time_ms.max(0.0) / project.canvas.fps.frame_to_ms(1)).floor().min(f64::from(last)) as u32;
     let span = timeline.locate(frame_no).ok_or("frame outside timeline")?;
     let idx = span.scene_index as usize;
     let scene_ms = timeline.fps.frame_to_ms(frame_no - span.start_frame);
     let previous = idx.checked_sub(1).map(|i| &project.scenes[i]);
-    let mut renderer = state.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-    renderer.set_resolver(resolver);
+    let mut renderer = state.renderer();
     let mut opts = RenderOptions::preview(request.scale.clamp(0.1, 1.0), EvalMode::Timeline);
     if !request.fast {
         opts.quality = wordpop_graphics::Quality::Final;
     }
     let frame = render(&mut renderer, &project.canvas, previous, &project.scenes[idx], scene_ms, opts)?;
-    let mut out = Vec::with_capacity(8 + frame.rgba().len());
-    out.extend_from_slice(&frame.width().to_le_bytes());
-    out.extend_from_slice(&frame.height().to_le_bytes());
-    out.extend_from_slice(frame.rgba());
-    Ok(out)
+    Ok(super::pack_frame(&frame))
 }
 
 #[derive(Debug, Clone, Deserialize, TS)]
@@ -177,11 +162,11 @@ pub async fn render_preview_audio(state: Shared<'_>, request: AudioPreviewReques
         let rows = crate::services::cutout::prepare_rows(&state.paths, &settings, &request.rows, None);
         let project = super::templates::build_project(&request.template, "Preview", &rows, None);
         let tools = crate::state::read(&state.tools).clone().ok_or("FFmpeg was not found, so the sound preview is unavailable.")?;
-        let resolver = AssetRoots { builtin: Some(state.paths.builtin_assets.clone()), library: Some(state.library_dir()), project: None };
+        let resolver = state.asset_roots(None);
         let timeline = wordpop_core::Timeline::build(&project.scenes, project.canvas.fps);
         let scene_refs: Vec<&Scene> = project.scenes.iter().collect();
         let mut probe = wordpop_rendering::audio_plan::ProbeCache::new(tools.ffprobe.clone());
-        let clips = wordpop_rendering::audio_plan::plan_audio(&scene_refs, &timeline, &project.music, &resolver, &mut probe);
+        let clips = wordpop_rendering::audio_plan::plan_audio(&scene_refs, &timeline, &project.music, resolver.as_ref(), &mut probe);
         if clips.is_empty() {
             return Ok(None);
         }

@@ -369,7 +369,7 @@ pub fn claymation() -> Template {
     dial.font_scale = 0.48;
     let boxed = |el: wordpop_core::Element, hex: u32| with_panel_stroke(el, wordpop_core::Stroke { color: c(hex), width: 6.0 });
 
-    build(Art {
+    let mut template = build(Art {
         id: CLAYMATION,
         name: "Claymation",
         description: "Stop-motion modelling clay: a teal backdrop, a chunky clay frame with beads, googly-eyed blobs and a clay worm.",
@@ -386,5 +386,7 @@ pub fn claymation() -> Template {
         pron: boxed(panel_text("Pronunciation", "{{pronunciation}}", style(&body, 54.0, white), pron_box(), Fill::solid(pink), 50.0, 16.0), 0xD94F80),
         headline: text("Headline", "How many did you get right?", lettering(90.0), headline_box()),
         cta: boxed(panel_text("Call to action", "Follow for a new word every day", style(&heading, 38.0, plum), cta_box(), Fill::solid(yellow), 65.0, 24.0), 0xE0A800),
-    })
+    });
+    template.thumbnail = Some(super::thumbnails::claymation());
+    template
 }

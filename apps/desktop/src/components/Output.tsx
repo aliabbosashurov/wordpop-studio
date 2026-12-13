@@ -3,10 +3,11 @@ import { useState } from "react";
 import { api, pickFolder } from "../lib/ipc";
 import { useStudio } from "../store";
 import { Field, Text } from "./controls";
+import { Checklist, useChecks } from "./Checks";
 import { Modal } from "./Templates";
 
 /** Folder and file name pickers, shared by the export, JSON and CSV dialogs. */
-export function OutputFields({ dir, name, onDir, onName, namePlaceholder, hint }: { dir: string; name: string; onDir: (d: string) => void; onName: (n: string) => void; namePlaceholder: string; hint?: string }) {
+export function OutputFields({ dir, name, onDir, onName, namePlaceholder, hint }: { dir: string; name: string; onDir: (d: string) => void; onName: (n: string) => void; namePlaceholder: string; hint?: string; }) {
   const choose = async () => {
     const f = await pickFolder();
     if (f) onDir(f);
@@ -21,7 +22,7 @@ export function OutputFields({ dir, name, onDir, onName, namePlaceholder, hint }
           </button>
         </div>
       </Field>
-      <Field label="File name" hint={hint ?? "Without .mp4. An existing file is never overwritten; a number is added instead."}>
+      <Field label="File name" hint={hint ?? "Without .mp4. Left empty, videos are numbered video-001, video-002… An existing file is never overwritten."}>
         <Text value={name} placeholder={namePlaceholder} onChange={onName} />
       </Field>
     </div>
@@ -32,6 +33,7 @@ export function OutputFields({ dir, name, onDir, onName, namePlaceholder, hint }
 export function ExportDialog() {
   const { template, rows, output, setOutput, setModal, notify } = useStudio();
   const [busy, setBusy] = useState(false);
+  const checks = useChecks(() => api.checkExport(template!, rows, undefined, output.dir || undefined), [template, rows, output.dir]);
   const run = async () => {
     if (!template) return;
     setBusy(true);
@@ -45,12 +47,12 @@ export function ExportDialog() {
       setBusy(false);
     }
   };
-  const first = rows[0]?.word?.trim();
   return (
     <Modal title="Export Video" onClose={() => setModal(null)}>
-      <OutputFields dir={output.dir} name={output.name} onDir={(dir) => void setOutput({ dir })} onName={(name) => void setOutput({ name })} namePlaceholder={first ? `${first}${rows.length > 1 ? ` +${rows.length - 1}` : ""} (automatic)` : "Automatic"} />
+      <OutputFields dir={output.dir} name={output.name} onDir={(dir) => void setOutput({ dir })} onName={(name) => void setOutput({ name })} namePlaceholder="Automatic: video-001, video-002…" />
+      <div className="mt-5"><Checklist issues={checks.issues} checking={checks.checking} failed={checks.failed} /></div>
       <div className="mt-6 flex justify-end">
-        <button className="btn btn-primary" disabled={busy} onClick={run}>
+        <button className="btn btn-primary" disabled={busy || checks.blocked} title={checks.blocked ? "Fix the errors above first" : undefined} onClick={run}>
           <Download size={16} />{busy ? "Starting…" : "Export"}
         </button>
       </div>

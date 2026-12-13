@@ -15,6 +15,8 @@ pub struct TextLayout {
     pub path: Option<Path>,
     /// Font size actually used (after auto-fit).
     pub font_size: f32,
+    /// Width of the widest line of the shaped text, in box-local pixels.
+    pub width: f32,
     /// Whether the text still overflows at the smallest permitted size.
     pub overflow: bool,
     /// Whether the requested family was found.
@@ -213,6 +215,7 @@ pub fn layout_text(
     }
 
     let overflow = !fits(&shaped, area_w, area_h);
+    let width = shaped.width;
     let dy = match style.vertical_align {
         VerticalAlign::Top => 0.0,
         VerticalAlign::Middle => (area_h - shaped.height) / 2.0,
@@ -220,7 +223,7 @@ pub fn layout_text(
     };
     let path = shaped.path.and_then(|p| p.transform(Transform::from_translate(0.0, dy)));
     let bitmaps = shaped.bitmaps.into_iter().map(|b| GlyphBitmap { y: b.y + dy, ..b }).collect();
-    TextLayout { path, font_size: size, overflow, family_found, bitmaps }
+    TextLayout { path, font_size: size, width, overflow, family_found, bitmaps }
 }
 
 

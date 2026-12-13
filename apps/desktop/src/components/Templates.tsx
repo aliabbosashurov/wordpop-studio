@@ -1,13 +1,16 @@
-import { Copy, Download, FolderInput, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Copy, Download, FolderInput, ImageIcon, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { settledTime } from "../lib/design";
 import { FORMATS } from "../lib/format";
 import { api, pickFile, renderTemplateFrame } from "../lib/ipc";
 import { save } from "@tauri-apps/plugin-dialog";
+import { hasThumbnail } from "../lib/thumbnail";
 import { DEFAULT_ROW, useStudio } from "../store";
 import type { Template } from "../types/generated/Template";
+import { Segmented } from "./controls";
+import { ThumbnailCanvas, useThumbnailArgs } from "./ThumbnailCanvas";
 
-export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
+export function Modal({ title, onClose, children, wide, large, bare }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean; large?: boolean; /** No padding and no scrolling of its own: the content lays itself out (Settings). */ bare?: boolean }) {
   const titleId = useId();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -32,12 +35,12 @@ export function Modal({ title, onClose, children, wide }: { title: string; onClo
   };
   return (
     <div className="fixed inset-0 z-40 grid place-items-center bg-black/60" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={trap} className={`rise flex max-h-[86vh] flex-col rounded-2xl bg-ink-850 shadow-float ring-1 ring-line ${wide ? "w-[880px]" : "w-[440px]"}`}>
+      <div ref={box} role="dialog" aria-modal="true" aria-labelledby={titleId} onKeyDown={trap} className={`rise flex max-h-[86vh] flex-col rounded-2xl bg-ink-850 shadow-float ring-1 ring-line ${large ? "h-[min(760px,88vh)] w-[min(1080px,94vw)]" : wide ? "w-[880px]" : "w-[440px]"}`}>
         <header className="flex items-center justify-between border-b border-line px-6 py-4">
           <h2 id={titleId} className="text-[16px] font-medium">{title}</h2>
           <button className="btn btn-ghost !px-2" onClick={onClose} aria-label="Close" title="Close (Esc)"><X size={16} /></button>
         </header>
-        <div className="modal-body min-h-0 flex-1 overflow-y-auto p-6">{children}</div>
+        <div className={`modal-body min-h-0 flex-1 ${bare ? "flex overflow-hidden" : "overflow-y-auto p-6"}`}>{children}</div>
       </div>
     </div>
   );
@@ -63,8 +66,15 @@ function Thumb({ template }: { template: Template }) {
   return <canvas ref={ref} className="h-full w-full object-cover" />;
 }
 
+/** How a template's thumbnail looks with the current video's photos, or a note that it has none yet. */
+function ThumbPreview({ template }: { template: Template }) {
+  const args = useThumbnailArgs(template);
+  if (!args) return <span className="grid h-full w-full place-items-center bg-ink-850 px-3 text-center text-[12px] text-ink-400">No thumbnail style yet</span>;
+  return <ThumbnailCanvas args={args} scale={0.3} placeholders={false} className="h-full w-full object-cover" />;
+}
+
 export function TemplateGallery() {
-  const { templates, sourceId, openTemplate, setModal, refreshTemplates, notify, format } = useStudio();
+  const { templates, sourceId, openTemplate, setModal, refreshTemplates, notify, format, galleryThumbs, setGalleryThumbs, rows } = useStudio();
   // The gallery shows every design the way it will look in the chosen format.
   const info = FORMATS[format ?? "vertical"];
   const [shown, setShown] = useState<Template[]>(templates);
@@ -77,6 +87,9 @@ export function TemplateGallery() {
     };
   }, [templates, format, info.width, info.height]);
   const ratio = `${info.width} / ${info.height}`;
+  const withThumbs = templates.filter(hasThumbnail).length;
+  // In the thumbnail view the designs that have one come first.
+  const listed = galleryThumbs ? [...templates].sort((a, b) => Number(hasThumbnail(b)) - Number(hasThumbnail(a))) : templates;
   const run = async (fn: () => Promise<unknown>, ok?: string) => {
     try {
       await fn();
@@ -100,13 +113,27 @@ export function TemplateGallery() {
   };
   return (
     <Modal wide title="Choose a Template" onClose={() => setModal(null)}>
-      <p className="mb-5 text-ink-400">Pick a design to start from. Built-in templates are never overwritten; your edits save as your own copy.</p>
+      <div className="mb-5 flex items-start justify-between gap-6">
+        <p className="text-ink-400">
+          {galleryThumbs
+            ? `${withThumbs} of ${templates.length} templates have a thumbnail style so far. ${rows.some((r) => r.image) ? "Shown with your photos." : "Add photos to your questions to see them here."}`
+            : "Pick a design to start from. Built-in templates are never overwritten; your edits save as your own copy."}
+        </p>
+        <div className="w-[220px] shrink-0">
+          <Segmented label="Show" value={galleryThumbs ? "thumbnail" : "video"} onChange={(v) => setGalleryThumbs(v === "thumbnail")} options={[{ value: "video", label: "Video" }, { value: "thumbnail", label: "Thumbnail" }]} />
+        </div>
+      </div>
       <div className={`grid gap-5 ${format === "horizontal" ? "grid-cols-3" : "grid-cols-4"}`}>
-        {templates.map((t) => (
+        {listed.map((t) => (
           <div key={t.id} className="group">
             <button onClick={() => openTemplate(t)} className={`relative block w-full overflow-hidden rounded-xl bg-ink-900 ring-1 transition-shadow hover:ring-2 hover:ring-line-strong ${sourceId === t.id ? "ring-2 ring-brand-500" : "ring-line"}`} style={{ aspectRatio: ratio }}>
-              <Thumb template={shown.find((x) => x.id === t.id) ?? t} />
+              {galleryThumbs ? <ThumbPreview template={t} /> : <Thumb template={shown.find((x) => x.id === t.id) ?? t} />}
               {t.builtin && <span className="absolute left-2 top-2 rounded-md bg-black/60 px-2 py-0.5 text-[12px] text-white">Built-in</span>}
+              {!galleryThumbs && hasThumbnail(t) && (
+                <span className="absolute bottom-2 left-2 flex items-center gap-1 rounded-md bg-black/60 px-2 py-0.5 text-[12px] text-white" title="This template can make a matching thumbnail">
+                  <ImageIcon size={12} />Thumbnail
+                </span>
+              )}
             </button>
             <div className="mt-2 flex items-start justify-between gap-1">
               <div className="min-w-0">

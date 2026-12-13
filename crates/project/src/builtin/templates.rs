@@ -33,5 +33,16 @@ pub fn all() -> Vec<Template> {
         .map(continuous_answer)
         .map(add_hud)
         .map(add_motion)
+        .map(link_thumbnail)
         .collect()
+}
+
+/// Remembers the look of the finished video (font, colours, background) in the template's thumbnail design, so a
+/// thumbnail can later follow the changes the user makes to it.
+fn link_thumbnail(mut template: Template) -> Template {
+    let link = wordpop_core::ThumbnailLink::of(&template);
+    if let Some(design) = template.thumbnail.as_mut() {
+        design.link = link;
+    }
+    template
 }

@@ -1,7 +1,7 @@
 {
   "name": "wordpop-studio",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "WordPop Studio — offline macOS studio for educational vocabulary videos",
   "packageManager": "pnpm@12.28.0",
   "scripts": {

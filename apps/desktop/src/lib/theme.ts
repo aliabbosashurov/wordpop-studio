@@ -36,6 +36,3 @@ export function applyMode(mode: Mode) {
     /* storage unavailable: the choice just won't persist */
   }
 }
-
-export const nextMode = (m: Mode): Mode => (m === "auto" ? "light" : m === "light" ? "dark" : "auto");
-export const modeLabel = (m: Mode) => (m === "auto" ? "Appearance: Automatic (follows macOS)" : m === "light" ? "Appearance: Light" : "Appearance: Dark");

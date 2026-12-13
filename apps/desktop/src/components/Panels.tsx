@@ -7,6 +7,7 @@ import { useStudio } from "../store";
 import type { AssetEntry } from "../types/generated/AssetEntry";
 import type { TimerPreset } from "../types/generated/TimerPreset";
 import { AudioSection } from "./AudioPanel";
+import { Suggestions } from "./Suggestions";
 import { Advanced, ColorField, Field, FileButton, Section, Segmented, Select, Slider, Text, Toggle } from "./controls";
 
 const WEIGHTS = [400, 500, 600, 700, 800].map((w) => ({ value: w, label: { 400: "Regular", 500: "Medium", 600: "Semibold", 700: "Bold", 800: "Extra Bold" }[w]! }));
@@ -53,6 +54,7 @@ function TitleSection() {
       <Field label="Question text">
         <Text value={x.content} multiline onChange={(v) => edit((d) => D.eachText(d, ["Title"], (e) => (e.content = v)))} />
       </Field>
+      <Suggestions kind="videoTitles" onPick={(v) => edit((d) => D.eachText(d, ["Title"], (e) => (e.content = v)))} />
       <Field label="Font">
         <Select value={x.style.font.family} options={fonts.map((f) => ({ value: f, label: f }))} onChange={(v) => set((e) => (e.style.font.family = v))} />
       </Field>

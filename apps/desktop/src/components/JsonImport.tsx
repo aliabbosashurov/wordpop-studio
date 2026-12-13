@@ -1,15 +1,55 @@
 import { ClipboardCopy, Eye, FileImage, RotateCcw, Video } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import * as D from "../lib/design";
 import { baseName, IMAGE_EXT } from "../lib/files";
 import { api, pickFile } from "../lib/ipc";
+import type { CheckIssue } from "../types/generated/CheckIssue";
 import { FORMAT_LIST, FORMATS, formatOf, parseFormat } from "../lib/format";
-import { aiPrompt, buildJob, fileNameFor, findTemplate, fitJob, imagePaths, parseSpec, sampleSpec, type ImageFit, type JobSpec } from "../lib/jobSpec";
+import { aiPrompt, buildJob, fileNameFor, findTemplate, fitJob, parseSpec, sampleSpec, type ImageFit, type JobSpec } from "../lib/jobSpec";
 import { useStudio } from "../store";
 import { Field, Segmented, Select, Slider, Toggle } from "./controls";
+import { Checklist, useChecks } from "./Checks";
 import { OutputFields } from "./Output";
 import { Modal } from "./Templates";
 
+
+const SOUND_PICKERS = [
+  { field: "music", label: "Background music", kind: "music" },
+  { field: "tickSound", label: "Countdown tick", kind: "sound" },
+  { field: "timeUpSound", label: "Time's up", kind: "sound" },
+  { field: "revealSound", label: "Answer reveal", kind: "sound" },
+  { field: "closingSound", label: "Closing screen sound", kind: "sound" },
+] as const;
+
+/** Chooses sounds by name. Empty keeps the template's own sound; "none" is silence. */
+function SoundFields({ spec, onChange }: { spec: JobSpec; onChange: (field: (typeof SOUND_PICKERS)[number]["field"], value: string) => void }) {
+  const assets = useStudio((s) => s.assets);
+  const ok = assets.filter((a) => a.status.type === "ok");
+  return (
+    <>
+      {SOUND_PICKERS.map(({ field, label, kind }) => {
+        const list = ok.filter((a) => a.kind === kind);
+        const groups = [...new Set(list.map((a) => a.category))].map((c) => ({ c, items: list.filter((a) => a.category === c) }));
+        const value = spec[field] ?? "";
+        const known = value === "" || value === "none" || list.some((a) => a.fileName === value);
+        return (
+          <Field key={field} label={label}>
+            <select className="field appearance-none" value={value} onChange={(e) => onChange(field, e.target.value)}>
+              <option value="">Template's own</option>
+              <option value="none">None</option>
+              {!known && <option value={value}>{value}</option>}
+              {groups.map((g) => (
+                <optgroup key={g.c} label={(g.c || "other").replace(/-/g, " ")}>
+                  {g.items.map((a) => <option key={a.id} value={a.fileName}>{a.fileName}</option>)}
+                </optgroup>
+              ))}
+            </select>
+          </Field>
+        );
+      })}
+    </>
+  );
+}
 
 /**
  * "From JSON": paste a description of one or many videos (for example written
@@ -17,23 +57,33 @@ import { Modal } from "./Templates";
  * right, then preview the first video or create all of them.
  */
 export function JsonDialog() {
-  const { template, rows, templates, setModal, loadJob, notify, output } = useStudio();
+  const { template, rows, templates, setModal, loadJob, notify, output, assets } = useStudio();
   const sample = useMemo(() => sampleSpec(template!, rows), [template, rows]);
   const [text, setText] = useState(() => JSON.stringify(sample, null, 2));
-  const [missing, setMissing] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
-  const parsed = useMemo(() => parseSpec(text, templates), [text, templates]);
+  const parsed = useMemo(() => parseSpec(text, templates, assets), [text, templates, assets]);
   const spec = parsed.spec;
 
-  // Warn about image paths that don't exist (an AI may invent paths).
-  useEffect(() => {
-    if (!spec) return setMissing([]);
-    const paths = imagePaths(spec);
-    const id = window.setTimeout(() => {
-      api.filesExist(paths).then((ok) => setMissing(paths.filter((_, i) => !ok[i]))).catch(() => setMissing([]));
-    }, 300);
-    return () => window.clearTimeout(id);
-  }, [spec]);
+  // Checks every video the way its own export dialog would: photos, long titles, the save folder. Several videos: each problem says which.
+  const checks = useChecks(
+    async () => {
+      const found: CheckIssue[] = [];
+      for (const [i, video] of spec!.videos.slice(0, 30).entries()) {
+        const job = await fitJob(buildJob(spec!, video, templates, template!, assets), api.fitTemplates);
+        const issues = await api.checkExport(job.template, job.rows, undefined, spec!.outputDir?.trim() || output.dir || undefined);
+        for (const issue of issues) {
+          if (issue.general) {
+            if (!found.some((f) => f.message === issue.message)) found.push(issue);
+          } else {
+            found.push({ ...issue, message: spec!.videos.length > 1 ? `“${video.name || `Video ${i + 1}`}”: ${issue.message}` : issue.message });
+          }
+        }
+      }
+      return found.sort((a, b) => Number(a.level === "warning") - Number(b.level === "warning"));
+    },
+    [spec, templates, template, assets, output.dir],
+    !!spec,
+  );
 
   /** Edits the JSON through the pickers: parse, change, write back formatted. */
   const mutate = (fn: (s: JobSpec) => void) => {
@@ -49,7 +99,7 @@ export function JsonDialog() {
   const preview = async () => {
     if (!spec) return;
     try {
-      const job = await fitJob(buildJob(spec, spec.videos[0]!, templates, template!), api.fitTemplates);
+      const job = await fitJob(buildJob(spec, spec.videos[0]!, templates, template!, assets), api.fitTemplates);
       loadJob(job.template, job.rows);
       notify(`Loaded “${spec.videos[0]!.name}” into the editor`);
     } catch (e) {
@@ -63,8 +113,8 @@ export function JsonDialog() {
     let queued = 0;
     for (const [i, video] of spec.videos.entries()) {
       try {
-        const job = await fitJob(buildJob(spec, video, templates, template!), api.fitTemplates);
-        await api.exportVideo(job.template, job.rows, fileNameFor(spec, video, i), spec.outputDir?.trim() || output.dir || undefined);
+        const job = await fitJob(buildJob(spec, video, templates, template!, assets), api.fitTemplates);
+        await api.exportVideo(job.template, job.rows, fileNameFor(spec, video, i, output.name), spec.outputDir?.trim() || output.dir || undefined);
         queued++;
       } catch (e) {
         notify(`“${video.name}”: ${String(e)}`, "error");
@@ -79,7 +129,7 @@ export function JsonDialog() {
 
   const copyPrompt = async () => {
     try {
-      await navigator.clipboard.writeText(aiPrompt(sample));
+      await navigator.clipboard.writeText(aiPrompt(sample, assets));
       notify("Copied. Paste it into your AI chat, then paste its reply here.");
     } catch {
       notify("Could not copy to the clipboard.", "error");
@@ -94,7 +144,7 @@ export function JsonDialog() {
   };
 
   return (
-    <Modal wide title="Create Videos from JSON" onClose={() => setModal(null)}>
+    <Modal large title="Create Videos from JSON" onClose={() => setModal(null)}>
       <p className="mb-4 text-ink-400">
         Paste JSON from your AI assistant or edit the sample. The pickers on the right set the template, language and photos.
       </p>
@@ -104,7 +154,7 @@ export function JsonDialog() {
             spellCheck={false}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="field h-[400px] resize-none font-mono text-[12px] leading-[1.55]"
+            className="field h-[min(52vh,520px)] resize-none font-mono text-[12px] leading-[1.55]"
             style={{ whiteSpace: "pre", overflow: "auto" }}
           />
           {parsed.errors.length > 0 ? (
@@ -119,13 +169,7 @@ export function JsonDialog() {
               {spec!.videos.length} video{spec!.videos.length > 1 ? "s" : ""}, {questions} question{questions > 1 ? "s" : ""}, template “{resolved?.name ?? template!.name}”
             </p>
           )}
-          {missing.length > 0 && (
-            <ul className="space-y-1 rounded-lg bg-ink-850 p-3 text-[12px] ring-1 ring-line">
-              {missing.map((m) => (
-                <li key={m} className="flex gap-2"><span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-amber-400" />Image not found: {m}</li>
-              ))}
-            </ul>
-          )}
+          {spec && <Checklist issues={checks.issues} checking={checks.checking} failed={checks.failed} />}
           <div className="flex gap-2">
             <button className="btn" onClick={() => setText(JSON.stringify(sample, null, 2))}>
               <RotateCcw size={16} />Reset to Sample
@@ -136,7 +180,7 @@ export function JsonDialog() {
           </div>
         </div>
 
-        <div className="max-h-[480px] space-y-4 overflow-y-auto pr-1">
+        <div className="max-h-[min(62vh,620px)] space-y-4 overflow-y-auto pr-1">
           {!spec ? (
             <p className="text-[13px] text-ink-400">Fix the JSON on the left to use the pickers.</p>
           ) : (
@@ -161,12 +205,13 @@ export function JsonDialog() {
               <Field label="Countdown">
                 <Slider value={spec.countdownSeconds ?? 3} min={1} max={15} unit="s" onChange={(v) => mutate((s) => (s.countdownSeconds = v))} />
               </Field>
+              <SoundFields spec={spec} onChange={(field, v) => mutate((s) => { if (v) s[field] = v; else delete s[field]; })} />
               <OutputFields
                 dir={spec.outputDir?.trim() || output.dir}
                 name={spec.fileName ?? ""}
                 onDir={(d) => mutate((s) => (s.outputDir = d))}
                 onName={(n) => mutate((s) => (s.fileName = n))}
-                namePlaceholder="{name}"
+                namePlaceholder="Automatic: video-001, video-002…"
                 hint="{name} is the video's name, {n} its number. With several videos a number is added if missing."
               />
               {spec.videos.map((video, vi) => (
@@ -193,7 +238,7 @@ export function JsonDialog() {
         <button className="btn" disabled={!spec} onClick={preview}>
           <Eye size={16} />Preview First Video
         </button>
-        <button className="btn btn-primary" disabled={!spec || busy} onClick={create}>
+        <button className="btn btn-primary" disabled={!spec || busy || checks.blocked} title={checks.blocked ? "Fix the errors in the checks first" : undefined} onClick={create}>
           <Video size={16} />{busy ? "Starting…" : `Create ${spec?.videos.length ?? 0} Video${(spec?.videos.length ?? 0) === 1 ? "" : "s"}`}
         </button>
       </div>
