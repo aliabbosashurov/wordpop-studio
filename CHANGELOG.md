@@ -3,6 +3,53 @@
 All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-13
+
+### Added
+- **Thumbnails.** **Create > Thumbnail** (`⌘T`, also in the File menu and the top bar) makes the cover image of a video from
+  the chosen template: 1920 × 1080 for a long video, 1080 × 1920 for Reels, Shorts and TikTok, following the video's shape. Type
+  one title and click the words that should stand out (they are laid out in up to three lines at the largest size that fits),
+  choose which questions' photos fill the cards, and save a JPEG kept under YouTube's 2 MB limit. A template carries an optional
+  thumbnail design (`Template.thumbnail`), so existing templates and files are unchanged. It is drawn by the video's own
+  renderer, so the preview and the saved file agree.
+- **Comic Pop**, **Modern Minimal** and **Claymation** have thumbnails: Comic Pop with pasted photo cards, comic lettering, a
+  burst and the countdown ring; Modern Minimal white with black type, a red highlight and cascading cards; Claymation with a
+  teal backdrop, chunky clay frames, a clay worm and googly-eyed blobs. The template gallery marks them and has a
+  **Video / Thumbnail** switch that shows each thumbnail with your photos.
+- **Thumbnail previews and checks.** The picture is shown at the sizes a viewer meets it at (phone feed, suggested sidebar,
+  small; for Reels the feed and the 3:4 profile grid), with optional overlays of what apps cover or crop (YouTube's duration
+  badge, Instagram's profile-grid crop). A checklist warns when the title sits under those areas, is too long to read, or
+  there are no photos.
+- **Match my video's look.** The thumbnail follows what you change on the video: the heading font, the title colour, the timer's
+  accent colour and the background. Each template remembers the look its thumbnail was made for (`thumbnail.link`) and only
+  what differs is applied. A switch in the dialog turns it off.
+- **Settings** (gear in the top bar, `⌘,`): a large dialog with a menu on the left: Appearance (moved here from the top bar),
+  Saving (the export folder), Thumbnail titles and Video titles. Each saved sentence is its own row with a delete button, Add
+  makes a new one, and pasting several lines into a row adds them all.
+- **Suggestions.** A lamp button with a shuffle button picks from your saved sentences: Thumbnail titles in the thumbnail
+  dialog, Video titles (the question text, such as "What is this called?") in the **Title** section of a video.
+- **Checks before exporting** in the export, spreadsheet and JSON dialogs: a question without a word or photo, a photo that
+  cannot be found, a repeated word, a title or word so long its letters shrink, low-contrast text, a save folder that cannot be
+  written to, FFmpeg missing, and sounds or fonts the video needs that are gone. Errors stop the export; warnings do not. The
+  JSON dialog checks every video and names the one a problem belongs to.
+- **From JSON** chooses sounds by name: `music`, `tickSound`, `timeUpSound`, `revealSound` and `closingSound` take a file name
+  such as `whoosh-1.wav` (not a path; `"none"` is silence), with a picker for each in the window and the names listed in the AI
+  instructions. A field the JSON leaves out keeps the open design's own value (flag, countdown, answer length, sounds), the
+  export folder comes from Settings and the file name from the export dialog.
+- Videos and thumbnails without a name of their own are numbered `video-001`, `video-002`, … and `thumbnail-001`, … in the save
+  folder: one more than the highest number already there (or still queued), so a number is never reused.
+- The app's icon sits beside the name in the top bar.
+
+### Changed
+- The Create dialogs (From JSON, Batch from CSV, Thumbnail) open at the same large size as Settings.
+- Lighter previews: the thumbnail design is no longer sent along with the video for previews, checks and exports, and the
+  thumbnail redraws without converting the whole template to JSON each time.
+- Internal cleanup: one place for the renderer and asset folders in the app's commands, one layout structure shared by the
+  thumbnail designs, and a few unused functions and comments removed.
+
+### Fixed
+- The side menu of Settings had a square corner at the bottom left of the rounded window.
+
 ## [0.4.0] - 2026-12-12
 
 ### Added

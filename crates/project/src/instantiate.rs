@@ -171,5 +171,6 @@ pub fn template_from_project(project: &Project, name: &str, base: Option<&Templa
         outro: outro.into_iter().map(clean).collect(),
         music: project.music.clone(),
         sample,
+        thumbnail: base.and_then(|t| t.thumbnail.clone()),
     }
 }

@@ -39,7 +39,7 @@ pub async fn import_assets(state: Shared<'_>, kind: AssetKind, category: String,
 /// Font family names available to the renderer.
 #[tauri::command]
 pub fn list_font_families(state: Shared) -> Vec<String> {
-    state.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner).fonts_mut().families()
+    state.lock_renderer().fonts_mut().families()
 }
 
 /// For each path, whether it is an existing file (used to validate pasted JSON).

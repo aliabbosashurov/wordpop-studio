@@ -3,6 +3,7 @@ import type { AudioClip } from "./AudioClip";
 import type { Canvas } from "./Canvas";
 import type { Scene } from "./Scene";
 import type { Theme } from "./Theme";
+import type { ThumbnailDesign } from "./ThumbnailDesign";
 
 export type Template = { formatVersion: number, id: string, name: string, description: string, 
 /**
@@ -12,4 +13,8 @@ builtin: boolean, canvas: Canvas, theme: Theme, intro: Array<Scene>, item: Array
 /**
  * Example values used for previews and for new single-item projects.
  */
-sample: { [key in string]: string }, };
+sample: { [key in string]: string }, 
+/**
+ * The cover image of videos made with this template. `None` until the design has one.
+ */
+thumbnail?: ThumbnailDesign, };

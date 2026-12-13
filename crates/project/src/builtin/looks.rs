@@ -100,6 +100,7 @@ fn build_look(l: Look) -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 

@@ -13,12 +13,9 @@ use wordpop_core::{
 
 use super::common::*;
 use super::kit::*;
+use super::styles::slab as block;
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
-
-fn block(name: &str, x: f32, y: f32, w: f32, h: f32, color: Color) -> Element {
-    shape(name, ShapeKind::Rectangle, rect(x, y, w, h), Some(Fill::solid(color)), None, 0.0)
-}
 
 /// Draws a small picture from rows of characters; each character maps to a colour, `.` is empty.
 /// Runs of one colour become one rectangle.
@@ -144,11 +141,11 @@ pub fn pixel_quest() -> Template {
             scene.elements.push(block("Photo tape", x, y, 24.0, 24.0, gold));
         }
         for el in &mut scene.elements[before..] {
-            el.animations.push(grow.clone());
+            el.animations.push(grow);
         }
     };
     frame(&mut question);
-    question.elements.push(image_slot("Photo", rect(168.0, 496.0, 720.0, 720.0), 0.0, None).with_animation(grow.clone()));
+    question.elements.push(image_slot("Photo", rect(168.0, 496.0, 720.0, 720.0), 0.0, None).with_animation(grow));
     let mut ring = timer_style(lime, Color::hex(0x2E2060), Color::WHITE, &heading);
     ring.background = Some(Fill::solid(ink));
     ring.thickness = 34.0;
@@ -194,6 +191,7 @@ pub fn pixel_quest() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -240,8 +238,8 @@ pub fn paper_cut() -> Template {
     question.elements.push(text("Label", "WORD OF THE DAY", label, rect(140.0, 225.0, 800.0, 56.0)).with_animation(fade_in(0, 250)));
     question.elements.push(text("Title", "What is this called?", style(&heading, 88.0, cream), rect(90.0, 295.0, 900.0, 190.0)).with_animation(slide_up(0, 300, 24.0)));
     let grow = scale_in(0, 350, 0.94);
-    question.elements.push(paper("Photo card", ShapeKind::Ellipse, rect(130.0, 500.0, 820.0, 820.0), coral, true).with_animation(grow.clone()));
-    question.elements.push(paper("Photo card", ShapeKind::Ellipse, rect(160.0, 530.0, 760.0, 760.0), cream, true).with_animation(grow.clone()));
+    question.elements.push(paper("Photo card", ShapeKind::Ellipse, rect(130.0, 500.0, 820.0, 820.0), coral, true).with_animation(grow));
+    question.elements.push(paper("Photo card", ShapeKind::Ellipse, rect(160.0, 530.0, 760.0, 760.0), cream, true).with_animation(grow));
     question.elements.push(paper("Photo tape", ShapeKind::Ellipse, rect(840.0, 520.0, 110.0, 110.0), mustard, true));
     question.elements.push(rotated(paper("Photo tape", ShapeKind::Rectangle, rect(100.0, 640.0, 140.0, 36.0), teal, true), -38.0));
     question.elements.push(image_slot("Photo", rect(190.0, 560.0, 700.0, 700.0), 350.0, None).with_animation(grow));
@@ -277,6 +275,7 @@ pub fn paper_cut() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -331,8 +330,8 @@ pub fn comic_pop() -> Template {
     question.elements.push(text("Label", "POP QUIZ!", label, rect(250.0, 225.0, 580.0, 56.0)).with_animation(fade_in(0, 250)));
     question.elements.push(upper(text("Title", "What is this called?", lettering(84.0, Color::WHITE, 8.0), rect(70.0, 295.0, 940.0, 190.0))).with_animation(slide_up(0, 300, 24.0)));
     let grow = scale_in(0, 350, 0.94);
-    question.elements.push(rotated(block("Photo card", 190.0, 540.0, 720.0, 720.0, ink), -2.0).with_animation(grow.clone()));
-    question.elements.push(rotated(block("Photo card", 168.0, 518.0, 720.0, 720.0, Color::WHITE), -2.0).with_animation(grow.clone()));
+    question.elements.push(rotated(block("Photo card", 190.0, 540.0, 720.0, 720.0, ink), -2.0).with_animation(grow));
+    question.elements.push(rotated(block("Photo card", 168.0, 518.0, 720.0, 720.0, Color::WHITE), -2.0).with_animation(grow));
     let mut caption = shape("Photo tape", ShapeKind::Rectangle, rect(120.0, 470.0, 210.0, 70.0), Some(Fill::solid(red)), Some(Stroke { color: ink, width: 7.0 }), 0.0);
     caption.transform.rotation = -8.0;
     question.elements.push(caption);
@@ -375,5 +374,6 @@ pub fn comic_pop() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: Some(super::thumbnails::comic_pop()),
     }
 }

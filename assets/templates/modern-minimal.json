@@ -898,5 +898,937 @@
     "definition": "A tool used for writing or drawing.",
     "pronunciation": "/ˈpensəl/",
     "word": "Pencil"
+  },
+  "thumbnail": {
+    "link": {
+      "fontFamily": "Inter",
+      "titleColor": "#111111",
+      "accent": "#111111",
+      "background": {
+        "type": "solid",
+        "color": "#FFFFFF"
+      }
+    },
+    "title": {
+      "default": "Only 1% can beat this quiz!",
+      "font": {
+        "family": "Inter",
+        "weight": 800,
+        "italic": false
+      },
+      "color": "#111111",
+      "highlightColor": "#FF3B30",
+      "outlineColor": "#000000",
+      "outline": 0.0,
+      "shadow": null,
+      "uppercase": false,
+      "letterSpacing": -0.01,
+      "maxLines": 3,
+      "horizontal": {
+        "x": 1010.0,
+        "y": 170.0,
+        "width": 830.0,
+        "height": 520.0,
+        "maxSize": 150.0
+      },
+      "vertical": {
+        "x": 80.0,
+        "y": 230.0,
+        "width": 920.0,
+        "height": 540.0,
+        "maxSize": 160.0
+      }
+    },
+    "frames": 3,
+    "horizontal": {
+      "id": "530d7593d54448bdab85fd22e738436e",
+      "name": "Thumbnail",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": "#FFFFFF"
+        }
+      },
+      "elements": [
+        {
+          "id": "b884e47d4ea749e1a3b5c797bccf2338",
+          "name": "Border",
+          "transform": {
+            "x": 10.0,
+            "y": 10.0,
+            "width": 1900.0,
+            "height": 1060.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "stroke": {
+              "color": "#111111",
+              "width": 10.0
+            },
+            "cornerRadius": 34.0
+          }
+        },
+        {
+          "id": "b7848dd785e24b4d833f585deb1c17b2",
+          "name": "Flag",
+          "transform": {
+            "x": 90.0,
+            "y": 56.0,
+            "width": 68.0,
+            "height": 68.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
+            },
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 14.0,
+            "border": {
+              "color": "#E6E6E6",
+              "width": 4.0
+            }
+          }
+        },
+        {
+          "id": "09975e741da340f49d4433e6e0fb5488",
+          "name": "Card",
+          "transform": {
+            "x": 90.0,
+            "y": 150.0,
+            "width": 400.0,
+            "height": 430.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "e0d9df73844a42aa903ee19e21cbe479",
+          "name": "Frame 1",
+          "transform": {
+            "x": 108.0,
+            "y": 168.0,
+            "width": 364.0,
+            "height": 394.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame1",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "0eddfa7f65654970a757c5a0dd8a917b",
+          "name": "Card",
+          "transform": {
+            "x": 330.0,
+            "y": 300.0,
+            "width": 400.0,
+            "height": 430.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "b95d686c7b3b4bffb87783abcbf5d096",
+          "name": "Frame 2",
+          "transform": {
+            "x": 348.0,
+            "y": 318.0,
+            "width": 364.0,
+            "height": 394.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame2",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "b1de77f29f434a4ab85583bedee30e0e",
+          "name": "Card",
+          "transform": {
+            "x": 570.0,
+            "y": 450.0,
+            "width": 400.0,
+            "height": 430.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "ff3932896f214d7e98002ec9f61f3d88",
+          "name": "Frame 3",
+          "transform": {
+            "x": 588.0,
+            "y": 468.0,
+            "width": 364.0,
+            "height": 394.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame3",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "c3a40026cde04aaeafa8b345fba9b7b0",
+          "name": "Timer",
+          "transform": {
+            "x": 1520.0,
+            "y": 730.0,
+            "width": 240.0,
+            "height": 240.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "timer",
+            "preset": "minimalCircle",
+            "countdownMs": 3000,
+            "style": {
+              "primary": "#111111",
+              "track": "#E6E6E6",
+              "textColor": "#111111",
+              "background": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "thickness": 16.8,
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "italic": false
+              },
+              "fontScale": 0.5,
+              "showNumber": true,
+              "segments": 12
+            },
+            "sounds": {
+              "tick": {
+                "scope": "builtin",
+                "path": "sounds/timer/tick.wav"
+              },
+              "finish": {
+                "scope": "builtin",
+                "path": "sounds/countdown/time-up.wav"
+              },
+              "volume": 0.7
+            }
+          }
+        },
+        {
+          "id": "478d320973774fc7946d943af05cdaff",
+          "name": "Badge disc",
+          "transform": {
+            "x": 1023.0,
+            "y": 843.0,
+            "width": 124.0,
+            "height": 124.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#111111"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "909ebb36ec15439d954c1559d5619889",
+          "name": "Badge",
+          "transform": {
+            "x": 1023.0,
+            "y": 843.0,
+            "width": 124.0,
+            "height": 124.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "?",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 77.5,
+              "color": "#FFFFFF",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 31.0
+            }
+          }
+        }
+      ],
+      "audio": [],
+      "transitionIn": {
+        "kind": {
+          "type": "cut"
+        },
+        "durationMs": 0,
+        "easing": "linear"
+      },
+      "data": {}
+    },
+    "vertical": {
+      "id": "370e26b0ff80447bbb32982efb174ec7",
+      "name": "Thumbnail",
+      "durationMs": 4000,
+      "background": {
+        "fill": {
+          "type": "solid",
+          "color": "#FFFFFF"
+        }
+      },
+      "elements": [
+        {
+          "id": "9a7dc074198b46799eb626f1ee3c3c22",
+          "name": "Border",
+          "transform": {
+            "x": 10.0,
+            "y": 10.0,
+            "width": 1060.0,
+            "height": 1900.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "stroke": {
+              "color": "#111111",
+              "width": 10.0
+            },
+            "cornerRadius": 34.0
+          }
+        },
+        {
+          "id": "8a0be8bc9df046f4b51f57bd77b08a3a",
+          "name": "Flag",
+          "transform": {
+            "x": 80.0,
+            "y": 80.0,
+            "width": 76.0,
+            "height": 76.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "source": {
+              "scope": "builtin",
+              "path": "flags/us.png"
+            },
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 14.0,
+            "border": {
+              "color": "#E6E6E6",
+              "width": 4.0
+            }
+          }
+        },
+        {
+          "id": "99588df3eb4744548884555b5df4f80a",
+          "name": "Card",
+          "transform": {
+            "x": 70.0,
+            "y": 840.0,
+            "width": 450.0,
+            "height": 480.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "f9c3f0e68c734556935822cbd61dd9f1",
+          "name": "Frame 1",
+          "transform": {
+            "x": 88.0,
+            "y": 858.0,
+            "width": 414.0,
+            "height": 444.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame1",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "56c0ba7aee264133bc07b6290e012930",
+          "name": "Card",
+          "transform": {
+            "x": 310.0,
+            "y": 1000.0,
+            "width": 450.0,
+            "height": 480.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "1e6044279cf142fd89b36ceae57d740a",
+          "name": "Frame 2",
+          "transform": {
+            "x": 328.0,
+            "y": 1018.0,
+            "width": 414.0,
+            "height": 444.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame2",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "93fb37b196d148fc91793966cad8871a",
+          "name": "Card",
+          "transform": {
+            "x": 560.0,
+            "y": 1160.0,
+            "width": 450.0,
+            "height": 480.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "rectangle",
+            "fill": {
+              "type": "solid",
+              "color": "#FFFFFF"
+            },
+            "stroke": {
+              "color": "#E6E6E6",
+              "width": 3.0
+            },
+            "cornerRadius": 30.0,
+            "shadow": {
+              "color": "#11111133",
+              "offset": {
+                "x": 0.0,
+                "y": 22.0
+              },
+              "blur": 44.0
+            }
+          }
+        },
+        {
+          "id": "9394c11976564f68a01ffd61e991221b",
+          "name": "Frame 3",
+          "transform": {
+            "x": 578.0,
+            "y": 1178.0,
+            "width": 414.0,
+            "height": 444.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "image",
+            "binding": "frame3",
+            "fit": "cover",
+            "crop": {
+              "x": 0.0,
+              "y": 0.0,
+              "width": 1.0,
+              "height": 1.0
+            },
+            "cornerRadius": 16.0
+          }
+        },
+        {
+          "id": "233a8c05615c4c63b47d5b19f6f48ccc",
+          "name": "Timer",
+          "transform": {
+            "x": 785.0,
+            "y": 1620.0,
+            "width": 230.0,
+            "height": 230.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "timer",
+            "preset": "minimalCircle",
+            "countdownMs": 3000,
+            "style": {
+              "primary": "#111111",
+              "track": "#E6E6E6",
+              "textColor": "#111111",
+              "background": {
+                "type": "solid",
+                "color": "#FFFFFF"
+              },
+              "thickness": 16.1,
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "italic": false
+              },
+              "fontScale": 0.5,
+              "showNumber": true,
+              "segments": 12
+            },
+            "sounds": {
+              "tick": {
+                "scope": "builtin",
+                "path": "sounds/timer/tick.wav"
+              },
+              "finish": {
+                "scope": "builtin",
+                "path": "sounds/countdown/time-up.wav"
+              },
+              "volume": 0.7
+            }
+          }
+        },
+        {
+          "id": "91ad7a154c0a4dccbafcd0c4320478fb",
+          "name": "Badge disc",
+          "transform": {
+            "x": 80.0,
+            "y": 1560.0,
+            "width": 160.0,
+            "height": 160.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "shape",
+            "shape": "ellipse",
+            "fill": {
+              "type": "solid",
+              "color": "#111111"
+            },
+            "cornerRadius": 0.0
+          }
+        },
+        {
+          "id": "05c84a7ab91a4c4cabace5a2d88dd7b6",
+          "name": "Badge",
+          "transform": {
+            "x": 80.0,
+            "y": 1560.0,
+            "width": 160.0,
+            "height": 160.0,
+            "rotation": 0.0,
+            "scale": 1.0,
+            "flipX": false,
+            "flipY": false
+          },
+          "opacity": 1.0,
+          "visible": true,
+          "locked": false,
+          "timing": {
+            "startMs": 0
+          },
+          "animations": [],
+          "content": {
+            "type": "text",
+            "content": "?",
+            "style": {
+              "font": {
+                "family": "Inter",
+                "weight": 800,
+                "italic": false
+              },
+              "size": 100.0,
+              "color": "#FFFFFF",
+              "align": "center",
+              "verticalAlign": "middle",
+              "letterSpacing": 0.0,
+              "lineHeight": 1.15,
+              "case": "none"
+            },
+            "autoFit": {
+              "enabled": true,
+              "minSize": 40.0
+            }
+          }
+        }
+      ],
+      "audio": [],
+      "transitionIn": {
+        "kind": {
+          "type": "cut"
+        },
+        "durationMs": 0,
+        "easing": "linear"
+      },
+      "data": {}
+    }
   }
 }

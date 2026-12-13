@@ -11,5 +11,9 @@ publish.workspace = true
 wordpop-core.workspace = true
 wordpop-project.workspace = true
 wordpop-graphics.workspace = true
+wordpop-animation.workspace = true
 wordpop-assets.workspace = true
 tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

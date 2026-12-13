@@ -16,6 +16,7 @@ use crate::audio::AudioClip;
 use crate::color::Color;
 use crate::project::Canvas;
 use crate::scene::Scene;
+use crate::thumbnail::ThumbnailDesign;
 use crate::typography::FontSpec;
 
 /// Current template file format version.
@@ -57,4 +58,8 @@ pub struct Template {
     /// Example values used for previews and for new single-item projects.
     #[serde(default)]
     pub sample: BTreeMap<String, String>,
+    /// The cover image of videos made with this template. `None` until the design has one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[ts(optional)]
+    pub thumbnail: Option<ThumbnailDesign>,
 }

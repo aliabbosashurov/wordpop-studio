@@ -1,7 +1,7 @@
 //! Shared application state.
 
 use std::path::PathBuf;
-use std::sync::{Arc, Mutex, RwLock};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock};
 
 use tauri::{AppHandle, Emitter};
 use wordpop_assets::LibraryWatcher;
@@ -121,13 +121,35 @@ impl AppState {
         TemplateStore::new(self.library_dir().join("Templates"))
     }
 
+    /// Where built-in assets and the user's library are found (and, for a project being previewed, its own folder).
+    pub fn asset_roots(&self, project: Option<PathBuf>) -> Arc<AssetRoots> {
+        Arc::new(AssetRoots { builtin: Some(self.paths.builtin_assets.clone()), library: Some(self.library_dir()), project })
+    }
+
+    /// The shared renderer of previews and thumbnails, set up to find the app's assets.
+    pub fn renderer(&self) -> MutexGuard<'_, Renderer> {
+        let mut renderer = self.lock_renderer();
+        renderer.set_resolver(self.asset_roots(None));
+        renderer
+    }
+
+    /// The shared renderer as it is (fonts and caches only).
+    pub fn lock_renderer(&self) -> MutexGuard<'_, Renderer> {
+        self.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    /// The folder a video or thumbnail goes to: the one asked for, else the export folder from Settings.
+    pub fn output_dir(&self, requested: Option<&str>) -> PathBuf {
+        requested.map(str::trim).filter(|d| !d.is_empty()).map_or_else(|| self.export_dir(), PathBuf::from)
+    }
+
     /// Rescans libraries and reloads preview fonts.
     pub fn rescan(&self) -> wordpop_assets::ScanSummary {
         let root = self.library_dir();
         let ffprobe = read(&self.tools).as_ref().map(|t| t.ffprobe.clone());
         let summary = library::scan_all(&self.paths, &root, ffprobe.as_deref(), &mut write(&self.library));
         let fonts = load_fonts(&self.paths.builtin_assets, &root);
-        *self.preview.lock().unwrap_or_else(std::sync::PoisonError::into_inner) = Renderer::new(fonts, Arc::new(AssetRoots::default()));
+        *self.lock_renderer() = Renderer::new(fonts, Arc::new(AssetRoots::default()));
         summary
     }
 

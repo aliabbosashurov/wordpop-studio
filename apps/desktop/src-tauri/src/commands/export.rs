@@ -47,12 +47,8 @@ pub fn export_batch(state: Shared, template: Template, rows: Vec<BTreeMap<String
         .collect())
 }
 
-/// The folder for a video: the requested one (created if needed) or the default export folder.
 fn resolve_dir(state: &AppState, requested: Option<String>) -> CommandResult<PathBuf> {
-    let Some(dir) = requested.map(|d| d.trim().to_owned()).filter(|d| !d.is_empty()) else { return Ok(state.export_dir()) };
-    let dir = PathBuf::from(dir);
-    std::fs::create_dir_all(&dir).map_err(|e| format!("The folder “{}” is not usable: {e}", dir.display()))?;
-    Ok(dir)
+    super::ensure_dir(state.output_dir(requested.as_deref()))
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -61,8 +57,14 @@ fn enqueue(state: &AppState, template: &Template, name: &str, rows: &[BTreeMap<S
     let rows = crate::services::cutout::prepare_rows(&state.paths, &settings, rows, images);
     let project = build_project(template, name, &rows, images);
     let date = chrono::Local::now().format("%Y-%m-%d").to_string();
-    let pattern = pattern.filter(|n| !n.trim().is_empty()).unwrap_or("{project}");
-    let output = naming::output_path(dir, pattern, name, None, &date);
+    // Without a name of their own, videos are numbered video-001, video-002, … counting the ones still being made.
+    let output = match pattern.filter(|n| !n.trim().is_empty()) {
+        Some(pattern) => naming::output_path(dir, pattern, name, None, &date),
+        None => {
+            let queued: Vec<PathBuf> = state.queue.list().iter().map(|j| PathBuf::from(&j.output_path)).collect();
+            naming::next_numbered(dir, "video", "mp4", &queued)
+        }
+    };
     let scenes: Vec<usize> = (0..project.scenes.len()).collect();
     state.queue.enqueue(Arc::new(project), state.paths.projects.clone(), scenes, output, label.to_owned())
 }

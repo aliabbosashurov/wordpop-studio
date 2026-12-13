@@ -97,6 +97,16 @@ impl Frame {
         self.pixmap.data()
     }
 
+    /// Baseline JPEG at `quality` (1–100). Frames are opaque, so dropping alpha loses nothing.
+    pub fn encode_jpeg(&self, quality: u8) -> Result<Vec<u8>> {
+        let rgb: Vec<u8> = self.rgba().as_chunks::<4>().0.iter().flat_map(|p| [p[0], p[1], p[2]]).collect();
+        let mut out = Vec::new();
+        image::codecs::jpeg::JpegEncoder::new_with_quality(&mut out, quality.clamp(1, 100))
+            .encode(&rgb, self.width(), self.height(), image::ExtendedColorType::Rgb8)
+            .map_err(|e| GraphicsError::Encode(e.to_string()))?;
+        Ok(out)
+    }
+
     pub fn encode_png(&self) -> Result<Vec<u8>> {
         self.pixmap.encode_png().map_err(|e| GraphicsError::Encode(e.to_string()))
     }

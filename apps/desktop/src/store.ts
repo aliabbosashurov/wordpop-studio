@@ -2,6 +2,7 @@ import { produce } from "immer";
 import { useRef, useSyncExternalStore } from "react";
 import { create } from "zustand";
 import { api, type AppInfo, type Row } from "./lib/ipc";
+import { loadList, saveList, type ListKind } from "./lib/suggestions";
 import { sceneStartMs, settledTime } from "./lib/design";
 import { FORMATS, formatOf, type VideoFormat } from "./lib/format";
 import type { AssetEntry } from "./types/generated/AssetEntry";
@@ -30,7 +31,9 @@ let future: Snapshot[] = [];
 let lastPush = 0;
 let lastFold = false;
 
-export type Modal = null | "templates" | "batch" | "save" | "json" | "export";
+export type SettingsSection = "appearance" | "saving" | "thumbnailTitles" | "videoTitles";
+
+export type Modal = null | "templates" | "batch" | "save" | "json" | "export" | "thumbnail" | "settings";
 
 const NAME_KEY = "wordpop.export.name";
 const loadName = () => {
@@ -75,6 +78,14 @@ interface Studio {
   toasts: Toast[];
   /** Where finished videos go and what they are called. An empty name means "named after the first word". */
   output: { dir: string; name: string };
+  /** The thumbnail being made: the headline (null = the design's own), which of its words stand out (null = the ones with a number) and which questions' photos it shows (null = the first ones). */
+  thumb: { title: string | null; highlight: number[] | null; picks: number[] | null; follow: boolean };
+  /** Ready-made sentences to choose from (thumbnail headlines, video titles); the user edits the lists in Settings. */
+  suggestions: Record<ListKind, string[]>;
+  /** The page Settings opens on. */
+  settingsSection: SettingsSection;
+  /** The template gallery shows how each design's thumbnail looks instead of its video. */
+  galleryThumbs: boolean;
 
   boot(): Promise<void>;
   refreshTemplates(): Promise<void>;
@@ -95,6 +106,11 @@ interface Studio {
   seek(kind: "question" | "answer", play?: boolean, index?: number): void;
   setPlaying(p: boolean): void;
   setModal(m: Modal): void;
+  setThumb(patch: Partial<Studio["thumb"]>): void;
+  setGalleryThumbs(on: boolean): void;
+  setSuggestions(kind: ListKind, list: string[]): void;
+  /** Opens Settings, on a page. */
+  openSettings(section?: SettingsSection): void;
   /** Changes the export folder (remembered between launches) and/or the file name. */
   setOutput(patch: Partial<Studio["output"]>): Promise<void>;
   upsertJob(job: ExportJob): void;
@@ -145,6 +161,10 @@ const studioStore = create<Studio>((set, get) => {
   jobs: [],
   toasts: [],
   output: { dir: "", name: loadName() },
+  thumb: { title: null, highlight: null, picks: null, follow: true },
+  suggestions: { thumbnailTitles: loadList("thumbnailTitles"), videoTitles: loadList("videoTitles") },
+  settingsSection: "appearance",
+  galleryThumbs: false,
 
   async boot() {
     const [info, templates, assets, fonts, jobs] = await Promise.all([api.appInfo(), api.templates(), api.assets(), api.fonts(), api.jobs()]);
@@ -270,6 +290,10 @@ const studioStore = create<Studio>((set, get) => {
 
   setPlaying: (playing) => set({ playing }),
   setModal: (modal) => set({ modal }),
+  setThumb: (patch) => set((s) => ({ thumb: { ...s.thumb, ...patch } })),
+  setGalleryThumbs: (galleryThumbs) => set({ galleryThumbs }),
+  setSuggestions: (kind, list) => (saveList(kind, list), set((s) => ({ suggestions: { ...s.suggestions, [kind]: list } }))),
+  openSettings: (section) => set((s) => ({ modal: "settings", settingsSection: section ?? s.settingsSection })),
 
   async setOutput(patch) {
     const prev = get().output;

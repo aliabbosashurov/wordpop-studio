@@ -49,10 +49,10 @@ pub(super) fn build(a: Art) -> Template {
     (a.frame)(&mut question, false);
     for el in &mut question.elements[from..] {
         if el.name == "Photo card" {
-            el.animations.push(grow.clone());
+            el.animations.push(grow);
         }
     }
-    question.elements.push(a.photo.with_animation(grow.clone()));
+    question.elements.push(a.photo.with_animation(grow));
     (a.frame)(&mut question, true);
     if let Some(label) = a.label {
         question.elements.push(label.with_animation(fade_in(0, 250)));
@@ -88,6 +88,7 @@ pub(super) fn build(a: Art) -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 

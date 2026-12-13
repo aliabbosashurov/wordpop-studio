@@ -1,14 +1,16 @@
-import { Braces, ChevronDown, Download, Layers, Monitor, Moon, Plus, Redo2, Rows3, Save, Sun, Undo2 } from "lucide-react";
+import { Braces, ChevronDown, Download, ImageIcon, Layers, Plus, Redo2, Rows3, Save, Settings, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { BatchDialog } from "./components/Batch";
 import { JsonDialog } from "./components/JsonImport";
 import { ExportDialog } from "./components/Output";
 import { Panels } from "./components/Panels";
+import { SettingsDialog } from "./components/Settings";
 import { Preview } from "./components/Preview";
+import { ThumbnailDialog } from "./components/Thumbnail";
 import { SaveTemplateDialog, TemplateGallery } from "./components/Templates";
 import { ExportTray, Toasts } from "./components/Tray";
+import logo from "./assets/logo.svg";
 import { api } from "./lib/ipc";
-import { applyMode, loadMode, modeLabel, nextMode, type Mode } from "./lib/theme";
 import { useStudio } from "./store";
 
 /** A small popover menu. Closes on outside click or Escape. */
@@ -62,6 +64,8 @@ function useCommands() {
       const s = st();
       switch (id) {
         case "export": return exportCurrent();
+        case "thumbnail": return s.setModal("thumbnail");
+        case "settings": return s.openSettings();
         case "from-json": return s.setModal("json");
         case "batch": return s.setModal("batch");
         case "save-template": return s.setModal("save");
@@ -92,17 +96,14 @@ function useCommands() {
 function TopBar() {
   const { template, sourceId, templates, dirty, setModal, canUndo, canRedo, undo, redo } = useStudio();
   const src = templates.find((t) => t.id === sourceId);
-  const [mode, setMode] = useState<Mode>(loadMode);
-  const cycleMode = () => {
-    const next = nextMode(mode);
-    applyMode(next);
-    setMode(next);
-  };
   return (
     <header data-tauri-drag-region className="fixed inset-x-0 top-0 z-20 flex h-14 items-center gap-3 border-b border-line bg-ink-900 pl-[88px] pr-4">
-      <div data-tauri-drag-region className="flex items-baseline gap-2 text-[16px] leading-none">
-        <span className="font-medium">WordPop</span>
-        <span className="text-ink-400">Studio</span>
+      <div data-tauri-drag-region className="flex items-center gap-2.5 text-[16px] leading-none">
+        <img src={logo} alt="" width={22} height={22} draggable={false} className="pointer-events-none h-[22px] w-[22px] shrink-0" />
+        <span className="flex items-baseline gap-2">
+          <span className="font-medium">WordPop</span>
+          <span className="text-ink-400">Studio</span>
+        </span>
       </div>
       <button className="btn btn-ghost ml-4" onClick={() => setModal("templates")}>
         <Layers size={16} className="text-ink-300" />
@@ -117,9 +118,7 @@ function TopBar() {
       <div data-tauri-drag-region className="flex-1" />
       <button className="btn btn-ghost !px-2 disabled:opacity-30" onClick={undo} disabled={!canUndo} title="Undo (⌘Z)" aria-label="Undo"><Undo2 size={16} /></button>
       <button className="btn btn-ghost !px-2 disabled:opacity-30" onClick={redo} disabled={!canRedo} title="Redo (⇧⌘Z)" aria-label="Redo"><Redo2 size={16} /></button>
-      <button className="btn btn-ghost !px-2" onClick={cycleMode} title={`${modeLabel(mode)}. Click to change.`} aria-label={modeLabel(mode)}>
-        {mode === "auto" ? <Monitor size={16} /> : mode === "light" ? <Sun size={16} /> : <Moon size={16} />}
-      </button>
+      <button className="btn btn-ghost !px-2" onClick={() => useStudio.getState().openSettings()} title="Settings (⌘,)" aria-label="Settings"><Settings size={16} /></button>
       <Menu
         label="Create"
         icon={<Plus size={16} />}
@@ -127,8 +126,10 @@ function TopBar() {
           { icon: <Save size={16} />, label: src && !src.builtin ? "Save Template" : "Save as Template", hint: "⌘S", onClick: () => setModal("save") },
           { icon: <Braces size={16} />, label: "From JSON", hint: "⌘J", onClick: () => setModal("json") },
           { icon: <Rows3 size={16} />, label: "Batch from CSV", hint: "⇧⌘B", onClick: () => setModal("batch") },
+          { icon: <ImageIcon size={16} />, label: "Thumbnail", hint: "⌘T", onClick: () => setModal("thumbnail") },
         ]}
       />
+      <button className="btn" title="Create Thumbnail (⌘T)" onClick={() => setModal("thumbnail")}><ImageIcon size={16} />Thumbnail</button>
       <button className="btn btn-primary" title="Export Video (⌘E)" onClick={exportCurrent}><Download size={16} />Export Video</button>
     </header>
   );
@@ -204,6 +205,8 @@ export default function App() {
       {modal === "batch" && <BatchDialog />}
       {modal === "json" && <JsonDialog />}
       {modal === "export" && <ExportDialog />}
+      {modal === "thumbnail" && <ThumbnailDialog />}
+      {modal === "settings" && <SettingsDialog />}
       <ExportTray />
       <Toasts />
     </>

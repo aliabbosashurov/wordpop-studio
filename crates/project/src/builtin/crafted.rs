@@ -66,6 +66,7 @@ pub fn polaroid() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -119,6 +120,7 @@ pub fn split_screen() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -183,6 +185,7 @@ pub fn aurora_glass() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -249,5 +252,6 @@ pub fn cinema() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }

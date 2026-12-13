@@ -71,6 +71,29 @@ is chosen, a template is opened or a JSON job is built.
 - `apps/desktop/src-tauri/src/lib.rs` builds the native menu bar; menu items emit events the
   interface handles.
 
+## Thumbnails
+
+A template may carry a `thumbnail` design (`crates/core/src/thumbnail.rs`): a horizontal and a vertical blueprint
+scene, the title box and style, and the number of photo slots. It is made of the same elements as a video
+scene, so no new renderer exists. `compose::build_thumbnail` fills it (the title, one text element per word so chosen
+words can have their own colour, broken into balanced lines at the largest size that fits; the photos
+of the chosen questions into the image elements bound to `frame1`…`frameN`, the video's flag) and
+`compose::render_thumbnail` draws it at rest with the video's renderer. The interface asks for it through
+`render_thumbnail` (live preview and the template gallery) and `export_thumbnail` (full-size JPEG).
+
+`ThumbnailDesign.link` records the look of the video the design was made for (heading font, title colour, timer
+accent, background). `compose::follows` compares it with the template being edited and `build_thumbnail` applies
+only the differences, so the thumbnail follows the user's edits without a second set of settings.
+
+`crates/compose/src/checks.rs` holds the checks shown before an export (`check_video`) and beside a thumbnail
+(`check_thumbnail`, `guides`). Text fitting uses the renderer's own shaper, so a predicted shrink is the real one.
+The Tauri commands `check_export` and `check_thumbnail_request` add what needs the app's state (FFmpeg, the save
+folder, missing sounds through the export preflight).
+
+Adding a thumbnail to another template means writing a `ThumbnailDesign` for it in
+`crates/project/src/builtin/thumbnails.rs` and setting `thumbnail: Some(…)`; the dialog, the gallery mark and the
+export need no changes. A template without one is simply marked as having no thumbnail style yet.
+
 ## Optional background removal
 
 `crates/compose/src/cutout.rs` runs a small Swift helper (compiled once into the cache) that uses

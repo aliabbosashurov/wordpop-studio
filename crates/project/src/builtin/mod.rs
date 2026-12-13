@@ -16,3 +16,4 @@ mod passes;
 mod styles;
 mod styles_a;
 mod styles_b;
+mod thumbnails;

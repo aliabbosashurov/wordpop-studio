@@ -104,6 +104,7 @@ pub fn clean_educational() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -169,6 +170,7 @@ pub fn modern_minimal() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: Some(super::thumbnails::modern_minimal()),
     }
 }
 
@@ -266,6 +268,7 @@ pub fn playful_vocabulary() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -345,6 +348,7 @@ pub fn neon_night() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }
 
@@ -416,5 +420,6 @@ pub fn bold_poster() -> Template {
         outro: vec![outro],
         music: Vec::new(),
         sample: sample(),
+        thumbnail: None,
     }
 }

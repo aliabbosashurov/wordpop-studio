@@ -3,6 +3,7 @@ import { useState } from "react";
 import { api, pickFile, pickFolder, type Row } from "../lib/ipc";
 import { useStudio } from "../store";
 import type { ImageMatch } from "../types/generated/ImageMatch";
+import { Checklist, useChecks } from "./Checks";
 import { OutputFields } from "./Output";
 import { Modal } from "./Templates";
 
@@ -48,10 +49,11 @@ export function BatchDialog() {
       setBusy(false);
     }
   };
+  const checks = useChecks(() => api.checkExport(template!, rows, folder, output.dir || undefined), [template, rows, folder, output.dir], rows.length > 0);
   const missing = matches.filter((m) => !m.matched).length;
 
   return (
-    <Modal wide title="Create Videos from a Spreadsheet" onClose={() => setModal(null)}>
+    <Modal large title="Create Videos from a Spreadsheet" onClose={() => setModal(null)}>
       <p className="mb-5 text-ink-400">
         Apply <b className="text-fg">{template?.name}</b> to every row. Columns: <code>word</code>, <code>pronunciation</code>, <code>definition</code>, <code>image</code> (file name).
       </p>
@@ -63,7 +65,7 @@ export function BatchDialog() {
         <p key={w} className="mb-2 flex items-center gap-2 text-amber-300"><AlertTriangle size={16} />{w}</p>
       ))}
       {rows.length > 0 && (
-        <div className="max-h-[300px] overflow-auto rounded-xl ring-1 ring-line">
+        <div className="max-h-[min(40vh,420px)] overflow-auto rounded-xl ring-1 ring-line">
           <table className="w-full text-left text-[13px]">
             <thead className="sticky top-0 bg-ink-800 text-ink-300">
               <tr><th className="px-3 py-2">#</th><th className="px-3 py-2">Word</th><th className="px-3 py-2">Pronunciation</th><th className="px-3 py-2">Definition</th><th className="px-3 py-2">Image</th></tr>
@@ -86,11 +88,12 @@ export function BatchDialog() {
         </div>
       )}
       <div className="mt-5">
-        <OutputFields dir={output.dir} name={output.name} onDir={(dir) => void setOutput({ dir })} onName={(name) => void setOutput({ name })} namePlaceholder="Named after each word" hint="Use {n} for the row number, e.g. “Quiz {n}”. Without {n} or {project}, the number is added for you." />
+        <OutputFields dir={output.dir} name={output.name} onDir={(dir) => void setOutput({ dir })} onName={(name) => void setOutput({ name })} namePlaceholder="Automatic: video-001, video-002…" hint="Use {n} for the row number, e.g. “Quiz {n}”. Without {n} or {project}, the number is added for you." />
       </div>
+      {rows.length > 0 && <div className="mt-5"><Checklist issues={checks.issues} checking={checks.checking} failed={checks.failed} /></div>}
       <div className="mt-6 flex items-center justify-between">
         <span className="text-ink-400">{rows.length ? `${rows.length} video${rows.length === 1 ? "" : "s"}${missing ? ` · ${missing} without an image` : ""}` : "No file chosen yet"}</span>
-        <button className="btn btn-primary !h-10" disabled={!rows.length || busy} onClick={run}>Export {rows.length || ""} {rows.length === 1 ? "Video" : "Videos"}</button>
+        <button className="btn btn-primary !h-10" disabled={!rows.length || busy || checks.blocked} title={checks.blocked ? "Fix the errors above first" : undefined} onClick={run}>Export {rows.length || ""} {rows.length === 1 ? "Video" : "Videos"}</button>
       </div>
     </Modal>
   );
